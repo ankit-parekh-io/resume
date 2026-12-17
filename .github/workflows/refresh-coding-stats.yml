@@ -25,7 +25,7 @@ jobs:
       - name: Check out the portfolio
         uses: actions/checkout@v7.0.1
         with:
-          ref: master
+          ref: main
 
       - name: Refresh LeetCode and HackerRank; enter the GFG total
         env:
@@ -41,10 +41,10 @@ jobs:
             echo "Coding stats are already current; no source change to commit."
           else
             git commit -m "Refresh coding profile statistics"
-            git push origin HEAD:master
+            git push origin HEAD:main
           fi
 
       - name: Start the portfolio deployment
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy-portfolio.yml --ref master
+        run: gh workflow run deploy-portfolio.yml --ref main

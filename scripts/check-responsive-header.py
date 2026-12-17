@@ -88,7 +88,7 @@ try:
                 assert all(s[1] == "3px" for s in styles), (theme, width, "accent rail")
                 assert grid.locator("a").evaluate_all("(links) => links.map(a => a.getAttribute('href'))") == [
                     "/open-source-projects/",
-                    "https://github.com/AnkitParekh007", "/blog/"]
+                    "https://github.com/ankit-parekh-io", "/blog/"]
                 first, second = cards.evaluate_all("(els) => els.map(el => el.getBoundingClientRect().toJSON())")
                 if width <= 1050:
                     assert second["y"] >= first["y"] + first["height"], (theme, width, "stacked cards")

@@ -26,7 +26,7 @@ NAME = "ANKIT PAREKH"
 HEADLINE = "FRONTEND ARCHITECT | PRINCIPAL FORWARD DEPLOYED ENGINEER | ENTERPRISE AI"
 CONTACT = [
     "Mumbai, India  |  +91 99203 53532  |  ankit77parekh@gmail.com",
-    "LinkedIn: linkedin.com/in/akkiparekh  |  GitHub: github.com/AnkitParekh007",
+    "LinkedIn: linkedin.com/in/akkiparekh  |  GitHub: github.com/ankit-parekh-io",
     "Portfolio: ankit-parekh.org",
 ]
 SECTIONS = [
