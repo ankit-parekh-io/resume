@@ -1,0 +1,187 @@
+# GitHub Pages deployment for the static portfolio at https://ankit-parekh.org/.
+# Uses the same official Pages artifact/deploy actions as ReboundOps.
+# GitHub Pages must be set to "GitHub Actions" and repository Actions must be enabled.
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Test independent blog pipeline and synthetic publication
+        run: python -m unittest discover -s scripts -p 'test_blog_*.py' -v
+      - name: Validate portfolio SEO and crawlability
+        run: |
+          node scripts/check-seo.mjs
+          node scripts/check-blog.mjs
+          node scripts/apply-blog-chrome.mjs --check
+          node scripts/optimize-blog-seo.mjs --check
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          cp index.html sitemap.xml "$stage/"
+          cp -R blog open-source-projects "$stage/"
+          node scripts/apply-blog-chrome.mjs "$stage"
+          node scripts/optimize-blog-seo.mjs "$stage"
+          node scripts/check-search-appearance.mjs "$stage"
+          cp -R css js "$stage/"
+          cp privacy.html "$stage/"
+          node scripts/stage-analytics.mjs "$stage"
+          node --test scripts/test-visitor-analytics.mjs
+          node --test scripts/check-site-theme.mjs
+      - name: Verify responsive header in Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.65.2
+          HEADER_BROWSER_EXECUTABLE="$(command -v google-chrome)" python scripts/check-responsive-header.py
+
+  build:
+    needs: verify
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the portfolio
+        uses: actions/checkout@v7.0.1
+
+      - name: Build approved resume downloads
+        run: |
+          python -m pip install --disable-pip-version-check python-docx reportlab pypdf
+          python scripts/build-fde-resumes.py
+          python - <<'PY'
+          from pypdf import PdfReader
+          from docx import Document
+          from pathlib import Path
+          pdf = Path('AnkitParekh_Resume.pdf')
+          docx = Path('AnkitParekh_Resume.docx')
+          assert len(PdfReader(str(pdf)).pages) == 2, "Resume PDF should be 2 pages"
+          text = ' '.join(p.text for p in Document(str(docx)).paragraphs)
+          assert 'Principal Forward-Deployed Engineer' in text
+          assert 'AI multi-agent assistant' in text
+          assert '11 customer organizations' in text
+          for stale in ('SOP', 'Zooty', 'Earlier Professional Experience'):
+              assert stale not in text, f'Stale resume text: {stale}'
+          assert pdf.stat().st_size > 1000 and docx.stat().st_size > 1000
+          PY
+
+      - name: Stage static portfolio files
+        env:
+          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
+          CLARITY_PROJECT_ID: ${{ vars.CLARITY_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp index.html open-source-projects.html privacy.html robots.txt sitemap.xml CNAME AnkitParekh_Resume.pdf AnkitParekh_Resume.docx _site/
+          cp -R assets css favicons img js blog open-source-projects _site/
+          node scripts/apply-blog-chrome.mjs _site
+          node scripts/optimize-blog-seo.mjs _site
+          node scripts/check-search-appearance.mjs _site
+          node scripts/stage-analytics.mjs _site
+          cp .nojekyll _site/.nojekyll
+          test -s _site/index.html
+          test -s _site/robots.txt
+          test -s _site/sitemap.xml
+          test -s _site/CNAME
+          test -s _site/open-source-projects.html
+          test -s _site/open-source-projects/index.html
+          test -s _site/privacy.html
+          test -s _site/blog/index.html
+          test -s _site/blog/sitemap.xml
+          test -s _site/blog/feed.xml
+          test -s _site/AnkitParekh_Resume.pdf
+          test -s _site/AnkitParekh_Resume.docx
+          echo "Verified portfolio files:"
+          find _site -maxdepth 2 -type f | sort
+
+      - name: Upload portfolio for GitHub Pages
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
+
+  deploy-cloudflare:
+    name: Deploy live portfolio to Cloudflare
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the Worker configuration
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the verified portfolio build
+        uses: actions/download-artifact@v7.0.0
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/portfolio-artifact
+
+      - name: Extract the portfolio
+        run: |
+          mkdir -p _site
+          tar -xf "$RUNNER_TEMP/portfolio-artifact/artifact.tar" -C _site
+          test -s _site/index.html
+          test -s _site/open-source-projects/index.html
+          test -s _site/AnkitParekh_Resume.pdf
+          test -s _site/AnkitParekh_Resume.docx
+
+      - name: Deploy the existing portfolio Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Configure the portfolio Worker's Cloudflare Actions secrets."
+            exit 1
+          fi
+          npx --yes --package=wrangler@4.173.0 wrangler versions upload --config wrangler.jsonc --tag "$GITHUB_SHA"
+          npx --yes --package=wrangler@4.173.0 wrangler versions deploy --config wrangler.jsonc --version-tag "$GITHUB_SHA" --percentage 100 --yes
+
+      - name: Verify live portfolio and résumé downloads
+        run: |
+          site=https://ankit-parekh.org
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 10 "$site/" -o /dev/null &&
+               curl -fsS --max-time 10 "$site/open-source-projects/" -o /dev/null &&
+               curl -fsS --max-time 10 "$site/AnkitParekh_Resume.pdf" -o "$RUNNER_TEMP/portfolio.pdf" &&
+               curl -fsS --max-time 10 "$site/AnkitParekh_Resume.docx" -o "$RUNNER_TEMP/portfolio.docx" &&
+               cmp -s _site/AnkitParekh_Resume.pdf "$RUNNER_TEMP/portfolio.pdf" &&
+               cmp -s _site/AnkitParekh_Resume.docx "$RUNNER_TEMP/portfolio.docx"; then
+              echo "The live résumé files match this GitHub build."
+              exit 0
+            fi
+            if [[ "$attempt" != 12 ]]; then sleep 5; fi
+          done
+          echo "::error::The live site did not serve the résumé files from this build."
+          exit 1
