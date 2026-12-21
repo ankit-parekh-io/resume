@@ -1,0 +1,150 @@
+/* Homepage views are independent of color mode and palette.
+   Classic keeps the original stylesheet and DOM presentation. */
+.profile-intro { display: none }
+.theme-picker-views { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px }
+.theme-picker-view { position: relative; cursor: pointer; display: block }
+.theme-picker-view > span { display: grid; gap: 3px; min-height: 58px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink) }
+.theme-picker-view strong { font-size: 13px }
+.theme-picker-view small { font-size: 11px; line-height: 1.3; color: var(--muted) }
+.theme-picker-view input:checked + span { border-color: var(--link); background: color-mix(in srgb,var(--link) 10%,var(--sheet)) }
+.theme-picker-view input:not(:checked) + span:hover { background: var(--paper) }
+
+/* Layout-specific Aurora styling; named Graphite and Forest palettes still work. */
+:root[data-profile-view="detailed"][data-palette="aurora"][data-theme="light"] {
+  --paper:#fbf6ee; --sheet:#fffaf4; --ink:#382822; --body:#51443c; --muted:#736258; --line:#e1d4c6;
+  --link:#9b432b; --btn-1:#a34a30; --btn-2:#914126; --spark-1:#54734c; --spark-2:#b66b4c; --spark-3:#9b432b; --spark-4:#b79067; --ok:#427444;
+}
+:root[data-profile-view="detailed"][data-palette="aurora"][data-theme="dark"] {
+  --paper:#1c1715; --sheet:#28211e; --ink:#f7e9dc; --body:#ddc9ba; --muted:#bda99c; --line:#493b34;
+  --link:#f1a584; --btn-1:#a34a30; --btn-2:#914126; --spark-1:#9ebf89; --spark-2:#d58d6d; --spark-3:#f1a584; --spark-4:#c4a37d; --ok:#a7cb98;
+}
+:root[data-profile-view="cozy"][data-palette="aurora"][data-theme="dark"] {
+  --paper:#0b101a; --sheet:#141c2a; --ink:#f3f5ff; --body:#c5cde1; --muted:#a6afc9; --line:#303b51;
+  --link:#b9a7ff; --btn-1:#6043dd; --btn-2:#5030c5; --spark-1:#75acef; --spark-2:#927cf5; --spark-3:#b9a7ff; --spark-4:#8a85df;
+}
+:root[data-profile-view="minimalist"][data-palette="aurora"][data-theme="light"] {
+  --paper:#faf9f6; --sheet:#fff; --ink:#22232a; --body:#44464f; --muted:#60616e; --line:#d9d9df;
+  --link:#252b63; --btn-1:#272c62; --btn-2:#272c62; --spark-1:#747cb3; --spark-2:#6f77b3; --spark-3:#333b79; --spark-4:#9398b9;
+}
+:root[data-profile-view="minimalist"][data-palette="aurora"][data-theme="dark"] {
+  --paper:#17181e; --sheet:#20212a; --ink:#f4f3f1; --body:#d0d0d6; --muted:#b1b2bd; --line:#3c3d49;
+  --link:#b8bdf0; --btn-1:#444b91; --btn-2:#444b91; --spark-1:#a8add7; --spark-2:#9ca2d3; --spark-3:#b8bdf0; --spark-4:#8d93ba;
+}
+
+/* Alternate layouts share the original profile sections and their link targets. */
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) {
+  --card-wash: var(--sheet); --card-edge: var(--line);
+  --card-shadow: none; --card-shadow-hover: none;
+}
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .hero,
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #neural-circuit { display: none }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) .profile-intro {
+  display: block; position: relative; z-index: 1; padding: clamp(40px,6vw,88px) 0 0; background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.profile-intro-grid { display: grid; grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr); align-items: center; gap: clamp(24px,5vw,70px) }
+.profile-intro-copy { min-width: 0 }
+.profile-specialty { font: 500 12px/1.55 var(--mono); color:var(--link); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px }
+.profile-intro h1 { font-size: 23px; line-height: 1.2; font-weight: 600; margin-bottom: 12px }
+.profile-headline { font: 700 clamp(34px,4.1vw,60px)/1.08 var(--display); letter-spacing: -.035em; color:var(--ink); text-wrap: balance }
+.profile-summary { font-size: clamp(17px,1.7vw,20px); line-height: 1.55; margin-top: 18px; max-width: 42ch }
+.profile-status { display:flex; flex-wrap: wrap; align-items:center; gap: 8px 16px; margin-top: 22px; font-size: 14px; line-height:1.4 }
+.profile-status > span:first-child { display: flex; align-items:center; gap: 7px; padding: 6px 10px; background:color-mix(in srgb,var(--ok) 12%,var(--sheet)); border-radius:999px; color:var(--ink); font-weight:600 }
+.profile-status i { width:8px; height:8px; border-radius: 50%; background:var(--ok) }
+.profile-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px }
+.profile-actions .btn { border-radius:9px; padding: 11px 15px; font-size:14px; min-height:44px }
+.profile-actions .btn:not(.primary) { border-color:var(--line); background:var(--sheet) }
+.profile-feature { min-width:0; border:1px solid var(--line); border-radius:18px; background:var(--sheet); padding:24px; color:var(--body) }
+.profile-feature-top { display:grid; gap:4px; font-size:13px; margin-bottom:20px }
+.profile-feature-top strong { color:var(--ink); font-size:19px }
+.profile-feature > p { border-top:1px solid var(--line); padding-top:14px; font-size:13px; line-height:1.5 }
+.profile-flow { list-style:none; display:grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap:7px; margin:0 0 18px; padding:0 }
+.profile-flow li { position:relative; display:grid; justify-items:center; align-content:center; gap:7px; min-width:0; min-height:86px; padding:8px 4px; border:1px solid var(--line); border-radius:9px; color:var(--ink); font-size:11px; line-height:1.2; text-align:center; background:color-mix(in srgb,var(--link) 7%,var(--sheet)); overflow-wrap:anywhere }
+.profile-flow .ic { color:var(--link) }
+.profile-focus { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; font:500 11px/1.4 var(--mono) }
+.profile-focus span { padding:6px 8px; background:var(--paper); border-radius:6px }
+.profile-impact { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin:clamp(30px,5vw,60px) 0 0; padding:22px 0; border-top:1px solid var(--line) }
+.profile-impact li { display:grid; align-content:start; gap:6px; padding:0 20px; border-left:1px solid var(--line); min-width:0 }
+.profile-impact li:first-child { padding-left:0; border-left:0 }
+.profile-impact strong { font:700 clamp(32px,4vw,50px)/1 var(--display); color:var(--ink); letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.profile-impact span { font-size:14px; line-height:1.35; color:var(--body) }
+
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .wrap > .row { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding-block:52px }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .wrap > .row[hidden] { display:none }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .row > h2 { position:static; font-size:clamp(26px,3vw,36px); line-height:1.15 }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .row > h2 .tile { display:none }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .row > h2 small { display:inline-block; margin-left:14px; vertical-align:middle }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) .close { padding-block:64px 32px; background:var(--sheet) }
+
+/* Detailed: editorial typography, roomy full-width rows and all the original content. */
+:root[data-profile-view="detailed"] #resume-view { --display: Georgia,'Times New Roman',serif; --card-radius:12px }
+:root[data-profile-view="detailed"] .profile-feature { border-radius:4px; padding:30px; background:linear-gradient(135deg,color-mix(in srgb,var(--spark-2) 9%,var(--sheet)),var(--sheet)) }
+:root[data-profile-view="detailed"] .profile-flow { grid-template-columns:1fr; gap:8px }
+:root[data-profile-view="detailed"] .profile-flow li { display:flex; justify-content:flex-start; min-height:42px; padding:9px 15px; gap:12px; font-size:14px; text-align:left; border-radius:4px }
+:root[data-profile-view="detailed"] .profile-impact strong { color:var(--link) }
+:root[data-profile-view="detailed"] .stories { gap:20px }
+:root[data-profile-view="detailed"] .a-body { padding:30px }
+:root[data-profile-view="detailed"] .a-body h3 { font-size:clamp(22px,2.4vw,30px) }
+
+/* Cozy: product-studio panels and a compact technical card grid. */
+:root[data-profile-view="cozy"] #resume-view { --card-radius:16px }
+:root[data-profile-view="cozy"] .profile-feature { background:linear-gradient(135deg,var(--sheet),color-mix(in srgb,var(--link) 12%,var(--sheet))); box-shadow:0 10px 48px color-mix(in srgb,var(--link) 10%,transparent) }
+:root[data-profile-view="cozy"] .profile-impact { gap:12px; border-top:0 }
+:root[data-profile-view="cozy"] .profile-impact li { border:1px solid var(--line); background:var(--sheet); border-radius:12px; padding:18px }
+:root[data-profile-view="cozy"] .stories { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+:root[data-profile-view="cozy"] .stories .alt { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr }
+:root[data-profile-view="cozy"] .stories .mock { order:0; min-height:220px; padding:22px 12px 30px }
+:root[data-profile-view="cozy"] .stories .a-body { align-self:start; padding:18px }
+:root[data-profile-view="cozy"] .stories .a-body h3 { font-size:21px }
+:root[data-profile-view="cozy"] .stories .m-card { max-width:100%; min-width:0 }
+:root[data-profile-view="cozy"] .stories .m-map li { font-size:11px; gap:3px }
+
+/* Minimalist: restrained typesetting, no decorative circuit, short visual blocks.
+   The full sections and expandable details remain reachable. */
+:root[data-profile-view="minimalist"] #resume-view { --display: Georgia,'Times New Roman',serif; --card-radius:4px }
+:root[data-profile-view="minimalist"] .profile-intro-grid { grid-template-columns:minmax(0,1fr) minmax(0,.44fr) }
+:root[data-profile-view="minimalist"] .profile-feature { border:0; border-left:1px solid var(--line); border-radius:0; padding:0 0 0 24px; background:none }
+:root[data-profile-view="minimalist"] .profile-flow { display:none }
+:root[data-profile-view="minimalist"] .profile-feature > p { border:0; padding:0 }
+:root[data-profile-view="minimalist"] .profile-focus span { background:none; padding:0 }
+:root[data-profile-view="minimalist"] #resume-view > .wrap > .row { padding-block:32px; gap:16px }
+:root[data-profile-view="minimalist"] .stories { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+:root[data-profile-view="minimalist"] .stories .alt { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; background:none; box-shadow:none }
+:root[data-profile-view="minimalist"] .stories .alt:last-child { grid-column:1/-1; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); grid-template-rows:auto }
+:root[data-profile-view="minimalist"] .stories .alt:last-child .mock { order:2 }
+:root[data-profile-view="minimalist"] .stories .mock { order:0; min-height:0; padding:18px 14px 28px }
+:root[data-profile-view="minimalist"] .stories .a-body { padding:18px; align-self:start }
+:root[data-profile-view="minimalist"] .stories .a-body h3 { font-size:22px }
+:root[data-profile-view="minimalist"] :is(.w-card,.a-mini,.c-feat,.repo,.edu-card,.s-card,.ways,.b-card,.v3-rows) { background:none; box-shadow:none }
+:root[data-profile-view="minimalist"] .w-card { padding:12px }
+:root[data-profile-view="minimalist"] .w-card.lead { background:none }
+:root[data-profile-view="minimalist"] .c-rail { --rail:28px }
+:root[data-profile-view="minimalist"] .close { padding-block:40px 28px }
+@media (max-width:980px) {
+  .profile-intro-grid, :root[data-profile-view="minimalist"] .profile-intro-grid { grid-template-columns:minmax(0,1fr); gap:20px }
+  :root[data-profile-view="detailed"] .profile-flow { grid-template-columns:repeat(5,minmax(0,1fr)) }
+  :root[data-profile-view="detailed"] .profile-flow li { display:grid; justify-items:center; text-align:center; min-height:76px; padding:8px 3px; font-size:11px }
+  :root[data-profile-view="cozy"] .stories { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  :root[data-profile-view="minimalist"] .profile-feature { padding:0 0 0 18px }
+}
+@media (max-width:640px) {
+  .profile-intro { padding-block-start:32px!important }
+  .profile-headline { font-size:clamp(30px,8vw,42px) }
+  .profile-feature { padding:14px }
+  :root[data-profile-view="detailed"] .profile-feature { padding:14px }
+  .profile-flow { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  :root[data-profile-view="detailed"] .profile-flow { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .profile-impact { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 0 }
+  .profile-impact li { padding:0 12px }
+  .profile-impact li:nth-child(odd) { padding-left:0; border-left:0 }
+  :root[data-profile-view="cozy"] .profile-impact { gap:9px }
+  :root[data-profile-view="cozy"] .profile-impact li { padding:12px; border:1px solid var(--line) }
+  :root:is([data-profile-view="cozy"],[data-profile-view="minimalist"]) .stories { grid-template-columns:minmax(0,1fr) }
+  :root[data-profile-view="minimalist"] .stories .alt:last-child { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr }
+  :root[data-profile-view="minimalist"] .stories .alt:last-child .mock { order:0 }
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .wrap > .row { padding-block:30px; gap:16px }
+  :root[data-profile-view="detailed"] .a-body { padding:18px }
+}
+@media print {
+  .profile-intro { display:none!important }
+  #resume-view > .hero { display:block!important }
+}
