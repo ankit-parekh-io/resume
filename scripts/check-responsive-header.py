@@ -135,10 +135,16 @@ try:
                 # Theme picker must fit the screen and remain usable at every header breakpoint.
                 trigger = page.locator("[data-site-theme]")
                 trigger.click()
-                picker = page.get_by_role("dialog", name="Theme settings")
+                picker = page.get_by_role("dialog", name="Appearance settings")
                 assert picker.is_visible()
                 assert trigger.get_attribute("aria-expanded") == "true"
-                assert picker.get_by_role("radio").count() == 6
+                assert picker.get_by_role("radio").count() == 10
+                assert picker.locator('input[name="portfolio-view"][value="classic"]').is_checked()
+                assert page.locator("h1").count() == 1
+                for view in ("detailed", "cozy", "minimalist", "classic"):
+                    picker.locator(f'input[name="portfolio-view"][value="{view}"] + span').click()
+                    assert page.locator("html").get_attribute("data-profile-view") == view
+                    assert page.get_by_role("heading", level=1).count() == 1
                 pb = picker.bounding_box()
                 assert pb["x"] >= 0 and pb["x"] + pb["width"] <= width + 1, (theme, width, "theme picker overflow")
                 assert pb["y"] >= 0 and pb["y"] + pb["height"] <= 801, (theme, width, "theme picker height")
@@ -529,9 +535,9 @@ try:
                             page.keyboard.press("Escape")
                         trigger = header.locator("[data-site-theme]")
                         trigger.click()
-                        assert page.get_by_role("dialog", name="Theme settings").is_visible()
+                        assert page.get_by_role("dialog", name="Appearance settings" if route_path == "/" else "Theme settings").is_visible()
                         page.keyboard.press("Escape")
-                        assert not page.get_by_role("dialog", name="Theme settings").is_visible()
+                        assert not page.get_by_role("dialog", name="Appearance settings" if route_path == "/" else "Theme settings").is_visible()
                         page.evaluate("window.scrollTo({top:300,behavior:'instant'})")
                         page.wait_for_function("document.querySelector('header.orbit-ready').classList.contains('orbit-scrolled')")
                         assert header.bounding_box()["y"] >= -1
