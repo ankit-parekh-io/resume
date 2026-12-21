@@ -32,7 +32,7 @@ try{
   await step('theme modes and palettes persist across portfolio, projects and blog',async()=>{
     await go('/');
     const html=page.locator('html'), trigger=page.locator('[data-site-theme]');
-    const picker=page.getByRole('dialog',{name:'Theme settings'});
+    const picker=page.getByRole('dialog',{name:/^(Appearance|Theme) settings$/});
     const choose=async(group,value)=>{await picker.locator('input[name="'+group+'"][value="'+value+'"] + span').click();};
     await trigger.click();await picker.waitFor({state:'visible'});
     await choose('portfolio-mode','dark');await choose('portfolio-palette','graphite');
