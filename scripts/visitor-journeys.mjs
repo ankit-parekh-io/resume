@@ -32,7 +32,7 @@ try{
   await step('theme modes and palettes persist across portfolio, projects and blog',async()=>{
     await go('/');
     const html=page.locator('html'), trigger=page.locator('[data-site-theme]');
-    const picker=page.getByRole('dialog',{name:'Theme settings'});
+    const picker=page.getByRole('dialog',{name:/^(Appearance|Theme) settings$/});
     const choose=async(group,value)=>{await picker.locator('input[name="'+group+'"][value="'+value+'"] + span').click();};
     await trigger.click();await picker.waitFor({state:'visible'});
     await choose('portfolio-mode','dark');await choose('portfolio-palette','graphite');
@@ -47,7 +47,7 @@ try{
     assert.equal(await html.getAttribute('data-theme-preference'),'system');
     await page.keyboard.press('Escape');await go('/');assert.equal(await html.getAttribute('data-palette'),'aurora');
   });
-  await step('projects via navigation',async()=>{await go('/');await openPortfolioNav();await page.locator('#siteNav a.oss-nav').click();await page.waitForURL(base+'/open-source-projects/');assert.equal(await page.locator('article.project').count(),7,'Approved seven-project catalogue');assert.equal(await page.getByText('Skip to projects',{exact:true}).count(),0);});
+  await step('projects via navigation',async()=>{await go('/');await openPortfolioNav();await page.locator('#siteNav a.oss-nav').click();await page.waitForURL(base+'/open-source-projects/');assert.deepEqual(await page.locator('article.project').evaluateAll(cards=>cards.map(card=>card.id).sort()),["agentic-engineering-playbook","contributorops","fde-nexus","rebound-ops","showcase-job-search-assistant","zero-to-fde"],'Approved six-project catalogue');assert.equal(await page.getByText('Skip to projects',{exact:true}).count(),0);});
   await step('blog via navigation',async()=>{await go('/open-source-projects/');await page.locator('nav[aria-label="Portfolio navigation"] a[href="/blog/"]').click();await page.waitForURL(base+'/blog/');assert.equal(await page.locator('h1').innerText(),'Engineering Insights');});
   await step('blog via portfolio navigation',async()=>{await go('/');await openPortfolioNav();await page.locator('#siteNav a[href="/blog/"]').click();await page.waitForURL(base+'/blog/');assert.equal(await page.locator('h1').innerText(),'Engineering Insights');});
   await step('article navigation and scroll',async()=>{await go('/blog/');await page.locator('a[href="'+article+'"]').first().click();await page.waitForURL(base+article);assert.ok(await page.locator('.prose p').count()>0);await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));});
