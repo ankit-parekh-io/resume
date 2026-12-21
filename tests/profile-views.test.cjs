@@ -40,7 +40,8 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
       assert.equal(await page.locator('html').getAttribute('data-palette'),palette);
       assert.equal(await page.locator('html').getAttribute('data-profile-view'),view);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`Horizontal overflow: ${width}/${view}/${mode}/${palette}`);
-      assert.equal(await page.locator('h1:visible').count(),1);
+      assert.equal(await page.locator('h1').count(),1);
+      assert.equal(await page.getByRole('heading',{level:1}).count(),1);
       runs++;
      }
     }
