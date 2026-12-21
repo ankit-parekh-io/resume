@@ -4,7 +4,15 @@
   'use strict';
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const MODE_KEY = 'theme', PALETTE_KEY = 'portfolio.palette';
+  const MODE_KEY = 'theme', PALETTE_KEY = 'portfolio.palette', VIEW_KEY = 'portfolio.view';
+  // Only the homepage opts in; shared project/blog controls retain their existing behavior.
+  const profileEnabled = document.currentScript && document.currentScript.hasAttribute('data-profile-views');
+  const views = [
+    {id:'classic',name:'Classic',note:'Original portfolio'},
+    {id:'detailed',name:'Detailed',note:'Warm editorial portfolio'},
+    {id:'cozy',name:'Cozy',note:'Visual AI engineering studio'},
+    {id:'minimalist',name:'Minimalist',note:'Executive overview'}
+  ];
   const modes = [
     {id:'light',label:'Light',icon:'sun'},
     {id:'dark',label:'Dark',icon:'moon'},
@@ -23,12 +31,14 @@
   };
   const svg = name => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icons[name]+'</svg>';
   const gradient = p => 'conic-gradient('+p.swatch.concat(p.swatch[0]).join(',')+')';
-  let preference = 'system', palette = 'aurora';
+  let preference = 'system', palette = 'aurora', view = 'classic';
   let syncControls = () => {};
   function restore() {
     try {
       const mode = localStorage.getItem(MODE_KEY);
       const pal = localStorage.getItem(PALETTE_KEY);
+      const savedView = profileEnabled ? localStorage.getItem(VIEW_KEY) : null;
+      view = views.some(v=>v.id===savedView) ? savedView : 'classic';
       preference = modes.some(m=>m.id===mode) ? mode : 'system';
       palette = palettes.some(p=>p.id===pal) ? pal : 'aurora';
     } catch { /* retain the session preference when storage is unavailable */ }
@@ -42,13 +52,17 @@
     root.dataset.palette = palette;
     root.dataset.themePreference = preference;
     root.style.colorScheme = resolved;
+    if(profileEnabled && root.dataset.profileView !== view){
+      root.dataset.profileView = view;
+      document.dispatchEvent(new CustomEvent('portfolio:viewchange',{detail:{view}}));
+    }
     syncControls();
   }
   restore();
   apply(); // before the first paint; retain the existing theme storage key
   media.addEventListener('change',apply);
   window.addEventListener('storage',event=>{
-    if(event.key===MODE_KEY || event.key===PALETTE_KEY || event.key===null){restore();apply();}
+    if(event.key===MODE_KEY || event.key===PALETTE_KEY || (profileEnabled && event.key===VIEW_KEY) || event.key===null){restore();apply();}
   });
   window.addEventListener('pageshow',()=>{restore();apply();});
 
@@ -120,14 +134,17 @@
     panel.id='portfolio-theme-picker';
     panel.className='theme-picker-panel';
     panel.setAttribute('role','dialog');
-    panel.setAttribute('aria-label','Theme settings');
+    panel.setAttribute('aria-label',profileEnabled?'Appearance settings':'Theme settings');
     panel.hidden=true;
     panel.innerHTML=
       '<fieldset class="theme-picker-field"><legend>Mode</legend><div class="theme-picker-modes">'+
       modes.map(m=>'<label class="theme-picker-mode"><input type="radio" name="portfolio-mode" value="'+m.id+'"><span>'+svg(m.icon)+m.label+'</span></label>').join('')+
       '</div></fieldset><fieldset class="theme-picker-field"><legend>Palette</legend><div class="theme-picker-palettes">'+
       palettes.map(p=>'<label class="theme-picker-palette"><input type="radio" name="portfolio-palette" value="'+p.id+'"><span class="theme-picker-choice"><span class="theme-picker-swatch" aria-hidden="true" style="background:'+gradient(p)+'"></span><span class="theme-picker-copy"><strong>'+p.name+'</strong><small>'+p.note+'</small></span><span class="theme-picker-check">'+svg('check')+'</span></span></label>').join('')+
-      '</div></fieldset>';
+      '</div></fieldset>'+
+      (profileEnabled ? '<fieldset class="theme-picker-field"><legend>Profile view</legend><div class="theme-picker-views">'+
+      views.map(v=>'<label class="theme-picker-view"><input type="radio" name="portfolio-view" value="'+v.id+'"><span><strong>'+v.name+'</strong><small>'+v.note+'</small></span></label>').join('')+
+      '</div></fieldset>' : '');
     const topLayer=typeof panel.showPopover==='function';
     if(topLayer) panel.setAttribute('popover','manual');
     document.body.append(panel);
@@ -166,10 +183,10 @@
       button.querySelector('[data-theme-icon="moon"]').hidden=!dark;
       const current=palettes.find(p=>p.id===palette);
       dot.style.background=gradient(current);
-      const label='Theme settings ('+current.name+', '+(preference==='system'?'Auto':preference==='dark'?'Dark':'Light')+')';
+      const label=(profileEnabled?'Appearance settings':'Theme settings')+' ('+current.name+', '+(preference==='system'?'Auto':preference==='dark'?'Dark':'Light')+(profileEnabled?', '+views.find(v=>v.id===view).name:'')+')';
       button.setAttribute('aria-label',label);
       button.title=label;
-      for(const input of panel.querySelectorAll('input'))input.checked=input.value===(input.name==='portfolio-mode'?preference:palette);
+      for(const input of panel.querySelectorAll('input'))input.checked=input.value===(input.name==='portfolio-mode'?preference:input.name==='portfolio-view'?view:palette);
       position();
     };
     button.addEventListener('click',()=>open?close(true):show());
@@ -180,6 +197,8 @@
         preference=input.value;persist(MODE_KEY,preference);
       }else if(input.name==='portfolio-palette'&&palettes.some(p=>p.id===input.value)){
         palette=input.value;persist(PALETTE_KEY,palette);
+      }else if(profileEnabled&&input.name==='portfolio-view'&&views.some(v=>v.id===input.value)){
+        view=input.value;persist(VIEW_KEY,view);
       }else return;
       apply();
     });
