@@ -141,6 +141,38 @@ try:
                 assert picker.get_by_role("radio").count() == 10
                 assert picker.locator('input[name="portfolio-view"][value="classic"]').is_checked()
                 assert page.locator("h1").count() == 1
+                # Compare every section, not just the hero. Use the local Ask markup
+                # (feature gating and production API configuration are untouched).
+                section_selectors = {
+                    "focus": [".w-feat", ".w-card", ".lead"],
+                    "approach": [".a-quote", "blockquote", ".a-mini"],
+                    "work": [".c-rail", ".c-item", ".c-item > article"],
+                    "selected": [".stories", ".alt", ".a-body"],
+                    "sectors": [".d-wrap", ".d-list", ".d-tab"],
+                    "oss": [".repo", ".explore-grid", ".explore-card"],
+                    "education": [".edu-bento", ".edu-tile", ".edu-degree"],
+                    "courses": [".cs-kpis", ".cs-shelves", ".cs-stack", ".cs-tile"],
+                    "stack": [".skills-grid", ".tech-ai-grid", ".tech-domain-grid"],
+                    "ask": [".ask-grid", ".ask-card", ".ask-how"],
+                    "contact": [".v3-grid", ".v3-rows", ".v3-row"],
+                }
+                ask_was_hidden = page.locator("#ask").evaluate("(el) => el.hidden")
+                page.locator("#ask").evaluate("(el) => el.hidden = false")
+                original_order = page.locator("#resume-view > .wrap > .row").evaluate_all(
+                    "(els) => els.map(el => el.id)"
+                )
+                page.evaluate("""() => {
+                    window.__originalProfileSections = [...document.querySelectorAll('#resume-view section[id]')]
+                        .filter(el => el.matches('.row, #contact'));
+                }""")
+                orders = {}
+                signatures = {}
+                expected_order = {
+                    "detailed": ["focus", "approach", "work", "selected", "sectors", "oss", "education", "courses", "stack", "ask"],
+                    "cozy": ["selected", "focus", "stack", "oss", "work", "approach", "sectors", "courses", "education", "ask"],
+                    "minimalist": ["work", "selected", "focus", "stack", "education", "courses", "sectors", "oss", "approach", "ask"],
+                    "classic": original_order,
+                }
                 for view in ("detailed", "cozy", "minimalist", "classic"):
                     picker.locator(f'input[name="portfolio-view"][value="{view}"] + span').click()
                     assert page.locator("html").get_attribute("data-profile-view") == view
@@ -162,8 +194,37 @@ try:
                         else:
                             assert card.evaluate("(el) => getComputedStyle(el).display") == "grid"
                             assert page.locator(".profile-name").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)") >= 38
+                    orders[view] = page.locator("#resume-view > .wrap > .row").evaluate_all(
+                        "(els) => els.map(el => el.id)"
+                    )
+                    assert orders[view] == expected_order[view], (theme, width, view, "reading order")
+                    assert page.evaluate("""() => window.__originalProfileSections.every(
+                        el => el === document.getElementById(el.id))"""), (view, "section DOM identity")
+                    for section_id in section_selectors:
+                        section = page.locator("#" + section_id)
+                        assert section.count() == 1 and section.is_visible(), (theme, width, view, section_id)
+                        bounds = section.bounding_box()
+                        assert bounds["x"] >= -1 and bounds["x"] + bounds["width"] <= width + 1, (
+                            theme, width, view, section_id, "section bounds")
+                    if width == 1440:
+                        signatures[view] = page.evaluate("""groups => {
+                            const props = ['display', 'gridTemplateColumns', 'gridTemplateRows',
+                                'flexDirection', 'gap', 'borderRadius', 'borderStyle', 'padding',
+                                'fontSize', 'fontFamily', 'order'];
+                            return Object.fromEntries(Object.entries(groups).map(([id, selectors]) => {
+                                const section = document.getElementById(id);
+                                return [id, JSON.stringify([section, ...selectors.map(s => section.querySelector(s))]
+                                    .map(el => props.map(p => getComputedStyle(el)[p])))];
+                            }));
+                        }""", section_selectors)
                     if view == "detailed" and width == 1440:
                         assert page.request.get(origin + "/img/profile-editorial.webp").ok, "Missing editorial hero image"
+                if width == 1440:
+                    for section_id in section_selectors:
+                        assert len({signatures[v][section_id] for v in signatures}) == 4, (
+                            theme, section_id, "all four layouts must be visually distinct")
+                page.locator("#ask").evaluate("(el, hidden) => el.hidden = hidden", ask_was_hidden)
+                page.evaluate("delete window.__originalProfileSections")
                 pb = picker.bounding_box()
                 assert pb["x"] >= 0 and pb["x"] + pb["width"] <= width + 1, (theme, width, "theme picker overflow")
                 assert pb["y"] >= 0 and pb["y"] + pb["height"] <= 801, (theme, width, "theme picker height")
