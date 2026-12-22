@@ -31,118 +31,157 @@
   --link:#b8bdf0; --btn-1:#444b91; --btn-2:#444b91; --spark-1:#a8add7; --spark-2:#9ca2d3; --spark-3:#b8bdf0; --spark-4:#8d93ba;
 }
 
-/* Alternate layouts share the original profile sections and their link targets. */
+/* The appearance picker changes presentation, not content, URLs or saved color mode. */
+:root[data-profile-view="cozy"][data-palette="aurora"][data-theme="light"] {
+  --paper:#eef1fb; --sheet:#fcfcff; --ink:#17203e; --body:#394361; --muted:#5d6586; --line:#ccd4e9;
+  --link:#5138ad; --btn-1:#5036bb; --btn-2:#6948d6; --spark-1:#557dcc; --spark-2:#927cf5; --spark-3:#5138ad; --spark-4:#8093c8; --ok:#197750;
+}
 :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) {
-  --card-wash: var(--sheet); --card-edge: var(--line);
-  --card-shadow: none; --card-shadow-hover: none;
+  --card-wash:var(--sheet); --card-edge:var(--line); --card-shadow:none; --card-shadow-hover:none
 }
 :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .hero,
-:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #neural-circuit { display: none }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #neural-circuit { display:none }
 :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) .profile-intro {
-  display: block; position: relative; z-index: 1; padding: clamp(40px,6vw,88px) 0 0; background: var(--paper); border-bottom: 1px solid var(--line);
+  display:block; position:relative; z-index:1; padding:clamp(32px,5vw,76px) 0 0; background:var(--paper); border-bottom:1px solid var(--line)
 }
-.profile-intro-grid { display: grid; grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr); align-items: center; gap: clamp(24px,5vw,70px) }
-.profile-intro-copy { min-width: 0 }
-.profile-specialty { font: 500 12px/1.55 var(--mono); color:var(--link); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px }
-.profile-intro .profile-name { color: var(--ink); font-family: var(--display); text-wrap: balance; font-size: 23px; line-height: 1.2; font-weight: 600; margin: 0 0 12px }
-.profile-headline { font: 700 clamp(34px,4.1vw,60px)/1.08 var(--display); letter-spacing: -.035em; color:var(--ink); text-wrap: balance }
-.profile-summary { font-size: clamp(17px,1.7vw,20px); line-height: 1.55; margin-top: 18px; max-width: 42ch }
-.profile-status { display:flex; flex-wrap: wrap; align-items:center; gap: 8px 16px; margin-top: 22px; font-size: 14px; line-height:1.4 }
-.profile-status > span:first-child { display: flex; align-items:center; gap: 7px; padding: 6px 10px; background:color-mix(in srgb,var(--ok) 12%,var(--sheet)); border-radius:999px; color:var(--ink); font-weight:600 }
-.profile-status i { width:8px; height:8px; border-radius: 50%; background:var(--ok) }
+.profile-intro-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:clamp(24px,4vw,56px) }
+.profile-intro-copy { min-width:0 }
+.profile-specialty { font:600 11px/1.55 var(--mono); color:var(--link); text-transform:uppercase; letter-spacing:.09em; margin:0 0 16px }
+.profile-name { color:var(--ink); font-family:var(--display); text-wrap:balance; font-size:22px; line-height:1.2; font-weight:600; margin:0 0 12px }
+.profile-headline { font:700 clamp(34px,4.4vw,62px)/1.07 var(--display); letter-spacing:-.043em; color:var(--ink); text-wrap:balance; margin:0 }
+.profile-summary { font-size:clamp(17px,1.65vw,20px); line-height:1.55; margin:22px 0 0; max-width:46ch }
+.profile-status { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin:22px 0 0; font-size:14px; line-height:1.4 }
+.profile-status > span:first-child { display:flex; align-items:center; gap:7px; padding:6px 10px; background:color-mix(in srgb,var(--ok) 12%,var(--sheet)); border-radius:999px; color:var(--ink); font-weight:600 }
+.profile-status i { width:8px; height:8px; border-radius:50%; background:var(--ok) }
 .profile-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px }
-.profile-actions .btn { border-radius:9px; padding: 11px 15px; font-size:14px; min-height:44px }
+.profile-actions .btn { border-radius:8px; padding:11px 16px; font-size:14px; min-height:44px }
 .profile-actions .btn:not(.primary) { border-color:var(--line); background:var(--sheet) }
-.profile-feature { min-width:0; border:1px solid var(--line); border-radius:18px; background:var(--sheet); padding:24px; color:var(--body) }
-.profile-feature-top { display:grid; gap:4px; font-size:13px; margin-bottom:20px }
-.profile-feature-top strong { color:var(--ink); font-size:19px }
-.profile-feature > p { border-top:1px solid var(--line); padding-top:14px; font-size:13px; line-height:1.5 }
-.profile-flow { list-style:none; display:grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap:7px; margin:0 0 18px; padding:0 }
-.profile-flow li { position:relative; display:grid; justify-items:center; align-content:center; gap:7px; min-width:0; min-height:86px; padding:8px 4px; border:1px solid var(--line); border-radius:9px; color:var(--ink); font-size:11px; line-height:1.2; text-align:center; background:color-mix(in srgb,var(--link) 7%,var(--sheet)); overflow-wrap:anywhere }
-.profile-flow .ic { color:var(--link) }
-.profile-focus { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; font:500 11px/1.4 var(--mono) }
-.profile-focus span { padding:6px 8px; background:var(--paper); border-radius:6px }
-.profile-impact { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin:clamp(30px,5vw,60px) 0 0; padding:22px 0; border-top:1px solid var(--line) }
-.profile-impact li { display:grid; align-content:start; gap:6px; padding:0 20px; border-left:1px solid var(--line); min-width:0 }
+.profile-editorial,.profile-feature,.profile-dossier { display:none; min-width:0 }
+.profile-impact { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin:clamp(26px,4vw,48px) 0 0; padding:24px 0; border-top:1px solid var(--line) }
+.profile-impact li { display:grid; align-content:start; gap:7px; padding:0 20px; border-left:1px solid var(--line); min-width:0 }
 .profile-impact li:first-child { padding-left:0; border-left:0 }
-.profile-impact strong { font:700 clamp(32px,4vw,50px)/1 var(--display); color:var(--ink); letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.profile-impact strong { font:700 clamp(30px,4.2vw,48px)/1 var(--display); color:var(--ink); letter-spacing:-.045em; font-variant-numeric:tabular-nums }
 .profile-impact span { font-size:14px; line-height:1.35; color:var(--body) }
-
-:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .wrap > .row { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding-block:52px }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .wrap > .row { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding-block:48px }
 :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .wrap > .row[hidden] { display:none }
-:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .row > h2 { position:static; font-size:clamp(26px,3vw,36px); line-height:1.15 }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .row > h2 { position:static; font-size:clamp(26px,3.2vw,38px); line-height:1.15 }
 :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .row > h2 .tile { display:none }
 :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .row > h2 small { display:inline-block; margin-left:14px; vertical-align:middle }
-:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) .close { padding-block:64px 32px; background:var(--sheet) }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .close { padding-block:44px 32px }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .stories .m-card { max-width:100%; min-width:0; overflow-wrap:anywhere }
+:root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view .stories .m-map li { min-width:0; gap:3px; font-size:11px }
 
-/* Detailed: editorial typography, roomy full-width rows and all the original content. */
-:root[data-profile-view="detailed"] #resume-view { --display: Georgia,'Times New Roman',serif; --card-radius:12px }
-:root[data-profile-view="detailed"] .profile-feature { border-radius:4px; padding:30px; background:linear-gradient(135deg,color-mix(in srgb,var(--spark-2) 9%,var(--sheet)),var(--sheet)) }
-:root[data-profile-view="detailed"] .profile-flow { grid-template-columns:1fr; gap:8px }
-:root[data-profile-view="detailed"] .profile-flow li { display:flex; justify-content:flex-start; min-height:42px; padding:9px 15px; gap:12px; font-size:14px; text-align:left; border-radius:4px }
-:root[data-profile-view="detailed"] .profile-impact strong { color:var(--link) }
-:root[data-profile-view="detailed"] .stories { gap:20px }
-:root[data-profile-view="detailed"] .a-body { padding:30px }
-:root[data-profile-view="detailed"] .a-body h3 { font-size:clamp(22px,2.4vw,30px) }
+/* Detailed — editorial spread: a photographic hero, clay accents, serif headlines,
+   image-first case studies, generous spacing and a warm contact panel. */
+:root[data-profile-view="detailed"] { --display:Georgia,'Times New Roman',serif; --card-radius:12px }
+:root[data-profile-view="detailed"] .profile-intro-grid { grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:clamp(24px,4vw,56px) }
+:root[data-profile-view="detailed"] .profile-headline { font-weight:500; letter-spacing:-.044em; line-height:1.07 }
+:root[data-profile-view="detailed"] .profile-headline span { color:var(--link); font-style:italic }
+:root[data-profile-view="detailed"] .profile-editorial { display:block; margin:0; position:relative; aspect-ratio:1.15; overflow:hidden; border-radius:4px 18px 18px 4px; background:var(--sheet); border:1px solid var(--line) }
+.profile-editorial img { display:block; width:100%;height:100%;object-fit:cover }
+.profile-editorial figcaption { position:absolute; inset:auto 14px 14px auto; display:grid; gap:3px; max-width:calc(100% - 28px); background:var(--sheet); color:var(--ink); padding:14px 17px; border-radius:9px; box-shadow:0 6px 22px #0002; font-size:14px }
+.profile-editorial figcaption strong::before { content:""; display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--ok) }
+.profile-editorial figcaption span { font-size:12px; color:var(--body) }
+:root[data-profile-view="detailed"] .profile-impact strong { color:var(--link); font-weight:500 }
+:root[data-profile-view="detailed"] .profile-impact { padding-block:30px; margin-top:36px }
+:root[data-profile-view="detailed"] .stories { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+:root[data-profile-view="detailed"] .stories .alt { display:flex; flex-direction:column; border-radius:12px }
+:root[data-profile-view="detailed"] .stories .mock { order:-1; min-height:225px; padding:20px 12px 30px }
+:root[data-profile-view="detailed"] .stories .a-body { align-self:stretch; padding:22px; }
+:root[data-profile-view="detailed"] .stories .a-body h3 { font-size:clamp(21px,2.1vw,28px); font-weight:600 }
+:root[data-profile-view="detailed"] .stories .alt:nth-child(odd) .mock { background:color-mix(in srgb,var(--spark-2) 18%,var(--sheet)) }
+:root[data-profile-view="detailed"] .stories .alt:nth-child(even) .mock { background:color-mix(in srgb,var(--spark-1) 16%,var(--sheet)) }
+:root[data-profile-view="detailed"] #work .c-feat { background:var(--sheet); border-radius:4px; border-left:3px solid var(--link) }
+:root[data-profile-view="detailed"] #resume-view .close .v3-grid { background:color-mix(in srgb,var(--link) 9%,var(--sheet)); border:1px solid var(--line); border-radius:16px; padding:clamp(22px,4vw,44px) }
 
-/* Cozy: product-studio panels and a compact technical card grid. */
-:root[data-profile-view="cozy"] #resume-view { --card-radius:16px }
-:root[data-profile-view="cozy"] .profile-feature { background:linear-gradient(135deg,var(--sheet),color-mix(in srgb,var(--link) 12%,var(--sheet))); box-shadow:0 10px 48px color-mix(in srgb,var(--link) 10%,transparent) }
-:root[data-profile-view="cozy"] .profile-impact { gap:12px; border-top:0 }
-:root[data-profile-view="cozy"] .profile-impact li { border:1px solid var(--line); background:var(--sheet); border-radius:12px; padding:18px }
-:root[data-profile-view="cozy"] .stories { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
-:root[data-profile-view="cozy"] .stories .alt { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr }
-:root[data-profile-view="cozy"] .stories .mock { order:0; min-height:220px; padding:22px 12px 30px }
-:root[data-profile-view="cozy"] .stories .a-body { align-self:start; padding:18px }
+/* Cozy — AI engineering studio: bold sans, horizontal workflow visual,
+   metric tiles, dark/light studio surfaces, text-first technical case cards. */
+:root[data-profile-view="cozy"] { --card-radius:16px }
+:root[data-profile-view="cozy"] .profile-intro { background:radial-gradient(ellipse at 85% 20%,color-mix(in srgb,var(--spark-2) 15%,transparent),transparent 55%),var(--paper) }
+:root[data-profile-view="cozy"] .profile-intro-grid { grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr) }
+:root[data-profile-view="cozy"] .profile-headline { font-weight:800; letter-spacing:-.04em }
+:root[data-profile-view="cozy"] .profile-headline span { color:var(--link) }
+:root[data-profile-view="cozy"] .profile-feature { display:block; border:1px solid color-mix(in srgb,var(--link) 36%,var(--line)); border-radius:20px; background:linear-gradient(135deg,var(--sheet),color-mix(in srgb,var(--link) 12%,var(--sheet))); padding:clamp(16px,2.5vw,30px); color:var(--body); box-shadow:0 14px 50px color-mix(in srgb,var(--link) 12%,transparent) }
+.profile-feature-top { display:grid; gap:5px; margin-bottom:22px; font-size:13px }
+.profile-feature-top strong { color:var(--ink); font-size:21px }
+.profile-flow { list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin:0 0 20px; padding:0 }
+.profile-flow li { display:grid; justify-items:center; align-content:center; gap:8px; min-width:0; min-height:94px; padding:9px 3px; border:1px solid var(--line); border-radius:11px; color:var(--ink); font-size:11px; line-height:1.2; text-align:center; background:color-mix(in srgb,var(--link) 7%,var(--sheet)); overflow-wrap:anywhere }
+.profile-flow li:nth-child(4) { background:color-mix(in srgb,var(--link) 18%,var(--sheet)); border-color:var(--link) }
+.profile-flow .ic { color:var(--link) }
+.profile-feature > p { border-top:1px solid var(--line); padding-top:14px; font-size:13px; line-height:1.5 }
+.profile-focus { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; font:500 11px/1.4 var(--mono) }
+.profile-focus span { padding:6px 8px; background:var(--paper); border-radius:6px }
+:root[data-profile-view="cozy"] .profile-impact { gap:12px; border-top:0; padding-top:0 }
+:root[data-profile-view="cozy"] .profile-impact li { border:1px solid var(--line); background:var(--sheet); border-radius:12px; padding:18px; box-shadow:0 4px 14px color-mix(in srgb,var(--link) 5%,transparent) }
+:root[data-profile-view="cozy"] .stories { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+:root[data-profile-view="cozy"] .stories .alt { display:flex; flex-direction:column; background:var(--sheet); border-radius:14px; }
+:root[data-profile-view="cozy"] .stories .a-body { order:-1; align-self:stretch; flex:1; padding:18px }
 :root[data-profile-view="cozy"] .stories .a-body h3 { font-size:21px }
-:root[data-profile-view="cozy"] .stories .m-card { max-width:100%; min-width:0 }
-:root[data-profile-view="cozy"] .stories .m-map li { font-size:11px; gap:3px }
+:root[data-profile-view="cozy"] .stories .mock { order:0; min-height:220px; margin:0 12px 12px; padding:18px 8px 30px; border-radius:10px; background:color-mix(in srgb,var(--link) 6%,var(--paper)); border:1px solid var(--line) }
+:root[data-profile-view="cozy"] #work .c-item > article { background:var(--sheet); padding:18px; border:1px solid var(--line); border-radius:14px }
+:root[data-profile-view="cozy"] #resume-view .close .v3-grid { background:linear-gradient(135deg,var(--sheet),color-mix(in srgb,var(--link) 15%,var(--sheet))); border:1px solid var(--line); border-radius:18px; padding:clamp(22px,4vw,44px) }
 
-/* Minimalist: restrained typesetting, no decorative circuit, short visual blocks.
-   The full sections and expandable details remain reachable. */
-:root[data-profile-view="minimalist"] #resume-view { --display: Georgia,'Times New Roman',serif; --card-radius:4px }
-:root[data-profile-view="minimalist"] .profile-intro-grid { grid-template-columns:minmax(0,1fr) minmax(0,.44fr) }
-:root[data-profile-view="minimalist"] .profile-feature { border:0; border-left:1px solid var(--line); border-radius:0; padding:0 0 0 24px; background:none }
-:root[data-profile-view="minimalist"] .profile-flow { display:none }
-:root[data-profile-view="minimalist"] .profile-feature > p { border:0; padding:0 }
-:root[data-profile-view="minimalist"] .profile-focus span { background:none; padding:0 }
-:root[data-profile-view="minimalist"] #resume-view > .wrap > .row { padding-block:32px; gap:16px }
+/* Minimalist — executive document: oversized masthead, factual sidebar,
+   ruled sections and a 2+1 portfolio showcase with no ornamental card chrome. */
+:root[data-profile-view="minimalist"] { --display:Georgia,'Times New Roman',serif; --card-radius:4px }
+:root[data-profile-view="minimalist"] .profile-intro { padding-top:clamp(26px,4vw,58px) }
+:root[data-profile-view="minimalist"] .profile-intro-grid { grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); align-items:start }
+:root[data-profile-view="minimalist"] .profile-specialty, :root[data-profile-view="minimalist"] .profile-status { display:none }
+:root[data-profile-view="minimalist"] .profile-name { font-size:clamp(38px,5.2vw,72px); font-weight:700; letter-spacing:-.04em; margin-bottom:12px }
+:root[data-profile-view="minimalist"] .profile-headline { font-size:clamp(30px,3.65vw,51px); font-weight:500; letter-spacing:-.03em; line-height:1.12 }
+:root[data-profile-view="minimalist"] .profile-summary { margin-top:18px }
+:root[data-profile-view="minimalist"] .profile-actions .btn { border-radius:3px; background:none }
+:root[data-profile-view="minimalist"] .profile-actions .primary { background:var(--btn-1); color:var(--on-btn) }
+:root[data-profile-view="minimalist"] .profile-dossier { display:block; border-left:1px solid var(--line); padding-left:24px }
+.profile-dossier-status { display:grid; gap:4px; color:var(--ink); padding-bottom:16px; margin:0; font-size:15px }
+.profile-dossier-status strong::before { content:""; display:inline-block; height:8px; width:8px; border-radius:50%; background:var(--ok); margin-right:9px }
+.profile-dossier-status span { font-size:13px; color:var(--body) }
+.profile-dossier dl { margin:0; padding:12px 0; border-block:1px solid var(--line) }
+.profile-dossier dl div { display:grid; grid-template-columns:85px minmax(0,1fr); gap:8px; padding:5px 0; font-size:13px; line-height:1.4 }
+.profile-dossier dt { font:600 11px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--muted) }
+.profile-dossier dd { margin:0; color:var(--ink) }
+.profile-architecture { height:160px; display:grid; place-items:center; position:relative; overflow:hidden; margin-top:12px; perspective:400px; background:repeating-linear-gradient(0deg,transparent 0 24px,color-mix(in srgb,var(--line) 45%,transparent) 25px),repeating-linear-gradient(90deg,transparent 0 24px,color-mix(in srgb,var(--line) 45%,transparent) 25px) }
+.profile-architecture i { position:absolute; width:52%; height:48%; transform:rotateX(52deg) rotateZ(-36deg); border:1px solid color-mix(in srgb,var(--link) 65%,var(--line)); background:color-mix(in srgb,var(--link) 12%,transparent) }
+.profile-architecture i:nth-child(1) { top:12%; }
+.profile-architecture i:nth-child(2) { top:28%; background:color-mix(in srgb,var(--link) 18%,transparent) }
+.profile-architecture i:nth-child(3) { top:44%; background:color-mix(in srgb,var(--link) 25%,transparent) }
+:root[data-profile-view="minimalist"] #resume-view > .wrap > .row { padding-block:30px; gap:18px }
 :root[data-profile-view="minimalist"] .stories { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
-:root[data-profile-view="minimalist"] .stories .alt { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; background:none; box-shadow:none }
-:root[data-profile-view="minimalist"] .stories .alt:last-child { grid-column:1/-1; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); grid-template-rows:auto }
+:root[data-profile-view="minimalist"] .stories .alt { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; background:none; box-shadow:none; border-radius:4px }
+:root[data-profile-view="minimalist"] .stories .alt:last-child { grid-column:1/-1; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); grid-template-rows:auto }
+:root[data-profile-view="minimalist"] .stories .mock { order:0; min-height:0; padding:18px 12px 28px; background:color-mix(in srgb,var(--link) 5%,var(--sheet)) }
 :root[data-profile-view="minimalist"] .stories .alt:last-child .mock { order:2 }
-:root[data-profile-view="minimalist"] .stories .mock { order:0; min-height:0; padding:18px 14px 28px }
 :root[data-profile-view="minimalist"] .stories .a-body { padding:18px; align-self:start }
-:root[data-profile-view="minimalist"] .stories .a-body h3 { font-size:22px }
-:root[data-profile-view="minimalist"] :is(.w-card,.a-mini,.c-feat,.repo,.edu-card,.s-card,.ways,.b-card,.v3-rows) { background:none; box-shadow:none }
-:root[data-profile-view="minimalist"] .w-card { padding:12px }
-:root[data-profile-view="minimalist"] .w-card.lead { background:none }
-:root[data-profile-view="minimalist"] .c-rail { --rail:28px }
-:root[data-profile-view="minimalist"] .close { padding-block:40px 28px }
-@media (max-width:980px) {
-  .profile-intro-grid, :root[data-profile-view="minimalist"] .profile-intro-grid { grid-template-columns:minmax(0,1fr); gap:20px }
-  :root[data-profile-view="detailed"] .profile-flow { grid-template-columns:repeat(5,minmax(0,1fr)) }
-  :root[data-profile-view="detailed"] .profile-flow li { display:grid; justify-items:center; text-align:center; min-height:76px; padding:8px 3px; font-size:11px }
-  :root[data-profile-view="cozy"] .stories { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  :root[data-profile-view="minimalist"] .profile-feature { padding:0 0 0 18px }
+:root[data-profile-view="minimalist"] .stories .a-body h3 { font-size:23px; font-weight:600 }
+:root[data-profile-view="minimalist"] #work .c-rail::before, :root[data-profile-view="minimalist"] #work .c-dot { display:none }
+:root[data-profile-view="minimalist"] #work .c-item { border-bottom:1px solid var(--line); padding-block:18px }
+:root[data-profile-view="minimalist"] #work .c-item:last-child { border-bottom:0 }
+:root[data-profile-view="minimalist"] #work .c-feat { background:none; border:0; padding:0 }
+:root[data-profile-view="minimalist"] :is(.w-card,.a-mini,.repo,.edu-card,.s-card,.ways,.b-card,.v3-rows) { background:none; box-shadow:none }
+:root[data-profile-view="minimalist"] #resume-view .close .v3-grid { border-top:2px solid var(--ink); padding-top:26px }
+
+@media (max-width:1000px) {
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) .profile-intro-grid { grid-template-columns:minmax(0,1fr); gap:24px }
+  :root[data-profile-view="detailed"] .profile-editorial { aspect-ratio:1.85; max-height:440px }
+  :root:is([data-profile-view="cozy"],[data-profile-view="detailed"]) .stories { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  :root[data-profile-view="minimalist"] .profile-dossier { border-left:0; border-top:1px solid var(--line); padding:18px 0 0 }
 }
 @media (max-width:640px) {
-  .profile-intro { padding-block-start:32px!important }
-  .profile-headline { font-size:clamp(30px,8vw,42px) }
-  .profile-feature { padding:14px }
-  :root[data-profile-view="detailed"] .profile-feature { padding:14px }
+  .profile-intro { padding-block-start:30px!important }
+  .profile-headline { font-size:clamp(30px,8vw,40px) }
+  :root[data-profile-view="detailed"] .profile-editorial { aspect-ratio:1.25 }
+  .profile-editorial figcaption { padding:10px 12px; inset:auto 9px 9px }
   .profile-flow { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  :root[data-profile-view="detailed"] .profile-flow { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .profile-impact { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 0 }
   .profile-impact li { padding:0 12px }
   .profile-impact li:nth-child(odd) { padding-left:0; border-left:0 }
-  :root[data-profile-view="cozy"] .profile-impact { gap:9px }
+  :root[data-profile-view="cozy"] .profile-impact { gap:10px }
   :root[data-profile-view="cozy"] .profile-impact li { padding:12px; border:1px solid var(--line) }
-  :root:is([data-profile-view="cozy"],[data-profile-view="minimalist"]) .stories { grid-template-columns:minmax(0,1fr) }
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) .stories { grid-template-columns:minmax(0,1fr) }
   :root[data-profile-view="minimalist"] .stories .alt:last-child { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr }
   :root[data-profile-view="minimalist"] .stories .alt:last-child .mock { order:0 }
   :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view > .wrap > .row { padding-block:30px; gap:16px }
-  :root[data-profile-view="detailed"] .a-body { padding:18px }
+  :root[data-profile-view="detailed"] .stories .a-body { padding:18px }
 }
 @media print {
   .profile-intro { display:none!important }
