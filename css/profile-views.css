@@ -481,8 +481,7 @@
   .profile-intro-grid:has(.system-map) > :is(.profile-editorial,.profile-feature,.profile-dossier) { display:none!important }
   :root[data-profile-view="minimalist"] .profile-intro-grid:has(.system-map) .profile-status { display:flex }
   .system-map { margin:28px auto 0; width:100%; max-width:620px; min-width:0; align-self:center; container-type:inline-size; color:var(--ink) }
-  .system-map figcaption,.sm-index { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:5px; font:12px/1.5 var(--mono); color:var(--muted) }
-  .system-map figcaption { margin-bottom:12px }
+  .sm-index { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:5px; font:12px/1.5 var(--mono); color:var(--muted) }
   .sm-board {
     position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12%;
     border:1px solid var(--line); border-radius:17px; padding:6% 4%;
@@ -515,14 +514,14 @@
     .sm-board { column-gap:10%; padding-inline:3% }
     .sm-caption::before { display:none }
     .sm-node { gap:6px; padding:8px }
-    .sm-index,.system-map figcaption { font-size:11px }
+    .sm-index { font-size:11px }
     .sm-detail { min-height:9em }
   }
 }
 @media screen and (min-width:961px) {
   .hero .wrap:has(.system-map) {
     grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:3vw;
-    grid-template-areas:"pills cards" "hi cards" "h1 cards" "lede cards" "cta cards";
+    grid-template-areas:"pills cards" "hi cards" "h1 cards" "cta cards";
   }
   .hero .system-map { grid-area:cards; margin:0 }
 }

@@ -1,5 +1,4 @@
-/* Hero redesign: visuals and layout only. Copy and markup are unchanged.
-   Loaded after the inline styles in index.html, so it overrides them by order. */
+/* Hero layout overrides the inline styles in index.html. */
 
 .hero {
   --grid: color-mix(in srgb, var(--ink) 7%, transparent);
@@ -35,35 +34,47 @@
 .hero .role-pills .role-dot { width: 7px; height: 7px; background: linear-gradient(135deg, var(--spark-1), var(--spark-3)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--spark-3) 20%, transparent) }
 
 /* Greeting and headline */
-.hero .hi { font: 500 21px/1.2 var(--display); letter-spacing: -.01em; color: var(--body) }
+.hero .hi { margin-bottom: 16px; font: 500 clamp(36px, 3.3vw, 44px)/1.1 var(--display); letter-spacing: -.025em; color: var(--body) }
 .hero .hi b { font-weight: 800 }
 .hero .statement {
-  max-width: none; margin-top: 10px;
+  max-width: none; margin-top: 0;
+  color: color-mix(in srgb, var(--body) 85%, white);
   font-size: clamp(26px, 2.5vw, 34px); font-weight: 800; line-height: 1.18; letter-spacing: -.026em;
 }
+.hero .statement .typed { white-space: pre-line }
 .hero .caret { width: .08em; height: .84em; background: linear-gradient(180deg, var(--spark-1), var(--spark-4)); border-radius: 2px }
 
-/* Paragraph with an accent rail */
-.hero .lede {
-  position: relative; max-width: none; margin-top: 0;
-  padding-left: 22px; font-size: 17.5px; line-height: 1.65;
-}
-.hero .lede::before {
-  content: ""; position: absolute; left: 0; top: 5px; bottom: 5px; width: 3px; border-radius: 3px;
-  background: linear-gradient(180deg, var(--spark-1), var(--spark-3) 60%, var(--spark-4));
-}
-
 /* Buttons */
-.hero .cta { margin-top: 28px; gap: 10px }
-.hero .btn { padding: 12px 22px; font-size: 15.5px; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease }
+.hero .cta { flex-wrap: nowrap; margin-top: 26px; gap: 8px }
+.hero .btn {
+  position: relative; overflow: hidden; flex: none; white-space: nowrap;
+  padding: 9px 13px; font-size: 13px; gap: 6px;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s ease, border-color .28s ease, background-color .28s ease;
+}
+.hero .btn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+  transform: translateX(-115%); transition: transform .55s ease;
+}
+.hero .btn .ic { transition: transform .28s cubic-bezier(.2, .8, .2, 1) }
 .hero .btn.primary { box-shadow: 0 12px 26px -12px var(--btn-1), 0 1px 0 rgba(255, 255, 255, .25) inset }
-.hero .btn.primary:hover { box-shadow: 0 16px 30px -12px var(--btn-1), 0 1px 0 rgba(255, 255, 255, .25) inset }
+.hero .btn.primary:hover { box-shadow: 0 20px 34px -10px var(--btn-1), 0 1px 0 rgba(255, 255, 255, .25) inset }
 .hero .btn:not(.primary) {
   border-color: color-mix(in srgb, var(--ink) 30%, transparent);
   background: color-mix(in srgb, var(--sheet) 70%, transparent);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
-.hero .btn:not(.primary):hover { border-color: var(--link) }
+.hero .btn:not(.primary):hover {
+  border-color: var(--link);
+  background: color-mix(in srgb, var(--link) 8%, var(--sheet));
+  box-shadow: 0 14px 28px -18px var(--link);
+}
+.hero .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
+@media (hover: hover) {
+  .hero .btn:hover { transform: translateY(-4px) scale(1.02) }
+  .hero .btn:hover::after { transform: translateX(115%) }
+  .hero .btn:hover .ic { transform: translateX(3px) }
+}
 
 /* Expertise: a stacked panel of rows, each with a gradient icon tile */
 .hero .expertise-cards { grid-template-columns: 1fr; gap: 10px; max-width: none; margin: 26px 0 0 }
@@ -93,19 +104,18 @@
 .hero .expertise-card:hover { transform: translateY(-2px); border-color: var(--link); box-shadow: 0 1px 0 color-mix(in srgb, #fff 35%, transparent) inset, 0 20px 38px -20px var(--glow-1) }
 .hero .expertise-card:hover::after { color: var(--link); transform: translateX(4px) }
 
-/* Wide screens: headline across the top, story on the left, expertise panel on the right */
+/* Wide screens: headline across the top, actions on the left, expertise panel on the right */
 @media (min-width: 961px) {
-  .hero { padding-block: 64px 72px }
+  .hero { padding-block: 40px }
   .hero .wrap {
     display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: 56px; align-items: start;
-    grid-template-areas: "pills pills" "hi hi" "h1 h1" "lede cards" "cta cards";
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas: "pills pills" "hi hi" "h1 h1" "cta cards";
+    grid-template-rows: auto auto auto 1fr;
   }
   .hero .role-pills { grid-area: pills }
   .hero .hi { grid-area: hi }
-  .hero .statement { grid-area: h1; margin-bottom: 16px }
-  .hero .lede { grid-area: lede }
-  .hero .cta { grid-area: cta; align-self: start }
+  .hero .statement { grid-area: h1; margin-bottom: 8px }
+  .hero .cta { grid-area: cta; align-self: start; margin-top: 48px }
   .hero .expertise-cards { grid-area: cards; margin: 0; align-self: start }
 }
 
@@ -113,19 +123,29 @@
   .hero { padding-block: 32px 36px }
   .hero .role-pills { margin-bottom: 18px }
   .hero .role-pills .role-pill { font-size: 10.5px; letter-spacing: .1em; padding: 7px 11px 7px 10px }
-  .hero .hi { font-size: 18px }
+  .hero .hi { font-size: 26px }
   .hero .statement { font-size: 22px }
-  .hero .lede { font-size: 16px; padding-left: 16px }
+  .hero .cta { margin-top: 32px; gap: 6px }
+  .hero .btn { min-height: 40px; padding: 8px; font-size: clamp(10px, 3.2vw, 12px); gap: 4px }
+  .hero .btn .ic { width: 13px; height: 13px }
   .hero .expertise-card { padding: 14px 42px 14px 14px; column-gap: 13px }
   .hero .expertise-card .ic { width: 42px; height: 42px; padding: 10px }
   .hero .expertise-card { grid-template-columns: 42px minmax(0, 1fr) }
 }
 @media (max-width: 420px) {
   .hero .role-pills .role-pill { font-size: 10px; letter-spacing: .05em; padding: 7px 10px 7px 9px; gap: 7px }
+  .hero .btn .ic { display: none }
+}
+@media (max-width: 340px) {
+  .hero .cta { gap: 4px }
+  .hero .btn { padding-inline: 6px }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero .btn, .hero .expertise-card, .hero .expertise-card::after { transition: none }
+  .hero .statement .sizer:not(:first-child) { display: none }
+  .hero .btn, .hero .btn::after, .hero .btn .ic, .hero .expertise-card, .hero .expertise-card::after { transition: none }
+  .hero .btn:hover, .hero .btn:hover .ic { transform: none }
+  .hero .btn::after { display: none }
   .hero .expertise-card:hover { transform: none }
 }
 @media print {

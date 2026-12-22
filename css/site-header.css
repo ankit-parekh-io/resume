@@ -143,6 +143,28 @@ header.top nav > a, header.project-header nav > a, header.top .res-btn {
   padding: 9px 10px;
   transition: color .2s, background-color .2s, box-shadow .2s;
 }
+header.top nav > a:not(.ask-nav), header.top .res-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+header.top nav > a:not(.ask-nav) { position: relative; }
+header.top nav > a:not(.ask-nav)::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px;
+  border-radius: 2px; background: var(--link);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s var(--orbit-ease);
+}
+header.top nav > a:not(.ask-nav):is(:hover,:focus-visible)::after { transform: scaleX(1); }
+header.top .nav-link-icon {
+  display: block; flex: none; width: 16px; height: 16px; color: var(--muted);
+  transition: color .25s, transform .35s var(--orbit-ease), filter .35s;
+}
+header.top nav > a:not(.ask-nav):is(:hover,:focus-visible) .nav-link-icon,
+header.top .res-btn:is(:hover,:focus-visible,[aria-expanded="true"]) .nav-link-icon {
+  color: var(--link);
+  transform: translateY(-2px) rotate(-8deg) scale(1.12);
+  filter: drop-shadow(0 2px 5px color-mix(in srgb, var(--link) 45%, transparent));
+}
+header.top .res-btn .res-chevron { margin-left: 2px; }
 header.top nav > a:is(:hover,:focus-visible,[aria-current]),
 header.project-header nav > a:is(:hover,:focus-visible,[aria-current]),
 header.top .res-btn:is(:hover,:focus-visible,[aria-expanded="true"]) {
@@ -159,6 +181,20 @@ header.top nav > a[aria-current], header.project-header nav > a[aria-current] {
   box-shadow: inset 0 -2px var(--orbit-accent);
 }
 header.top .res-btn { border: 1px solid var(--line); }
+@media (min-width: 1280px) {
+  header.top.nav-ready nav > a:not(.ask-nav):not(:first-child)::before,
+  header.top.nav-ready .res::before {
+    content: ""; position: absolute; left: -5px; top: 50%;
+    width: 1px; height: 18px; transform: translateY(-50%);
+    background: color-mix(in srgb, var(--line) 75%, var(--muted));
+    pointer-events: none;
+  }
+}
+@media (min-width: 1451px) {
+  header.top.nav-ready > .wrap > nav { gap: 8px; }
+  header.top.nav-ready nav > a:not(.ask-nav),
+  header.top.nav-ready .res-btn { padding-inline: 11px; }
+}
 header.top .res-menu:not([hidden]) {
   border-radius: 12px;
   animation: orbit-menu-in .22s var(--orbit-ease) both;
@@ -193,11 +229,11 @@ header.top nav > a.ask-nav:is(:hover,:focus-visible) {
 @media (prefers-reduced-motion: no-preference) {
   header.top nav > a.ask-nav:is(:hover,:focus-visible) .ask-nav-icon { transform: rotate(-10deg) scale(1.12); }
 }
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   header.top.nav-ready nav > a.ask-nav:not([hidden]) { min-height: 44px; }
 }
 /* At the narrowest desktop breakpoint retain the full label and all nav controls. */
-@media (min-width: 1200px) and (max-width: 1279px) {
+@media (min-width: 1280px) and (max-width: 1359px) {
   header.top.nav-ready nav > a.ask-nav:not([hidden]) { padding-inline: 12px; gap: 5px }
   header.top nav > a.ask-nav .ask-nav-icon { display: none }
 }
@@ -258,11 +294,11 @@ header.orbit-article .reading-progress {
   height: 2px;
   border-radius: 2px;
 }
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   header.top, header.project-header { min-height: 64px; }
   header.orbit-scrolled > .wrap, header.orbit-scrolled > .project-header-inner { min-height: 54px; }
 }
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   header.top.nav-ready > .wrap { padding-block: 5px; gap: 8px; }
   header.top.nav-ready > .wrap > nav {
     position: absolute;
@@ -280,6 +316,7 @@ header.orbit-article .reading-progress {
   }
   header.top.nav-ready nav > a, header.top.nav-ready .res-btn { min-height: 44px; }
   header.top.nav-ready .orbit-nav::before { display: none; }
+  header.top nav > a:not(.ask-nav)::after { display: none; }
   header.top.nav-ready .orbit-nav > a:not(.ask-nav):is(:hover,:focus-visible) {
     background-color: color-mix(in srgb, var(--orbit-accent) 11%, transparent);
   }
@@ -307,8 +344,11 @@ header.orbit-article .reading-progress {
   }
   header.top .site-brand:is(:hover,:focus-visible) .brand-mark,
   header.project-header .site-brand:is(:hover,:focus-visible) .brand-mark,
-  header.top .btn-theme:hover > span, header.project-header .btn-theme:hover > span {
+  header.top .btn-theme:hover > span, header.project-header .btn-theme:hover > span,
+  header.top nav > a:not(.ask-nav):is(:hover,:focus-visible) .nav-link-icon,
+  header.top .res-btn:is(:hover,:focus-visible,[aria-expanded="true"]) .nav-link-icon {
     transform: none;
+    filter: none;
   }
 }
 @media print { header.top, header.project-header { display: none !important; } }

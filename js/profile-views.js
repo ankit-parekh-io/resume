@@ -47,8 +47,8 @@
   ];
   const map = document.createElement('figure');
   map.className = 'system-map';
+  map.setAttribute('aria-label', 'Engineering system map');
   map.innerHTML = `
-    <figcaption><span>Fig. 01 — Engineering system</span><span>Illustrative map</span></figcaption>
     <div class="sm-board">
       <svg class="sm-lines" aria-hidden="true" width="100%" height="100%">
         ${cards.map(() => '<g><path/><path pathLength="100"/><circle r="3"/></g>').join('')}
