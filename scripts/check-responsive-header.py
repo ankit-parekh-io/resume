@@ -145,6 +145,25 @@ try:
                     picker.locator(f'input[name="portfolio-view"][value="{view}"] + span').click()
                     assert page.locator("html").get_attribute("data-profile-view") == view
                     assert page.get_by_role("heading", level=1).count() == 1
+                    # Distinct hero compositions: the editorial photo, engineering flow,
+                    # and executive dossier are mutually exclusive and never visible in Classic.
+                    for selector, active in ((".profile-editorial", "detailed"), (".profile-feature", "cozy"), (".profile-dossier", "minimalist")):
+                        assert page.locator(selector).is_visible() == (view == active), (theme, width, view, selector)
+                    assert page.locator(".hero").is_visible() == (view == "classic"), (theme, width, view)
+                    if view != "classic":
+                        assert page.locator(".profile-intro").is_visible(), (theme, width, view)
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (theme, width, view, "profile overflow")
+                        card = page.locator("#selected .stories .alt").first
+                        if view in ("detailed", "cozy"):
+                            assert card.evaluate("(el) => getComputedStyle(el).display") == "flex"
+                            artwork = card.locator(".mock").bounding_box()
+                            copy = card.locator(".a-body").bounding_box()
+                            assert (artwork["y"] < copy["y"]) == (view == "detailed"), (theme, width, view, "case card composition")
+                        else:
+                            assert card.evaluate("(el) => getComputedStyle(el).display") == "grid"
+                            assert page.locator(".profile-name").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)") >= 38
+                    if view == "detailed" and width == 1440:
+                        assert page.request.get(origin + "/img/profile-editorial.webp").ok, "Missing editorial hero image"
                 pb = picker.bounding_box()
                 assert pb["x"] >= 0 and pb["x"] + pb["width"] <= width + 1, (theme, width, "theme picker overflow")
                 assert pb["y"] >= 0 and pb["y"] + pb["height"] <= 801, (theme, width, "theme picker height")
