@@ -25,5 +25,11 @@
   html.theme-shifting body,html.theme-shifting header,html.theme-shifting main section,html.theme-shifting .theme-picker-panel,html.theme-shifting .recruiter-tools>*{transition:background-color .24s ease,color .24s ease,border-color .24s ease}
 }
 @media print{.recruiter-tools,.recruiter-dialog{display:none!important}}
-@media(min-width:1200px){header.top.nav-ready .recruiter-tools,header.top.nav-ready .btn-theme{order:0}header.top.nav-ready .top nav{min-width:0}}
+@media(min-width:1200px){header.top.nav-ready .recruiter-tools,header.top.nav-ready .btn-theme{order:0}header.top.nav-ready nav{min-width:0}}
 .de-header .recruiter-tools{order:0}
+
+@media(min-width:1200px) and (max-width:1450px){
+  header.top.nav-ready nav .oss-nav-full,header.top.nav-ready nav .ask-nav-full{display:none}
+  header.top.nav-ready nav .oss-nav-short,header.top.nav-ready nav .ask-nav-short{display:inline}
+  header.top.nav-ready nav>a,header.top.nav-ready .res-btn{padding-inline:6px}
+}
