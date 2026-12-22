@@ -154,7 +154,7 @@ try:
                     assert not dialog.is_visible()
                     page.wait_for_function("document.activeElement === document.querySelector('.recruiter-search')")
                     assert header.locator(".recruiter-language").get_attribute("aria-expanded") == "false"
-                if width < 1200:
+                if width < 1280:
                     assert toggle.is_visible() and not nav.is_visible()
                     toggle.click()
                     assert nav.is_visible() and toggle.get_attribute("aria-expanded") == "true"
@@ -167,7 +167,7 @@ try:
                     b = item.bounding_box()
                     assert b and b["x"] >= -1 and b["x"] + b["width"] <= width + 1, (theme, width, item.inner_text(), b)
                     assert item.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), (theme, width, "clipped label")
-                if width >= 1200:
+                if width >= 1280:
                     ys = [el.bounding_box()["y"] for el in links.all()]
                     assert max(ys) - min(ys) < 2, (theme, width, "wrapped desktop links")
                 page.locator("#resBtn").click()
@@ -175,7 +175,7 @@ try:
                 assert page.locator("#resMenu a").all_inner_texts() == ["PDF", "Word"]
                 page.keyboard.press("Escape")
                 assert not page.locator("#resMenu").is_visible()
-                if width < 1200:
+                if width < 1280:
                     assert nav.is_visible()
                     page.keyboard.press("Escape")
                     assert not nav.is_visible() and toggle.get_attribute("aria-expanded") == "false"
