@@ -79,7 +79,7 @@
   @container (max-width: 399px) { .ask-how { grid-template-columns: minmax(0, 1fr) } }
 }
 
-/* Launcher: a round button with an always-visible tooltip. It sits at the bottom of the stack, below the
+/* Launcher: a round button with a contextual tooltip. It sits at the bottom of the stack, below the
    table-of-contents button, and takes that button's place on wider screens. Offsets come from --fab-bottom (see index.html). */
 .ask-launch {
   --ask-size: 52px; --ask-bottom: var(--fab-bottom);
@@ -101,10 +101,24 @@
   padding: 7px 12px; border-radius: 10px; white-space: nowrap;
   font: 600 13px/1.2 var(--text); letter-spacing: .01em; color: var(--paper); background: var(--ink);
   box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .35);
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(4px);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
 }
 .ask-launch-label::after { content: ""; position: absolute; right: -4px; top: 50%; width: 9px; height: 9px; background: inherit; border-radius: 2px; transform: translateY(-50%) rotate(45deg) }
-/* The tooltip steps aside while the chat panel is open */
+/* Mouse hover and keyboard focus are intentional; touch taps open the panel
+   without leaving a sticky tooltip. Keep the accessible name on the button. */
+.ask-launch[aria-expanded="false"]:focus-visible .ask-launch-label {
+  opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ask-launch[aria-expanded="false"]:hover .ask-launch-label {
+    opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+  }
+}
 .ask-launch[aria-expanded="true"] .ask-launch-label { display: none }
+@media (prefers-reduced-motion: reduce) {
+  .ask-launch-label { transition: none; transform: none }
+}
 
 /* Chat panel */
 .ask-panel { --ask-panel-bottom: calc(var(--fab-bottom) + 64px); position: fixed; z-index: 42; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: var(--ask-panel-bottom); display: flex; flex-direction: column; width: min(404px, calc(100vw - 32px)); height: min(590px, calc(100vh - 200px)); height: min(590px, calc(100dvh - var(--ask-panel-bottom) - 24px)); overflow: hidden; background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -14px color-mix(in srgb, var(--spark-3) 42%, transparent), 0 8px 24px rgba(0, 0, 0, .16); animation: ask-in .18s ease-out }
