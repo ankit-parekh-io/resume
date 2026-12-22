@@ -27,3 +27,89 @@
   document.addEventListener('portfolio:viewchange',sync);
   sync();
 })();
+
+// A single illustrative map follows the active hero. Keep the static panels
+// as fallbacks when scripting is unavailable and for the print resume.
+(() => {
+  const classic = document.querySelector('.hero .wrap');
+  const alternate = document.querySelector('.profile-intro-grid');
+  if (!classic || !alternate) return;
+
+  const cards = [
+    ['code-xml', 'Full Stack Engineering', ['React', 'Node.js', 'FastAPI'], 'UI · API · DB',
+      'React renders the interface, Node.js routes requests and FastAPI runs the service logic.'],
+    ['cloud', 'Cloud Infrastructure', ['Azure', 'AWS', 'SQS'], 'Async messaging',
+      'A queue lets workers process requests in the background and retry failed jobs.'],
+    ['bot', 'AI Agents & RAG', ['LangGraph', 'Azure AI Foundry', 'Vector DBs'], 'Plan · Tool · Memory',
+      'An agent retrieves relevant passages before choosing a tool or drafting an answer.'],
+    ['activity', 'Data & Observability', ['PostgreSQL', 'LangSmith', 'Langfuse'], 'Traces',
+      'Traces connect each request to its retrieval steps, model calls and tool results.']
+  ];
+  const map = document.createElement('figure');
+  map.className = 'system-map';
+  map.innerHTML = `
+    <figcaption><span>Fig. 01 — Engineering system</span><span>Illustrative map</span></figcaption>
+    <div class="sm-board">
+      <svg class="sm-lines" aria-hidden="true" width="100%" height="100%">
+        ${cards.map(() => '<g><path/><path pathLength="100"/><circle r="3"/></g>').join('')}
+      </svg>
+      <div class="sm-core"><strong>Product system</strong>Build · ship · observe</div>
+      ${cards.map(([icon,title,tags,caption],i) => `
+        <button class="sm-node" type="button" aria-pressed="false">
+          <span class="sm-index">0${i+1}<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-${icon}"></use></svg></span>
+          <strong>${title}</strong>
+          <span class="sm-tags">${tags.map(tag => `<span>${tag}</span>`).join('')}</span>
+          <span class="sm-caption">${caption}</span>
+        </button>`).join('')}
+    </div>
+    <div class="sm-detail" aria-live="polite" aria-atomic="true"></div>`;
+
+  const nodes = [...map.querySelectorAll('button')];
+  const lines = [...map.querySelectorAll('g')];
+  const detail = map.querySelector('.sm-detail');
+  const core = map.querySelector('.sm-core');
+  function select(index) {
+    nodes.forEach((node,i) => {
+      node.setAttribute('aria-pressed', String(index === i));
+      lines[i].classList.toggle('sm-active', index === i);
+    });
+    detail.innerHTML = `<strong>0${index+1} · ${cards[index][1]}</strong>${cards[index][4]}`;
+  }
+  nodes.forEach((node,i) => {
+    node.addEventListener('click', () => select(i));
+    node.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') select(i);
+    });
+  });
+  select(0);
+
+  // Measure after font, theme or layout changes so wires meet the card edges.
+  function route() {
+    if (!core.offsetWidth) return;
+    nodes.forEach((node,i) => {
+      const side = i % 2 ? 1 : -1;
+      const vertical = i < 2 ? 1 : -1;
+      const x = node.offsetLeft + (side < 0 ? node.offsetWidth : 0);
+      const y = node.offsetTop + node.offsetHeight * .45;
+      const tx = core.offsetLeft + core.offsetWidth / 2 + side * 8;
+      const ty = core.offsetTop + (i < 2 ? 0 : core.offsetHeight);
+      const r = Math.max(0, Math.min(10, Math.abs(tx - x) - 1));
+      const d = `M${x} ${y} H${tx+side*r} Q${tx} ${y} ${tx} ${y+vertical*r} V${ty}`;
+      lines[i].querySelectorAll('path').forEach(path => path.setAttribute('d',d));
+      const port = lines[i].querySelector('circle');
+      port.setAttribute('cx',x);
+      port.setAttribute('cy',y);
+    });
+  }
+  function mount() {
+    const host = (document.documentElement.dataset.profileView || 'classic') === 'classic' ? classic : alternate;
+    host.append(map);
+    route();
+  }
+  mount();
+  document.addEventListener('portfolio:viewchange',mount);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(route);
+    [map,core,...nodes].forEach(el => observer.observe(el));
+  } else window.addEventListener('resize',route);
+})();
