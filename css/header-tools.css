@@ -43,7 +43,8 @@
 @media(min-width:1200px) and (max-width:1450px){
   header.top.nav-ready > .wrap{gap:8px;padding-inline:12px}
   header.top.nav-ready > .wrap > nav{gap:3px}
-  header.top.nav-ready nav>a,header.top.nav-ready .res-btn{padding-inline:4px;font-size:14px}
+  header.top.nav-ready nav>a:not(.ask-nav),header.top.nav-ready .res-btn{padding-inline:4px;font-size:14px}
+  header.top.nav-ready nav>a.ask-nav{font-size:14px}
   header.top.nav-ready .recruiter-search span,header.top.nav-ready .recruiter-search kbd{display:none}
   header.top.nav-ready .recruiter-search{min-width:40px;padding-inline:8px}
 }
