@@ -119,7 +119,25 @@
     window.addEventListener('resize',()=>{if(active)place(active);},{passive:true});
   }
 
+  // Same-origin navigation tools shared by the portfolio and projects.
+  function mountRecruiterTools() {
+    if(document.querySelector('script[data-recruiter-tools]')) return;
+    const script=document.createElement('script');
+    script.src='/js/header-tools.js';
+    script.dataset.recruiterTools='';
+    document.head.append(script);
+  }
+  let transitionTimer;
+  function applyWithTransition() {
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('theme-shifting');
+      clearTimeout(transitionTimer);
+      transitionTimer=setTimeout(()=>root.classList.remove('theme-shifting'),260);
+    }
+    apply();
+  }
   function init() {
+    mountRecruiterTools();
     const button = document.querySelector('[data-site-theme]');
     if(!button) return;
     initOrbit(button);
@@ -200,7 +218,7 @@
       }else if(profileEnabled&&input.name==='portfolio-view'&&views.some(v=>v.id===input.value)){
         view=input.value;persist(VIEW_KEY,view);
       }else return;
-      apply();
+      applyWithTransition();
     });
     document.addEventListener('pointerdown',event=>{
       if(open&&!panel.contains(event.target)&&!button.contains(event.target))close();

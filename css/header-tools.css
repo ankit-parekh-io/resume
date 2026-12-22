@@ -1,0 +1,49 @@
+/* Additional utilities retain the portfolio's own palette and layout. */
+.recruiter-tools{display:flex;align-items:center;gap:6px;flex:none;order:1}
+.recruiter-search,.recruiter-language{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 10px;border:1px solid var(--line,#aaa);border-radius:10px;background:var(--sheet,#fff);color:var(--ink,#222);font:600 13px/1.2 var(--text,system-ui);cursor:pointer;text-decoration:none;white-space:nowrap}
+.recruiter-search:hover,.recruiter-language:hover{border-color:var(--link);color:var(--link)}
+.recruiter-search kbd{font:11px/1.2 var(--mono,monospace);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px}
+.recruiter-language{min-width:40px}
+.recruiter-tools :focus-visible,.recruiter-dialog :focus-visible{outline:2px solid var(--link,#6554d8);outline-offset:3px}
+.recruiter-dialog{box-sizing:border-box;width:min(570px,calc(100% - 24px));max-height: min(76dvh,660px);margin: min(10vh,80px) auto auto;padding:22px;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:var(--sheet);box-shadow:0 24px 80px #0004;font:400 15px/1.5 var(--text,system-ui);overflow:auto}
+.recruiter-dialog::backdrop{background:#14142a80}
+.recruiter-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.recruiter-dialog h2{font:700 22px/1.2 var(--display,system-ui);margin:0;color:var(--ink)}
+.recruiter-close{width:40px;height:40px;flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:24px/1 system-ui;border-radius:10px;cursor:pointer}
+.recruiter-dialog label{display:block;color:var(--muted);margin-bottom:7px}
+.recruiter-dialog input{box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.recruiter-status{color:var(--muted);font-size:13px;margin:12px 0 6px}
+.recruiter-results{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.recruiter-results a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.recruiter-results a:focus,.recruiter-results a:hover{background:var(--paper);border-color:var(--line)}
+.recruiter-results small{font-size:12px;color:var(--muted);text-align:right;flex:none}
+@media(max-width:1450px){.recruiter-search kbd{display:none}}
+@media(max-width:1260px){.recruiter-search span{display:none}.recruiter-search{min-width:40px}}
+@media(max-width:600px){.recruiter-tools{gap:4px}.recruiter-search span,.recruiter-search kbd{display:none}.recruiter-search,.recruiter-language{padding:0 6px;min-width:40px;min-height:44px}.recruiter-dialog{padding:15px}.recruiter-results a{align-items:flex-start;flex-direction:column;gap:2px}}
+/* Keep all mobile controls in a single 58px shell; navigation is an absolute panel. */
+@media(max-width:1199px){
+  header.top.nav-ready > .wrap{flex-wrap:nowrap}
+  header.top.nav-ready .brand.site-brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+  header.top.nav-ready .recruiter-tools{flex:0 0 auto}
+}
+@media(max-width:480px){
+  header.top.nav-ready .brand.site-brand{font-size:0;gap:0;flex:none;overflow:visible}
+  header.top.nav-ready .brand.site-brand .brand-mark{font-size:13px}
+  header.top.nav-ready > .wrap{gap:6px}
+  .recruiter-tools{gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html.theme-shifting body,html.theme-shifting header,html.theme-shifting main section,html.theme-shifting .theme-picker-panel,html.theme-shifting .recruiter-tools>*{transition:background-color .24s ease,color .24s ease,border-color .24s ease}
+}
+@media print{.recruiter-tools,.recruiter-dialog{display:none!important}}
+@media(min-width:1200px){header.top.nav-ready .recruiter-tools,header.top.nav-ready .btn-theme{order:0}header.top.nav-ready nav{min-width:0}}
+.de-header .recruiter-tools{order:0}
+
+/* Preserve existing navigation labels: reduce spacing, not content. */
+@media(min-width:1200px) and (max-width:1450px){
+  header.top.nav-ready > .wrap{gap:8px;padding-inline:12px}
+  header.top.nav-ready > .wrap > nav{gap:3px}
+  header.top.nav-ready nav>a,header.top.nav-ready .res-btn{padding-inline:4px;font-size:14px}
+  header.top.nav-ready .recruiter-search span,header.top.nav-ready .recruiter-search kbd{display:none}
+  header.top.nav-ready .recruiter-search{min-width:40px;padding-inline:8px}
+}

@@ -34,11 +34,38 @@ try:
                 nav = page.locator("#siteNav")
                 header = page.locator("header.top")
                 page.wait_for_function("document.querySelector('header.top').classList.contains('nav-ready')")
+                # Do not measure the old header before async recruiter utilities and their CSS mount.
+                page.wait_for_function("""() => {
+                    const tools = document.querySelector('.recruiter-tools');
+                    return tools && getComputedStyle(tools).display === 'flex';
+                }""")
                 # Exercise the full navigation without depending on the external agent API.
                 page.locator("#askNav").evaluate("(el) => el.hidden = false")
                 assert abs(header.bounding_box()["width"] - width) < 1, (theme, width, "header width")
                 assert header.bounding_box()["height"] <= 66, (theme, width, "header height")
                 assert page.locator("header.top .btn-theme").is_visible()
+                for selector in (".recruiter-search", ".recruiter-language", ".btn-theme"):
+                    control = header.locator(selector)
+                    assert control.is_visible(), (theme, width, selector, "missing header control")
+                    bounds = control.bounding_box()
+                    shell = header.bounding_box()
+                    assert (bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= width + 1
+                            and bounds["y"] >= shell["y"] - 1
+                            and bounds["y"] + bounds["height"] <= shell["y"] + shell["height"] + 1), (
+                                theme, width, selector, "control outside header", bounds)
+                if width in (390, 1440):
+                    search = header.locator(".recruiter-search")
+                    search.focus()
+                    page.keyboard.press("Control+k")
+                    dialog = page.locator(".recruiter-dialog")
+                    assert dialog.is_visible()
+                    query = dialog.locator("#recruiter-query")
+                    query.fill("SOP Co-Pilot")
+                    dialog.locator('a[href="/#selected"]').wait_for(state="visible")
+                    page.keyboard.press("Escape")
+                    assert not dialog.is_visible()
+                    page.wait_for_function("document.activeElement === document.querySelector('.recruiter-search')")
+                    assert header.locator(".recruiter-language").get_attribute("href") == "/de/"
                 if width < 1200:
                     assert toggle.is_visible() and not nav.is_visible()
                     toggle.click()
@@ -631,6 +658,20 @@ try:
                         page.emulate_media(reduced_motion="no-preference")
                         print(f"PASS Orbit Glass {theme} {width}px {route_path}", flush=True)
                 page.close()
+
+        # Native localized profile and return navigation work without an external translation service.
+        page = browser.new_page(viewport={"width": 390, "height": 800})
+        page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") else route.abort())
+        page.goto(origin + "/", wait_until="domcontentloaded")
+        page.locator(".recruiter-language").click()
+        page.wait_for_url(origin + "/de/")
+        assert page.locator("html").get_attribute("lang") == "de"
+        assert page.get_by_role("heading", name="Berufserfahrung").is_visible()
+        page.locator(".recruiter-language").click()
+        page.wait_for_url(origin + "/")
+        assert page.locator("html").get_attribute("lang") == "en"
+        page.close()
+        print("PASS German recruiter profile and English return navigation", flush=True)
 
         # Credential counters: verify actual intermediate values, exact restoration,
         # one-shot behavior, and reduced-motion fallback on desktop and mobile.
