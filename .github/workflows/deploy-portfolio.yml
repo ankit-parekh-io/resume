@@ -34,7 +34,7 @@ jobs:
           stage=$(mktemp -d)
           trap 'rm -rf "$stage"' EXIT
           cp index.html sitemap.xml "$stage/"
-          cp -R blog open-source-projects "$stage/"
+          cp -R blog open-source-projects de "$stage/"
           node scripts/apply-blog-chrome.mjs "$stage"
           node scripts/optimize-blog-seo.mjs "$stage"
           node scripts/check-search-appearance.mjs "$stage"
@@ -85,7 +85,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp index.html open-source-projects.html privacy.html robots.txt sitemap.xml CNAME AnkitParekh_Resume.pdf AnkitParekh_Resume.docx _site/
-          cp -R assets css favicons img js blog open-source-projects _site/
+          cp -R assets css favicons img js blog open-source-projects de _site/
           node scripts/apply-blog-chrome.mjs _site
           node scripts/optimize-blog-seo.mjs _site
           node scripts/check-search-appearance.mjs _site
@@ -98,6 +98,9 @@ jobs:
           test -s _site/open-source-projects.html
           test -s _site/open-source-projects/index.html
           test -s _site/privacy.html
+          test -s _site/de/index.html
+          test -s _site/js/header-tools.js
+          test -s _site/css/header-tools.css
           test -s _site/blog/index.html
           test -s _site/blog/sitemap.xml
           test -s _site/blog/feed.xml
@@ -152,6 +155,9 @@ jobs:
           tar -xf "$RUNNER_TEMP/portfolio-artifact/artifact.tar" -C _site
           test -s _site/index.html
           test -s _site/open-source-projects/index.html
+          test -s _site/de/index.html
+          test -s _site/js/header-tools.js
+          test -s _site/css/header-tools.css
           test -s _site/AnkitParekh_Resume.pdf
           test -s _site/AnkitParekh_Resume.docx
 
@@ -168,20 +174,27 @@ jobs:
           npx --yes --package=wrangler@4.173.0 wrangler versions upload --config wrangler.jsonc --tag "$GITHUB_SHA"
           npx --yes --package=wrangler@4.173.0 wrangler versions deploy --config wrangler.jsonc --version-tag "$GITHUB_SHA" --percentage 100 --yes
 
-      - name: Verify live portfolio and résumé downloads
+      - name: Verify live portfolio, German profile, recruiter assets and résumé downloads
         run: |
           site=https://ankit-parekh.org
           for attempt in {1..12}; do
             if curl -fsS --max-time 10 "$site/" -o /dev/null &&
                curl -fsS --max-time 10 "$site/open-source-projects/" -o /dev/null &&
+               curl -fsS --max-time 10 "$site/de/" -o "$RUNNER_TEMP/portfolio-de.html" &&
+               curl -fsS --max-time 10 "$site/js/header-tools.js" -o "$RUNNER_TEMP/header-tools.js" &&
+               curl -fsS --max-time 10 "$site/css/header-tools.css" -o "$RUNNER_TEMP/header-tools.css" &&
+               grep -q 'lang="de"' "$RUNNER_TEMP/portfolio-de.html" &&
+               cmp -s _site/de/index.html "$RUNNER_TEMP/portfolio-de.html" &&
+               cmp -s _site/js/header-tools.js "$RUNNER_TEMP/header-tools.js" &&
+               cmp -s _site/css/header-tools.css "$RUNNER_TEMP/header-tools.css" &&
                curl -fsS --max-time 10 "$site/AnkitParekh_Resume.pdf" -o "$RUNNER_TEMP/portfolio.pdf" &&
                curl -fsS --max-time 10 "$site/AnkitParekh_Resume.docx" -o "$RUNNER_TEMP/portfolio.docx" &&
                cmp -s _site/AnkitParekh_Resume.pdf "$RUNNER_TEMP/portfolio.pdf" &&
                cmp -s _site/AnkitParekh_Resume.docx "$RUNNER_TEMP/portfolio.docx"; then
-              echo "The live résumé files match this GitHub build."
+              echo "The live German profile, recruiter assets and résumé files match this GitHub build."
               exit 0
             fi
             if [[ "$attempt" != 12 ]]; then sleep 5; fi
           done
-          echo "::error::The live site did not serve the résumé files from this build."
+          echo "::error::The live site did not serve the German profile, recruiter assets or résumé files from this build."
           exit 1
