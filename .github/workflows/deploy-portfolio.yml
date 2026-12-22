@@ -110,10 +110,19 @@ jobs:
           echo "Verified portfolio files:"
           find _site -maxdepth 2 -type f | sort
 
+      - name: Stage GitHub Pages project mirror
+        run: python scripts/stage-github-pages.py _site _pages
+
+      - name: Upload canonical portfolio for Cloudflare
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          name: portfolio-cloudflare
+          path: _site
+
       - name: Upload portfolio for GitHub Pages
         uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: _site
+          path: _pages
 
   deploy:
     needs: build
@@ -129,6 +138,26 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+
+      - name: Verify published GitHub Pages mirror
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          site="${PAGES_URL%/}"
+          for attempt in {1..12}; do
+            if curl -fsSL --max-time 15 "$site/" -o "$RUNNER_TEMP/pages-index.html" &&
+               grep -q 'src="/resume/js/site-theme.js"' "$RUNNER_TEMP/pages-index.html" &&
+               curl -fsSL --max-time 15 "$site/js/header-tools.js" -o "$RUNNER_TEMP/pages-header.js" &&
+               grep -q '/resume/css/header-tools.css' "$RUNNER_TEMP/pages-header.js" &&
+               curl -fsSL --max-time 15 "$site/css/site-header.css" -o /dev/null &&
+               curl -fsSL --max-time 15 "$site/blog/" -o /dev/null; then
+              echo "GitHub Pages mirror and project-relative assets are live."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::GitHub Pages mirror did not serve the current project-relative assets."
+          exit 1
 
   deploy-cloudflare:
     name: Deploy live portfolio to Cloudflare
@@ -147,7 +176,7 @@ jobs:
       - name: Download the verified portfolio build
         uses: actions/download-artifact@v7.0.0
         with:
-          name: github-pages
+          name: portfolio-cloudflare
           path: ${{ runner.temp }}/portfolio-artifact
 
       - name: Extract the portfolio
