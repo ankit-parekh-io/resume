@@ -284,7 +284,7 @@ try:
                 orders = {}
                 signatures = {}
                 expected_order = {
-                    "detailed": ["focus", "approach", "work", "selected", "sectors", "oss", "education", "courses", "stack", "ask"],
+                    "detailed": ["selected", "focus", "approach", "work", "sectors", "oss", "education", "courses", "stack", "ask"],
                     "cozy": ["selected", "focus", "stack", "oss", "work", "approach", "sectors", "courses", "education", "ask"],
                     "minimalist": ["work", "selected", "focus", "stack", "education", "courses", "sectors", "oss", "approach", "ask"],
                     "classic": original_order,
@@ -299,18 +299,29 @@ try:
                     assert diagram.is_visible(), (theme, width, view)
                     assert diagram.locator("button").count() == 4
                     assert diagram.locator(".sm-lines g").count() == 4
-                    for selector in (".profile-editorial", ".profile-feature", ".profile-dossier", ".hero .expertise-cards"):
-                        assert not page.locator(selector).is_visible(), (theme, width, view, selector)
+                    assert not page.locator(".profile-editorial").is_visible(), (theme, width, view, "editorial")
+                    assert page.locator(".profile-feature").is_visible() == (view == "detailed"), (theme, width, view, "feature")
+                    assert not page.locator(".profile-dossier").is_visible(), (theme, width, view, "dossier")
+                    assert not page.locator(".hero .expertise-cards").is_visible(), (theme, width, view, "expertise cards")
+                    assert page.locator(".fde-motion-strip").is_visible() == (view == "detailed"), (theme, width, view, "motion strip")
                     assert page.locator(".hero").is_visible() == (view == "classic"), (theme, width, view)
                     if view != "classic":
                         assert page.locator(".profile-intro").is_visible(), (theme, width, view)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (theme, width, view, "profile overflow")
                         card = page.locator("#selected .stories .alt").first
-                        if view in ("detailed", "cozy"):
+                        if view == "cozy":
                             assert card.evaluate("(el) => getComputedStyle(el).display") == "flex"
                             artwork = card.locator(".mock").bounding_box()
                             copy = card.locator(".a-body").bounding_box()
-                            assert (artwork["y"] < copy["y"]) == (view == "detailed"), (theme, width, view, "case card composition")
+                            assert artwork["y"] > copy["y"], (theme, width, view, "case card composition")
+                        elif view == "detailed":
+                            assert card.evaluate("(el) => getComputedStyle(el).display") == "grid"
+                            artwork = card.locator(".mock").bounding_box()
+                            copy = card.locator(".a-body").bounding_box()
+                            if width > 900:
+                                assert artwork["x"] > copy["x"], (theme, width, view, "case card composition")
+                            else:
+                                assert artwork["y"] < copy["y"], (theme, width, view, "case card composition")
                         else:
                             assert card.evaluate("(el) => getComputedStyle(el).display") == "grid"
                             assert page.locator(".profile-name").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)") >= 38
@@ -338,7 +349,7 @@ try:
                             }));
                         }""", section_selectors)
                     if view == "detailed" and width == 1440:
-                        assert page.request.get(origin + "/img/profile-editorial.webp").ok, "Missing editorial hero image"
+                        assert page.locator(".profile-headline:not(.profile-headline-ghost)").get_attribute("aria-label") == "I turn complex enterprise problems into reliable software and AI systems."
                 if width == 1440:
                     for section_id in section_selectors:
                         assert len({signatures[v][section_id] for v in signatures}) == 4, (

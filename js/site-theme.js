@@ -8,10 +8,10 @@
   // Only the homepage opts in; shared project/blog controls retain their existing behavior.
   const profileEnabled = document.currentScript && document.currentScript.hasAttribute('data-profile-views');
   const views = [
-    {id:'classic',name:'Classic',note:'Original portfolio'},
-    {id:'detailed',name:'Detailed',note:'Warm editorial portfolio'},
-    {id:'cozy',name:'Cozy',note:'Visual AI engineering studio'},
-    {id:'minimalist',name:'Minimalist',note:'Executive overview'}
+    {id:'classic',name:'Detailed',note:'The full portfolio story<br>from experience to impact'},
+    {id:'detailed',name:'FDE Engineer',note:'Customer problems<br>to production AI'},
+    {id:'cozy',name:'Frontend Architect',note:'Scalable interfaces<br>for complex workflows'},
+    {id:'minimalist',name:'AI Engineer',note:'Reliable agents<br>with clear guardrails'}
   ];
   const modes = [
     {id:'light',label:'Light',icon:'sun'},

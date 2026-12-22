@@ -50,6 +50,7 @@
 .btn-theme .theme-picker-dot { position: absolute; width: 9px; height: 9px; bottom: 4px; right: 4px; border-radius: 50%; box-shadow: 0 0 0 2px var(--paper); }
 .btn-theme[aria-expanded="true"] { border-color: var(--link); color: var(--link); }
 .theme-picker-panel { box-sizing: border-box; position: fixed; inset: auto; margin: 0; z-index: 1000; width: min(288px, calc(100vw - 24px)); max-width: none; padding: 14px; overflow: auto; overscroll-behavior: contain; background: var(--sheet); background: color-mix(in srgb, var(--sheet) 95%, transparent); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 16px 46px color-mix(in srgb, var(--ink) 15%, transparent); backdrop-filter: blur(18px); font: 400 14px/1.4 var(--text); }
+:root[data-profile-view] .theme-picker-panel { width: min(460px, calc(100vw - 24px)); }
 .theme-picker-panel[hidden] { display: none !important; }
 .theme-picker-panel:not([hidden]) { animation: portfolio-picker-in .18s ease-out; }
 @keyframes portfolio-picker-in { from { opacity: 0; transform: translateY(-5px) } to { opacity: 1; transform: translateY(0) } }
