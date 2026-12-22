@@ -293,10 +293,14 @@ try:
                     picker.locator(f'input[name="portfolio-view"][value="{view}"] + span').click()
                     assert page.locator("html").get_attribute("data-profile-view") == view
                     assert page.get_by_role("heading", level=1).count() == 1
-                    # Distinct hero compositions: the editorial photo, engineering flow,
-                    # and executive dossier are mutually exclusive and never visible in Classic.
-                    for selector, active in ((".profile-editorial", "detailed"), (".profile-feature", "cozy"), (".profile-dossier", "minimalist")):
-                        assert page.locator(selector).is_visible() == (view == active), (theme, width, view, selector)
+                    # The shared map moves between the two hero containers.
+                    host = ".hero" if view == "classic" else ".profile-intro"
+                    diagram = page.locator(host + " .system-map")
+                    assert diagram.is_visible(), (theme, width, view)
+                    assert diagram.locator("button").count() == 4
+                    assert diagram.locator(".sm-lines g").count() == 4
+                    for selector in (".profile-editorial", ".profile-feature", ".profile-dossier", ".hero .expertise-cards"):
+                        assert not page.locator(selector).is_visible(), (theme, width, view, selector)
                     assert page.locator(".hero").is_visible() == (view == "classic"), (theme, width, view)
                     if view != "classic":
                         assert page.locator(".profile-intro").is_visible(), (theme, width, view)
