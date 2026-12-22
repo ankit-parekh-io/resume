@@ -25,11 +25,14 @@ section,details{margin-top:18px}summary{cursor:pointer;font-weight:600}table{wid
 <p>18 answerable questions · 6 out-of-scope queries · single expected card per positive. These examples were developed alongside the index. They measure this demo only.</p>
 <div class="scroll"><table><thead><tr><th>Method</th><th>Recall@3</th><th>MRR@3</th><th>Answered</th><th>Rejected negatives</th></tr></thead><tbody id="scores"></tbody></table></div>
 <p>Recall counts a hit anywhere in the first three. MRR rewards ranking it first. Both measure retrieval before the answer filter. Answered counts coverage, not correctness.</p>
-<details><summary>Replay all 24 cases and inspect misses</summary><div id="cases"></div></details></section>
+<details><summary>Replay all 24 cases and inspect misses</summary><div id="cases"></div></details>
+<details open><summary>Stress test · familiar names, missing facts</summary>
+<p>The first hybrid filter answered all 12 unsupported questions below. I added a stricter check for missing terms after reviewing those failures. These are regression tests, not a blind evaluation. Try a question and inspect which terms block the answer.</p>
+<div id="stress"></div></details></section>
 <details><summary>How I built it · design choices and limitations</summary>
 <p>I used short, single-topic summaries so a reader can audit each citation. BM25 rewards literal matches. The latent index projects TF-IDF into ten dimensions and uses a small synonym dictionary. That difference means the comparison cannot isolate the effect of embeddings alone.</p>
 <p>Hybrid adds reciprocal ranks with a constant of 10, then rewards matching terms. Graph mode adds a one-hop boost for shared people and topics. It costs extra work and gives no aggregate gain here. Scores show ranking strength within a query, never confidence.</p>
-<p>The browser extracts up to two summaries. It checks their text and IDs against retrieved cards. A term-coverage rule can still accept a misleading question. Try “Can we control outcomes?” and inspect why a passage on mind control competes with action and reward.</p>
+<p>The browser extracts up to two summaries. It checks their text and IDs against retrieved cards. A term-coverage rule with a small list of word variants can still accept a misleading question. Try “Can we control outcomes?” and inspect why a passage on mind control competes with action and reward.</p>
 <p>Hindi keywords support selected searches. Full multilingual editions, independently labeled evaluation and semantic claim verification remain future work.</p></details>
 <details><summary>Explore two perspectives on a duty</summary><div id="views"></div></details>
 <footer><small>Local computation · No model key · No query logging by this demo</small></footer></main>
@@ -121,6 +124,14 @@ function latent(docs) {
   const axes=basis.map(b=>unit(vocab.map((_,i)=>dot(b,X.map(row=>row[i])))))
   return ts=>{const q=vec(ts);return unit(axes.map(a=>dot(a,q)))}
 }
+// Conservative answer policy. Retrieval remains visible when synthesis is blocked.
+const framing=new Set('can we you they his her him their happens happen tell me please explain describe says say said'.split(' '))
+const lemmas={carried:'carries',receive:'receiving',asked:'asks',accept:'accepts',stay:'spend',causes:'leads',control:'controlling'}
+function missingTerms(terms,hits){
+  const lemma=t=>lemmas[t]||t
+  const support=new Set(hits.flatMap(h=>expand(tokens(h.text+' '+h.hi)).map(lemma)))
+  return terms.filter(t=>!framing.has(t)&&!support.has(lemma(t)))
+}
 function index(data) {
   validate(data)
   const docs=data.map(r=>tokens(r.text+' '+r.hi)), expanded=docs.map(expand)
@@ -151,9 +162,10 @@ function index(data) {
     }
     const hits=pool.filter(r=>r.score>0&&r.matched.length).slice(0,3)
     const known=new Set(hits.flatMap(r=>r.matched))
-    const enough=terms.length && known.size/terms.length>=.32 && hits[0]?.matched.some(t=>!['rama','krishna','arjuna','bharata','kaikeyi','dasharatha','राम','भरत','कृष्ण','अर्जुन'].includes(t))
+    const missing=missingTerms(terms,hits)
+    const enough=!missing.length && terms.length && known.size/terms.length>=.32 && hits[0]?.matched.some(t=>!['rama','krishna','arjuna','bharata','kaikeyi','dasharatha','राम','भरत','कृष्ण','अर्जुन'].includes(t))
     const lines=enough?hits.slice(0,2).filter(r=>r.matched.length>=hits[0].matched.length*.5).map(({id,text})=>({id,text})):[]
-    return {mode,terms,hits,edges:edges.slice(0,4),lines,abstain:!grounded(lines,hits)}
+    return {mode,terms,missing,hits,edges:edges.slice(0,4),lines,abstain:!grounded(lines,hits)}
   }
 }
 const ask=index(rows)
@@ -212,6 +224,28 @@ function evaluate(mode){
   answered:pos.filter(x=>!x.abstain).length,rejected:neg.filter(x=>x.abstain).length,trace}
 }
 const report=['bm25','lsa','hybrid','graph'].map(evaluate)
+
+const probes=[
+ 'When did Rama die in the forest?',
+ 'What was the price of Rama’s sandals?',
+ 'Which wood was used for the sandals?',
+ 'What color was Bharata’s chariot?',
+ 'Which weapon did Kaikeyi use in battle?',
+ 'How old was Dasharatha when he granted two boons?',
+ 'Who taught Krishna yoga?',
+ 'How many years did Arjuna practice meditation?',
+ 'Where did Krishna buy new clothes?',
+ 'What is the Sanskrit etymology of dharma?',
+ 'Who translated the verse about anger and judgment?',
+ 'Which forest did Arjuna visit with Rama?'
+]
+
+function stress(mode){
+ return probes.map(question=>{
+   const r=ask(question,mode)
+   return {question,abstain:r.abstain,missing:r.missing}
+ })
+}
 const el=id=>document.getElementById(id)
 function add(parent,tag,text,cls){
  const node=document.createElement(tag)
@@ -234,8 +268,9 @@ for(const [label,q] of [['Exile','Why did Rama accept fourteen years of exile?']
 function render(){
  const q=el('query').value,m=el('mode').value,book=el('book').value
  const out=ask(q,m,book)
- for(const id of ['answer','hits','trace','cases'])el(id).replaceChildren()
+ for(const id of ['answer','hits','trace','cases','stress'])el(id).replaceChildren()
  if(out.abstain)add(el('answer'),'p','Insufficient evidence in this collection.','answer')
+ if(out.missing.length)add(el('answer'),'p','Terms without support · '+out.missing.join(', '))
  for(const line of out.lines){
   const p=add(el('answer'),'p',line.text+' ','answer')
   link(p,out.hits.find(r=>r.id===line.id))
@@ -255,6 +290,13 @@ function render(){
  for(const e of out.edges)add(el('trace'),'p',e.id+' via '+e.via.join(', '))
  const vote=council(q)
  add(el('trace'),'p','Both texts · '+vote.votes.map(v=>v.mode+' → '+(v.id||'abstain')).join(' · ')+' · '+vote.verdict)
+ const probesNow=stress(m)
+ add(el('stress'),'p',m+' · '+probesNow.filter(x=>x.abstain).length+' of 12 rejected')
+ for(const probe of probesNow){
+  const p=add(el('stress'),'p','')
+  add(p,'button',probe.question).onclick=()=>replay(probe.question)
+  add(p,'span',probe.abstain?' · abstained':' · false acceptance')
+ }
  for(const row of report.find(r=>r.mode===m).trace){
   const p=add(el('cases'),'p','')
   add(p,'button',row.question).onclick=()=>replay(row.question)
