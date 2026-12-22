@@ -65,7 +65,7 @@ try:
                     page.keyboard.press("Escape")
                     assert not dialog.is_visible()
                     page.wait_for_function("document.activeElement === document.querySelector('.recruiter-search')")
-                    assert header.locator(".recruiter-language").get_attribute("href") == "/de/"
+                    assert header.locator(".recruiter-language").get_attribute("aria-expanded") == "false"
                 if width < 1200:
                     assert toggle.is_visible() and not nav.is_visible()
                     toggle.click()
@@ -659,19 +659,40 @@ try:
                         print(f"PASS Orbit Glass {theme} {width}px {route_path}", flush=True)
                 page.close()
 
-        # Native localized profile and return navigation work without an external translation service.
+        # Test in-place translation with a deterministic browser Translator fake.
+        # No real model downloads, network translations, or separate locale pages in CI.
         page = browser.new_page(viewport={"width": 390, "height": 800})
         page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") else route.abort())
+        page.add_init_script("""Object.defineProperty(window,'Translator',{configurable:true,value:{
+            availability:async()=> 'available',
+            create:async()=>({translate:async text=>text.replaceAll('Experience','Berufserfahrung'),destroy(){}})
+        }});""")
         page.goto(origin + "/", wait_until="domcontentloaded")
         page.locator(".recruiter-language").click()
-        page.wait_for_url(origin + "/de/")
-        assert page.locator("html").get_attribute("lang") == "de"
-        assert page.get_by_role("heading", name="Berufserfahrung").is_visible()
+        menu = page.locator("#portfolio-language-panel")
+        assert menu.is_visible()
+        assert menu.locator("button[data-language]").count() == 11
+        menu.locator('button[data-language="de"]').click()
+        page.wait_for_function("document.documentElement.lang === 'de'")
+        assert page.url == origin + "/"
+        assert page.locator('#siteNav a[href="#work"]').text_content().strip() == "Berufserfahrung"
         page.locator(".recruiter-language").click()
-        page.wait_for_url(origin + "/")
+        menu.locator('button[data-language="en"]').click()
+        page.wait_for_function("document.documentElement.lang === 'en'")
+        assert page.url == origin + "/"
+        assert page.locator('#siteNav a[href="#work"]').text_content().strip() == "Experience"
+        page.evaluate("Object.defineProperty(window,'Translator',{configurable:true,value:undefined})")
+        page.locator(".recruiter-language").click()
+        menu.locator('button[data-language="de"]').click()
+        fallback = page.locator(".portfolio-language-feedback a")
+        fallback.wait_for(state="visible")
+        assert fallback.get_attribute("href").startswith("https://translate.google.com/translate?")
+        assert "tl=de" in fallback.get_attribute("href")
+        assert page.url == origin + "/"
         assert page.locator("html").get_attribute("lang") == "en"
         page.close()
-        print("PASS German recruiter profile and English return navigation", flush=True)
+        assert not (root / "de" / "index.html").exists()
+        print("PASS one-portfolio language selector, in-place translation, English restoration and Google fallback", flush=True)
 
         # Credential counters: verify actual intermediate values, exact restoration,
         # one-shot behavior, and reduced-motion fallback on desktop and mobile.
