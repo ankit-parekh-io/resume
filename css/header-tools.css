@@ -47,3 +47,30 @@
   header.top.nav-ready .recruiter-search span,header.top.nav-ready .recruiter-search kbd{display:none}
   header.top.nav-ready .recruiter-search{min-width:40px;padding-inline:8px}
 }
+
+/* Language selector is independent of page layout and theme. */
+.recruiter-language{gap:4px}
+.recruiter-language b{font-weight:650}
+.portfolio-language-panel,.portfolio-language-feedback{
+  box-sizing:border-box;position:fixed;z-index:1100;background:var(--sheet);color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0003;
+  font:400 13px/1.4 var(--text,system-ui);padding:6px
+}
+.portfolio-language-panel{width:min(260px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain}
+.portfolio-language-panel[hidden],.portfolio-language-feedback[hidden],.portfolio-language-feedback a[hidden]{display:none!important}
+.portfolio-language-panel button,.portfolio-language-panel a,.portfolio-language-panel summary{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;
+  padding:9px 12px;min-height:36px;gap:8px;border:0;background:transparent;color:var(--ink);
+  font:inherit;text-decoration:none;text-align:left;cursor:pointer;border-radius:6px
+}
+.portfolio-language-panel button[aria-pressed=true]{background:var(--paper);color:var(--link);font-weight:600}
+.portfolio-language-panel :is(button,a,summary):hover{background:var(--paper)}
+.portfolio-language-panel :is(button,a,summary):focus-visible,.portfolio-language-feedback a:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.portfolio-language-panel details{border-top:1px solid var(--line);margin-top:4px}
+.portfolio-language-panel summary::after{content:'›';font-size:16px}
+.portfolio-language-panel details[open] summary::after{transform:rotate(90deg)}
+.portfolio-language-note{padding:7px 12px 3px;color:var(--muted);font-size:11px;margin:0}
+.portfolio-language-feedback{bottom:16px;right:12px;max-width:min(420px,calc(100vw - 24px));padding:12px;display:grid;gap:8px}
+.portfolio-language-feedback a{color:var(--link);text-decoration:underline}
+@media(max-width:480px){.recruiter-language span{display:none}.recruiter-language b{font-size:12px}}
+@media print{.portfolio-language-panel,.portfolio-language-feedback{display:none!important}}
