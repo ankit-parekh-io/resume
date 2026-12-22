@@ -132,6 +132,10 @@
   input.addEventListener('input',render);
   list.addEventListener('click',event=>{if(event.target.closest('a'))dialog.close();});
   dialog.addEventListener('keydown',event=>{
+    // Close before the page-level theme, mobile-nav or resume Escape handlers run.
+    if(event.key==='Escape'){
+      event.preventDefault(); event.stopPropagation(); dialog.close(); return;
+    }
     const links=[...list.querySelectorAll('a')];
     if(!links.length)return;
     const i=links.indexOf(document.activeElement);
