@@ -1122,7 +1122,7 @@ a.cs-row:hover .cs-t { color: var(--link) }
         <a href="https://ankit-parekh.org/AnkitParekh_Resume.docx"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-file-text"></use></svg>Word</a>
       </div>
     </div>
-    <a id="askNav" class="ask-nav" href="#ask" hidden><svg class="ask-nav-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg><span class="ask-nav-full">Ask my agent</span><span class="ask-nav-short">Ask</span></a>
+    <a id="askNav" class="ask-nav" href="#ask" aria-haspopup="dialog" aria-expanded="false" aria-controls="askPanel" hidden><svg class="ask-nav-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg><span class="ask-nav-full">Ask my agent</span><span class="ask-nav-short">Ask</span></a>
 
   </nav>
   <button class="btn-theme" data-site-theme type="button" aria-label="Switch color theme"><span data-theme-icon="sun" hidden><svg width="17" height="17" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span><span data-theme-icon="moon"><svg width="17" height="17" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg></span></button>
@@ -1149,11 +1149,11 @@ a.cs-row:hover .cs-t { color: var(--link) }
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
 </button>
 
-<button class="ask-launch" id="askLaunch" type="button" hidden aria-label="Ask My Agent" aria-expanded="false" aria-controls="askPanel"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-sparkles"></use></svg><span class="ask-launch-label" aria-hidden="true">Ask My Agent</span></button>
-<div class="ask-panel" id="askPanel" role="dialog" aria-label="Ask my agent" hidden>
+<button class="ask-launch" id="askLaunch" type="button" hidden aria-haspopup="dialog" aria-label="Ask My Agent" aria-expanded="false" aria-controls="askPanel"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-sparkles"></use></svg><span class="ask-launch-label" aria-hidden="true">Ask My Agent</span></button>
+<dialog class="ask-panel" id="askPanel" aria-labelledby="askDrawerTitle" aria-modal="true" hidden>
   <div class="ask-panel-head">
     <span class="ask-av" aria-hidden="true"><svg class="ic" width="20" height="20"><use href="#i-sparkles"></use></svg></span>
-    <div><b>Ask my agent</b><small>AI assistant for Ankit's profile</small></div>
+    <div><b id="askDrawerTitle">Ask my agent</b><small>AI assistant for Ankit's profile</small></div>
     <button class="ask-x" id="askClose" type="button" aria-label="Close chat"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-x"></use></svg></button>
   </div>
   <p class="ask-note">AI-generated from Ankit's profile. Check anything important with him directly, and don't paste confidential information.</p>
@@ -1170,7 +1170,7 @@ a.cs-row:hover .cs-t { color: var(--link) }
     <input id="askInput" type="text" maxlength="1000" placeholder="Ask about his work, skills or availability">
     <button class="ask-send" id="askSend" type="submit" aria-label="Send question"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-send"></use></svg></button>
   </form>
-</div>
+</dialog>
 
 <main id="top">
   <div id="resume-view">
