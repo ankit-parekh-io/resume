@@ -34,7 +34,7 @@ jobs:
           stage=$(mktemp -d)
           trap 'rm -rf "$stage"' EXIT
           cp index.html sitemap.xml "$stage/"
-          cp -R blog open-source-projects itihasa "$stage/"
+          cp -R blog open-source-projects "$stage/"
           node scripts/apply-blog-chrome.mjs "$stage"
           node scripts/optimize-blog-seo.mjs "$stage"
           node scripts/check-search-appearance.mjs "$stage"
@@ -85,8 +85,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp index.html open-source-projects.html privacy.html robots.txt sitemap.xml CNAME AnkitParekh_Resume.pdf AnkitParekh_Resume.docx _site/
-          cp -R assets css favicons img js blog open-source-projects itihasa _site/
-          test -s _site/itihasa/index.html
+          cp -R assets css favicons img js blog open-source-projects _site/
           cp _redirects _site/_redirects
           node scripts/apply-blog-chrome.mjs _site
           node scripts/optimize-blog-seo.mjs _site
@@ -210,8 +209,6 @@ jobs:
           site=https://ankit-parekh.org
           for attempt in {1..12}; do
             if curl -fsS --max-time 10 "$site/" -o /dev/null &&
-               curl -fsSL --max-time 10 "$site/itihasa/" -o "$RUNNER_TEMP/itihasa.html" &&
-               grep -Fq "Itihasa · Retrieval lab" "$RUNNER_TEMP/itihasa.html" &&
                curl -fsS --max-time 10 "$site/open-source-projects/" -o /dev/null &&
                [[ "$(curl -fsSL --max-time 10 -o /dev/null -w '%{url_effective}' "$site/de/")" == "$site/" ]] &&
                curl -fsS --max-time 10 "$site/js/header-tools.js" -o "$RUNNER_TEMP/header-tools.js" &&
