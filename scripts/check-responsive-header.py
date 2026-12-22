@@ -21,6 +21,64 @@ try:
     with sync_playwright() as p:
         executable = os.environ.get("HEADER_BROWSER_EXECUTABLE")
         browser = p.chromium.launch(executable_path=executable) if executable else p.chromium.launch()
+        # Agent UI: mock only the health endpoint, preserving real launcher and
+        # panel behavior without sending any request to the production backend.
+        def agent_route(route):
+            if route.request.url == origin + "/api/health":
+                route.fulfill(status=200, content_type="application/json", body='{"ok":true}')
+            elif route.request.url.startswith(origin + "/"):
+                route.continue_()
+            else:
+                route.abort()
+
+        for theme in ("light", "dark"):
+            page = browser.new_page(color_scheme=theme, viewport={"width": 1440, "height": 800})
+            page.route("**/*", agent_route)
+            page.goto(origin + "/?askAgent=" + origin, wait_until="domcontentloaded")
+            launcher = page.get_by_role("button", name="Ask My Agent", exact=True)
+            tooltip = page.locator("#askLaunch .ask-launch-label")
+            cta = page.locator("#askNav")
+            launcher.wait_for(state="visible")
+            assert cta.is_visible() and cta.locator(".ask-nav-icon").is_visible()
+            assert cta.get_attribute("href") == "#ask"
+            assert not tooltip.is_visible(), (theme, "tooltip is visible at rest")
+            launcher.hover()
+            tooltip.wait_for(state="visible")
+            page.wait_for_function("getComputedStyle(document.querySelector('.ask-launch-label')).opacity === '1'")
+            page.mouse.move(1, 1)
+            tooltip.wait_for(state="hidden")
+            page.keyboard.press("Tab")
+            launcher.focus()
+            assert launcher.evaluate("(el) => el.matches(':focus-visible')")
+            tooltip.wait_for(state="visible")
+            page.keyboard.press("Enter")
+            assert page.locator("#askPanel").is_visible()
+            assert launcher.get_attribute("aria-expanded") == "true"
+            assert not tooltip.is_visible(), (theme, "tooltip visible while panel open")
+            page.keyboard.press("Escape")
+            assert not page.locator("#askPanel").is_visible()
+            assert launcher.get_attribute("aria-expanded") == "false"
+            page.locator("header.top .brand").focus()
+            tooltip.wait_for(state="hidden")
+            page.close()
+
+        # A touch-only viewport must not leave a sticky hover tooltip.
+        page = browser.new_page(viewport={"width": 390, "height": 800}, has_touch=True, is_mobile=True)
+        page.route("**/*", agent_route)
+        page.goto(origin + "/?askAgent=" + origin, wait_until="domcontentloaded")
+        launcher = page.get_by_role("button", name="Ask My Agent", exact=True)
+        launcher.wait_for(state="visible")
+        tooltip = page.locator("#askLaunch .ask-launch-label")
+        assert not tooltip.is_visible()
+        launcher.tap()
+        assert page.locator("#askPanel").is_visible()
+        assert not tooltip.is_visible()
+        page.locator("#askClose").tap()
+        assert not page.locator("#askPanel").is_visible()
+        tooltip.wait_for(state="hidden")
+        page.close()
+        print("PASS agent header CTA and launcher hover, keyboard, panel-open and touch tooltip behavior", flush=True)
+
         for theme in ("light", "dark"):
             page = browser.new_page(color_scheme=theme)
             page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") else route.abort())
