@@ -41,7 +41,26 @@ try:
             launcher.wait_for(state="visible")
             assert cta.is_visible() and cta.locator(".ask-nav-icon").is_visible()
             assert cta.get_attribute("href") == "#ask"
+            assert cta.evaluate("(el) => parseFloat(getComputedStyle(el).paddingInlineStart) >= 15")
             assert not tooltip.is_visible(), (theme, "tooltip is visible at rest")
+            # The header action opens the native modal drawer without changing
+            # the current page or anchor. Its backdrop and focus restore work.
+            cta.click()
+            drawer = page.locator("#askPanel")
+            assert drawer.evaluate("(el) => el.open && el.matches(':modal')")
+            assert cta.get_attribute("aria-expanded") == "true"
+            assert page.url == origin + "/?askAgent=" + origin
+            page.wait_for_function("""() => {
+                const r = document.querySelector('#askPanel').getBoundingClientRect();
+                return Math.abs(r.right - innerWidth) < 1 && Math.abs(r.top) < 1 && Math.abs(r.height - innerHeight) < 1;
+            }""")
+            assert abs(drawer.bounding_box()["width"] - 480) < 1
+            assert page.locator("html").evaluate("(el) => getComputedStyle(el).overflow === 'hidden'")
+            page.mouse.click(20, 400)
+            assert not drawer.is_visible()
+            assert cta.get_attribute("aria-expanded") == "false"
+            assert cta.evaluate("(el) => document.activeElement === el")
+            assert not page.locator("html").evaluate("(el) => el.classList.contains('ask-lock')")
             launcher.hover()
             tooltip.wait_for(state="visible")
             page.wait_for_function("getComputedStyle(document.querySelector('.ask-launch-label')).opacity === '1'")
@@ -71,13 +90,24 @@ try:
         tooltip = page.locator("#askLaunch .ask-launch-label")
         assert not tooltip.is_visible()
         launcher.tap()
-        assert page.locator("#askPanel").is_visible()
+        drawer = page.locator("#askPanel")
+        assert drawer.is_visible() and drawer.evaluate("(el) => el.matches(':modal')")
+        page.wait_for_function("""() => {
+            const r = document.querySelector('#askPanel').getBoundingClientRect();
+            return Math.abs(r.left) < 1 && Math.abs(r.right - innerWidth) < 1 && Math.abs(r.height - innerHeight) < 1;
+        }""")
         assert not tooltip.is_visible()
         page.locator("#askClose").tap()
-        assert not page.locator("#askPanel").is_visible()
+        assert not drawer.is_visible()
         tooltip.wait_for(state="hidden")
+        page.locator("#navToggle").tap()
+        page.locator("#askNav").tap()
+        assert drawer.is_visible()
+        page.locator("#askClose").tap()
+        assert not drawer.is_visible()
+        assert page.locator("#navToggle").evaluate("(el) => document.activeElement === el")
         page.close()
-        print("PASS agent header CTA and launcher hover, keyboard, panel-open and touch tooltip behavior", flush=True)
+        print("PASS agent header padding, right drawer, backdrop, focus restore and launcher tooltip", flush=True)
 
         for theme in ("light", "dark"):
             page = browser.new_page(color_scheme=theme)
@@ -132,6 +162,7 @@ try:
                     assert not toggle.is_visible() and nav.is_visible()
                 links = nav.locator(":scope > a")
                 assert [x.strip() for x in links.all_inner_texts()] == labels, (theme, width, "labels")
+                assert page.locator("#askNav").evaluate("(el) => parseFloat(getComputedStyle(el).paddingInlineStart) >= 12"), (theme, width, "agent CTA padding")
                 for item in nav.locator(":scope > a, :scope > .res").all():
                     b = item.bounding_box()
                     assert b and b["x"] >= -1 and b["x"] + b["width"] <= width + 1, (theme, width, item.inner_text(), b)
