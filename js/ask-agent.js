@@ -91,23 +91,48 @@
     return el;
   }
 
-  function openPanel(focus) {
-    panel.hidden = false;
-    launcher.setAttribute('aria-expanded', 'true');
-    if (focus !== false) input.focus();
+  var panelOpener = null;
+  var panelNav = $('askNav');
+  function reflectPanel(open) {
+    launcher.setAttribute('aria-expanded', String(open));
+    if (panelNav) panelNav.setAttribute('aria-expanded', String(open));
+  }
+  function openPanel(focus, opener) {
+    if (!panel.open) {
+      panelOpener = opener || document.activeElement;
+      panel.hidden = false;
+      panel.showModal();
+      document.documentElement.classList.add('ask-lock');
+      reflectPanel(true);
+      // Don't summon the mobile keyboard until the visitor chooses to type.
+      if (focus === false || matchMedia('(pointer: coarse)').matches) $('askClose').focus({ preventScroll: true });
+      else input.focus({ preventScroll: true });
+    } else if (focus !== false && !input.disabled) input.focus({ preventScroll: true });
     toBottom();
   }
-  function closePanel() {
+  function finishPanelClose() {
+    if (panel.open) return;
     panel.hidden = true;
-    launcher.setAttribute('aria-expanded', 'false');
-    launcher.focus();
+    reflectPanel(false);
+    if (!document.querySelector('dialog[open]')) document.documentElement.classList.remove('ask-lock');
+    var opener = panelOpener;
+    panelOpener = null;
+    if (!opener) return;
+    // The compact navigation closes when its action is clicked.
+    if (opener === panelNav && !opener.getClientRects().length) opener = $('navToggle');
+    if (!opener.isConnected || !opener.getClientRects().length) opener = launcher;
+    opener.focus({ preventScroll: true });
+  }
+  function closePanel() {
+    if (panel.open) panel.close();
+    finishPanelClose();
   }
 
   function setBusy(on) {
     busy = on;
     input.disabled = on;
     sendBtn.disabled = on;
-    if (!on && !panel.hidden) input.focus();
+    if (!on && panel.open) input.focus({ preventScroll: true });
   }
 
   function trimmedHistory() {
@@ -312,10 +337,24 @@
   function showAgent() {
     if (agentOn) return;
     agentOn = true;
-    launcher.addEventListener('click', function () { if (panel.hidden) openPanel(); else closePanel(); });
+    launcher.addEventListener('click', function () { if (!panel.open) openPanel(true, launcher); else closePanel(); });
+    if (panelNav) panelNav.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openPanel(true, panelNav);
+    });
     $('askClose').addEventListener('click', closePanel);
-    $('askOpen').addEventListener('click', function () { openPanel(); });
-    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closePanel(); } });
+    $('askOpen').addEventListener('click', function (e) { openPanel(true, e.currentTarget); });
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePanel(); }
+    });
+    panel.addEventListener('cancel', function (e) { e.preventDefault(); closePanel(); });
+    panel.addEventListener('close', finishPanelClose);
+    panel.addEventListener('click', function (e) {
+      if (e.target !== panel) return;
+      var bounds = panel.getBoundingClientRect();
+      if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) closePanel();
+    });
     form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; if (t.trim()) { input.value = ''; send(t); } });
     Array.prototype.forEach.call(document.querySelectorAll('[data-ask]'), function (b) {
       b.addEventListener('click', function () { send(b.getAttribute('data-ask')); });
@@ -330,7 +369,7 @@
       afterResult: function () { fitResult.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     });
     $('ctaFit').addEventListener('click', function () { openDialog(fitDialog, fitText); });
-    $('ctaAsk').addEventListener('click', function () { openPanel(); });
+    $('ctaAsk').addEventListener('click', function (e) { openPanel(true, e.currentTarget); });
     $('fitUpload').addEventListener('click', function () { fitFile.click(); });
     fitFile.addEventListener('change', function () {
       var file = fitFile.files && fitFile.files[0];
