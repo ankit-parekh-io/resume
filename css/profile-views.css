@@ -187,3 +187,290 @@
   .profile-intro { display:none!important }
   #resume-view > .hero { display:block!important }
 }
+
+/* Full-page compositions — scoped to alternate views, with a single shared semantic DOM. */
+@media screen {
+
+/* Detailed */
+:root[data-profile-view="detailed"] #resume-view > .wrap > .row {padding-block:68px;gap:28px}
+:root[data-profile-view="detailed"] #resume-view .row > h2 {font-weight:500;letter-spacing:-.035em;border-bottom:1px solid var(--line);padding-bottom:16px}
+:root[data-profile-view="detailed"] #resume-view .row > h2 small {display:block;margin:8px 0 0}
+:root[data-profile-view="detailed"] #focus .w-feat {grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+:root[data-profile-view="detailed"] #focus .w-feat > article {grid-column:auto;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:20px 0;box-shadow:none}
+:root[data-profile-view="detailed"] #focus .w-feat > .lead {grid-column:1/-1;background:color-mix(in srgb,var(--link) 8%,var(--sheet));padding:26px 32px;border:0;border-left:4px solid var(--link);display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px}
+:root[data-profile-view="detailed"] #focus .lead .w-tile {grid-row:1/4;margin:0}
+:root[data-profile-view="detailed"] #focus .lead :is(small,h3,p) {grid-column:2}
+:root[data-profile-view="detailed"] #focus .w-card h3 {font:600 24px/1.2 var(--display)}
+:root[data-profile-view="detailed"] #focus .w-card p {font-size:16px;line-height:1.55}
+:root[data-profile-view="detailed"] #approach .a-quote {grid-template-columns:minmax(0,1fr);gap:28px}
+:root[data-profile-view="detailed"] #approach .a-quote blockquote {background:none;color:var(--ink);border-left:4px solid var(--link);border-radius:0;box-shadow:none;padding:12px 28px}
+:root[data-profile-view="detailed"] #approach .a-quote blockquote p {font:500 italic clamp(29px,4.5vw,48px)/1.17 var(--display);max-width:28ch}
+:root[data-profile-view="detailed"] #approach .a-mini {grid-template-columns:repeat(4,minmax(0,1fr));background:none;border:0;border-radius:0;gap:16px}
+:root[data-profile-view="detailed"] #approach .a-mini li {flex-direction:column;border-top:1px solid var(--line);padding:16px 0}
+:root[data-profile-view="detailed"] #work .c-rail[data-scroll-timeline]::after, :root[data-profile-view="detailed"] #work .c-rail::before, :root[data-profile-view="detailed"] #work .c-dot {display:none}
+:root[data-profile-view="detailed"] #work .c-rail {display:grid;gap:22px}
+:root[data-profile-view="detailed"] #work .c-item {grid-template-columns:142px minmax(0,1fr);padding:0;gap:20px}
+:root[data-profile-view="detailed"] #work .c-item > article {grid-column:2;padding:22px 28px;background:var(--sheet);border:0;border-left:2px solid var(--line);border-radius:0;transform:none}
+:root[data-profile-view="detailed"] #work .c-item.c-lead > article {border-left:4px solid var(--link)}
+:root[data-profile-view="detailed"] #work .c-when {grid-column:1;padding-top:20px}
+:root[data-profile-view="detailed"] #work .c-item h3 {font:600 26px/1.2 var(--display)}
+:root[data-profile-view="detailed"] #work .c-sum {max-width:none;line-height:1.65}
+:root[data-profile-view="detailed"] #selected .stories {grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+:root[data-profile-view="detailed"] #selected .stories .alt {border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+:root[data-profile-view="detailed"] #selected .stories .mock {border-radius:4px;min-height:210px}
+:root[data-profile-view="detailed"] #selected .stories .a-body {padding:20px 0 24px}
+:root[data-profile-view="detailed"] #sectors .d-wrap {grid-template-columns:minmax(0,1fr);gap:18px}
+:root[data-profile-view="detailed"] #sectors .d-list {display:flex;flex-wrap:wrap;gap:8px;border:0}
+:root[data-profile-view="detailed"] #sectors .d-list > div {flex:1 1 120px;border:0}
+:root[data-profile-view="detailed"] #sectors .d-tab {font:600 17px/1.3 var(--display);gap:8px;border-bottom:2px solid var(--line);padding:12px 7px}
+:root[data-profile-view="detailed"] #sectors .d-tab[aria-selected="true"] {border-color:var(--link);color:var(--link)}
+:root[data-profile-view="detailed"] #sectors .d-pane {position:static;border:0;border-radius:0;box-shadow:none;border-left:3px solid var(--c);padding:26px 32px;background:var(--sheet)}
+:root[data-profile-view="detailed"] #sectors .d-pane h3 {font:600 30px/1.2 var(--display)}
+:root[data-profile-view="detailed"] #oss > div {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px}
+:root[data-profile-view="detailed"] #oss .feat {grid-template-columns:minmax(0,1fr)}
+:root[data-profile-view="detailed"] #oss .repo {border:0;border-top:3px solid var(--link);border-radius:0;padding:24px;background:var(--sheet)}
+:root[data-profile-view="detailed"] #oss .repo b {font:600 24px/1.2 var(--display)}
+:root[data-profile-view="detailed"] #oss .explore-group {margin:0}
+:root[data-profile-view="detailed"] #oss .explore-grid {grid-template-columns:minmax(0,1fr);gap:10px}
+:root[data-profile-view="detailed"] #oss .explore-card {border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:16px 0}
+:root[data-profile-view="detailed"] #education .edu-bento {grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,.55fr);grid-template-rows:auto;gap:0;border-block:1px solid var(--line)}
+:root[data-profile-view="detailed"] #education .edu-tile {grid-row:auto;grid-column:auto;border:0;border-radius:0;border-left:1px solid var(--line);box-shadow:none;background:none;padding:24px 18px;justify-content:flex-start}
+:root[data-profile-view="detailed"] #education .edu-degree {border-left:0;padding-left:0}
+:root[data-profile-view="detailed"] #education .edu-tile::after {display:none}
+:root[data-profile-view="detailed"] #education .edu-symbol {background:none;border:0;color:var(--link);justify-content:start}
+:root[data-profile-view="detailed"] #courses .cs-kpis {gap:0;border-block:1px solid var(--line)}
+:root[data-profile-view="detailed"] #courses .cs-kpis button {border:0;border-radius:0;background:none;box-shadow:none;border-right:1px solid var(--line)}
+:root[data-profile-view="detailed"] #courses .cs-kpis button:last-child {border:0}
+:root[data-profile-view="detailed"] #courses .cs-shelves {grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px}
+:root[data-profile-view="detailed"] #courses .cs-stack {grid-template-columns:minmax(0,1fr);gap:0}
+:root[data-profile-view="detailed"] #courses .cs-stack .cs-tile {grid-column:auto;background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none;padding:16px 6px}
+:root[data-profile-view="detailed"] #courses .cs-tile::after {display:none}
+:root[data-profile-view="detailed"] #courses .cs-rowc, :root[data-profile-view="detailed"] #courses .cs-rowc:nth-child(-n+2) {grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto auto auto}
+:root[data-profile-view="detailed"] #courses .cs-rowc .cs-num {margin:3px 0}
+:root[data-profile-view="detailed"] #courses .cs-rowc:nth-child(-n+2) .cs-num b {font-size:32px}
+:root[data-profile-view="detailed"] #stack .skills-grid {grid-template-columns:minmax(0,1fr);gap:32px}
+:root[data-profile-view="detailed"] #stack .skills-grid > div:first-child {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 26px;align-items:start}
+:root[data-profile-view="detailed"] #stack .skills-grid > div:first-child > h3 {grid-row:1;margin:0}
+:root[data-profile-view="detailed"] #stack .skills-grid > div:first-child > :is(.s-card,.ways) {grid-row:2;border-radius:0;margin:0}
+:root[data-profile-view="detailed"] #stack .tech-ai {background:none;border:0;border-top:2px solid var(--link);border-radius:0;padding:20px 0}
+:root[data-profile-view="detailed"] #stack .tech-ai-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+:root[data-profile-view="detailed"] #stack .tech-ai-grid li, :root[data-profile-view="detailed"] #stack .tech-domain-grid li {flex-direction:row;justify-content:flex-start;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:44px;padding:10px 4px}
+:root[data-profile-view="detailed"] #stack .tech-ai-credential {flex-direction:row;justify-content:flex-start;text-align:left}
+:root[data-profile-view="detailed"] #stack .tech-engineering {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:none;border:0;border-radius:0}
+:root[data-profile-view="detailed"] #stack .tech-domain {border:0;border-top:1px solid var(--line);padding:16px 0}
+:root[data-profile-view="detailed"] #stack .tech-domain-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="detailed"] #stack .tech-domain-grid > li {grid-column:auto}
+:root[data-profile-view="detailed"] #ask .ask-grid {grid-template-columns:minmax(0,1fr);gap:20px}
+:root[data-profile-view="detailed"] #ask .ask-card {border:0;border-top:2px solid var(--link);border-radius:0;background:var(--sheet);padding:24px 28px}
+:root[data-profile-view="detailed"] #ask .ask-chips {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="detailed"] #ask .ask-how {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="detailed"] #ask .ask-how li {background:none;border:0;border-top:1px solid var(--line);border-radius:0;flex-direction:row;padding:16px 0}
+:root[data-profile-view="detailed"] #resume-view #contact .v3-grid {grid-template-columns:minmax(0,1fr);background:color-mix(in srgb,var(--link) 8%,var(--sheet));border-radius:0;gap:24px}
+:root[data-profile-view="detailed"] #contact .v3-rows {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0;background:none}
+:root[data-profile-view="detailed"] #contact .v3-row {background:var(--sheet);border:1px solid var(--line);border-radius:4px}
+
+/* Cozy */
+:root[data-profile-view="cozy"] #resume-view > .wrap > .row {padding:clamp(20px,3vw,34px);margin-block:24px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--sheet) 85%,var(--paper));gap:20px}
+:root[data-profile-view="cozy"] #resume-view .row > h2 {display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(23px,2.7vw,32px);letter-spacing:-.025em}
+:root[data-profile-view="cozy"] #resume-view .row > h2 .tile {display:grid;margin:0;border-radius:12px}
+:root[data-profile-view="cozy"] #resume-view .row > h2 small {margin:0 0 0 auto}
+:root[data-profile-view="cozy"] #focus .w-feat {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:root[data-profile-view="cozy"] #focus .w-feat > article {grid-column:auto;padding:20px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+:root[data-profile-view="cozy"] #focus .w-feat > .lead {background:color-mix(in srgb,var(--link) 13%,var(--sheet));border-color:color-mix(in srgb,var(--link) 40%,var(--line))}
+:root[data-profile-view="cozy"] #focus .w-tile.big {width:38px;height:38px}
+:root[data-profile-view="cozy"] #focus .w-card.lead h3 {font-size:19px}
+:root[data-profile-view="cozy"] #focus .w-card.lead p {font-size:14.5px}
+:root[data-profile-view="cozy"] #approach .a-quote {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px}
+:root[data-profile-view="cozy"] #approach .a-quote blockquote {border-radius:16px;background:linear-gradient(140deg,var(--btn-1),var(--btn-2))}
+:root[data-profile-view="cozy"] #approach .a-mini {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;border:0;overflow:visible}
+:root[data-profile-view="cozy"] #approach .a-mini li {flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}
+:root[data-profile-view="cozy"] #work .c-rail {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+:root[data-profile-view="cozy"] #work .c-rail[data-scroll-timeline]::after, :root[data-profile-view="cozy"] #work .c-rail::before, :root[data-profile-view="cozy"] #work .c-dot {display:none}
+:root[data-profile-view="cozy"] #work .c-item {display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);min-width:0}
+:root[data-profile-view="cozy"] #work .c-item.c-lead {grid-column:1/-1;border-color:color-mix(in srgb,var(--link) 40%,var(--line));background:color-mix(in srgb,var(--link) 9%,var(--sheet))}
+:root[data-profile-view="cozy"] #work .c-item > article {background:none;border:0;padding:0;transform:none}
+:root[data-profile-view="cozy"] #work .c-when {padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+:root[data-profile-view="cozy"] #work .c-when br {display:none}
+:root[data-profile-view="cozy"] #work .c-when small {margin:0}
+:root[data-profile-view="cozy"] #work .c-item:last-child:nth-child(even) {grid-column:1/-1}
+:root[data-profile-view="cozy"] #selected .stories {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+:root[data-profile-view="cozy"] #selected .stories .alt {background:var(--paper)}
+:root[data-profile-view="cozy"] #selected .stories .alt:last-child {grid-column:1/-1;display:flex;flex-direction:row;align-items:center}
+:root[data-profile-view="cozy"] #selected .stories .alt:last-child .mock {flex:0 1 45%;margin:12px;min-width:0}
+:root[data-profile-view="cozy"] #sectors .d-wrap {grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:14px}
+:root[data-profile-view="cozy"] #sectors .d-list {display:grid;gap:8px;border:0}
+:root[data-profile-view="cozy"] #sectors .d-list > div {border:0}
+:root[data-profile-view="cozy"] #sectors .d-tab {font:600 16px/1.3 var(--text);border:1px solid var(--line);border-radius:12px;padding:14px 10px;background:var(--paper)}
+:root[data-profile-view="cozy"] #sectors .d-tab[aria-selected="true"] {background:color-mix(in srgb,var(--link) 13%,var(--sheet));border-color:var(--link)}
+:root[data-profile-view="cozy"] #sectors .d-pane {position:static;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:none;padding:22px}
+:root[data-profile-view="cozy"] #oss .repo, :root[data-profile-view="cozy"] #oss .explore-card {border:1px solid var(--line);background:var(--paper);border-radius:16px}
+:root[data-profile-view="cozy"] #oss .explore-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="cozy"] #education .edu-bento {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:12px}
+:root[data-profile-view="cozy"] #education .edu-tile {grid-column:auto;grid-row:auto;border-radius:14px;background:var(--paper);justify-content:flex-start;padding:18px;border:1px solid var(--line);box-shadow:none}
+:root[data-profile-view="cozy"] #education .edu-tile::after {display:none}
+:root[data-profile-view="cozy"] #education .edu-degree h3 {font-size:24px}
+:root[data-profile-view="cozy"] #education .edu-degree .edu-symbol {width:38px;height:38px}
+:root[data-profile-view="cozy"] #courses .cs-kpis {gap:12px}
+:root[data-profile-view="cozy"] #courses .cs-kpis button {background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+:root[data-profile-view="cozy"] #courses .cs-shelves {grid-template-columns:minmax(0,1fr);gap:18px}
+:root[data-profile-view="cozy"] #courses .cs-shelf {padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+:root[data-profile-view="cozy"] #courses .cs-stack {grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+:root[data-profile-view="cozy"] #courses .cs-tile {background:var(--sheet);border:1px solid var(--line);box-shadow:none;border-radius:12px}
+:root[data-profile-view="cozy"] #courses .cs-tile::after {display:none}
+:root[data-profile-view="cozy"] #stack .skills-grid {grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:18px}
+:root[data-profile-view="cozy"] #stack .s-card, :root[data-profile-view="cozy"] #stack .ways {border-radius:14px;background:var(--paper)}
+:root[data-profile-view="cozy"] #stack .tech-ai, :root[data-profile-view="cozy"] #stack .tech-engineering {background:var(--paper);border-radius:14px}
+:root[data-profile-view="cozy"] #stack .tech-ai-grid li, :root[data-profile-view="cozy"] #stack .tech-domain-grid li {background:var(--sheet)}
+:root[data-profile-view="cozy"] #ask .ask-card {background:var(--paper);border-radius:16px}
+:root[data-profile-view="cozy"] #ask .ask-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="cozy"] #ask .ask-how {grid-template-columns:repeat(4,minmax(0,1fr))}
+:root[data-profile-view="cozy"] #ask .ask-how li {border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+:root[data-profile-view="cozy"] #resume-view #contact .v3-grid {grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px}
+:root[data-profile-view="cozy"] #contact .v3-rows {gap:10px;background:none;border:0;overflow:visible}
+:root[data-profile-view="cozy"] #contact .v3-row {border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px}
+
+/* Minimalist */
+:root[data-profile-view="minimalist"] #resume-view > .wrap {max-width:1000px}
+:root[data-profile-view="minimalist"] #resume-view > .wrap > .row {grid-template-columns:minmax(0,165px) minmax(0,1fr);gap:24px;padding-block:32px}
+:root[data-profile-view="minimalist"] #resume-view .row > h2 {font-size:clamp(22px,2.5vw,29px);font-weight:500;letter-spacing:-.035em}
+:root[data-profile-view="minimalist"] #resume-view .row > h2 small {display:block;margin:8px 0 0}
+:root[data-profile-view="minimalist"] #focus .w-feat {grid-template-columns:minmax(0,1fr);gap:0}
+:root[data-profile-view="minimalist"] #focus .w-feat > article {grid-column:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0;background:none;box-shadow:none}
+:root[data-profile-view="minimalist"] #focus .w-tile {display:none}
+:root[data-profile-view="minimalist"] #focus .w-card.lead small {grid-column:1/-1}
+:root[data-profile-view="minimalist"] #focus .w-card h3 {font-size:17px;margin:0}
+:root[data-profile-view="minimalist"] #focus .w-card p {margin:0;font-size:14px}
+:root[data-profile-view="minimalist"] #approach .a-quote {grid-template-columns:minmax(0,1fr);gap:16px}
+:root[data-profile-view="minimalist"] #approach .a-quote blockquote {color:var(--ink);background:none;border:0;box-shadow:none;border-radius:0;padding:0 0 16px;border-bottom:1px solid var(--line)}
+:root[data-profile-view="minimalist"] #approach .a-quote blockquote p {font:500 28px/1.25 var(--display)}
+:root[data-profile-view="minimalist"] #approach .a-mini {grid-template-columns:minmax(0,1fr);border:0;background:none;gap:0}
+:root[data-profile-view="minimalist"] #approach .a-mini li {padding:10px 0;border-top:1px solid var(--line)}
+:root[data-profile-view="minimalist"] #approach .a-mini .ic {display:none}
+:root[data-profile-view="minimalist"] #work .c-rail[data-scroll-timeline]::after, :root[data-profile-view="minimalist"] #work .c-rail::before, :root[data-profile-view="minimalist"] #work .c-dot {display:none}
+:root[data-profile-view="minimalist"] #work .c-item {grid-template-columns:100px minmax(0,1fr);gap:12px;padding-block:16px}
+:root[data-profile-view="minimalist"] #work .c-item > article {grid-column:2;background:none;border:0;padding:0;transform:none}
+:root[data-profile-view="minimalist"] #work .c-when {grid-column:1;padding:0}
+:root[data-profile-view="minimalist"] #work .c-feat h3, :root[data-profile-view="minimalist"] #work .c-body h3 {font-size:21px}
+:root[data-profile-view="minimalist"] #work .c-mono {display:none}
+:root[data-profile-view="minimalist"] #work .c-chips li {background:none;border:1px solid var(--line);border-radius:3px}
+:root[data-profile-view="minimalist"] #selected .stories {grid-template-columns:minmax(0,1fr);gap:0}
+:root[data-profile-view="minimalist"] #selected .stories .alt, :root[data-profile-view="minimalist"] #selected .stories .alt:last-child {display:grid;grid-column:auto;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);grid-template-rows:auto;gap:16px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0}
+:root[data-profile-view="minimalist"] #selected .stories .a-body {order:-1;padding:0;align-self:start}
+:root[data-profile-view="minimalist"] #selected .stories .mock, :root[data-profile-view="minimalist"] #selected .stories .alt:last-child .mock {order:0;min-height:0;padding:12px 6px 26px;border:1px solid var(--line);background:var(--sheet)}
+:root[data-profile-view="minimalist"] #selected .stories .a-body h3 {font-size:22px}
+:root[data-profile-view="minimalist"] #sectors .d-wrap {grid-template-columns:minmax(0,1fr);gap:12px}
+:root[data-profile-view="minimalist"] #sectors .d-list {display:flex;flex-wrap:wrap;gap:8px;border:0}
+:root[data-profile-view="minimalist"] #sectors .d-list > div {border:0}
+:root[data-profile-view="minimalist"] #sectors .d-tab {font:500 14px/1.3 var(--text);gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:2px}
+:root[data-profile-view="minimalist"] #sectors .d-tab[aria-selected="true"] {border-color:var(--ink);color:var(--ink)}
+:root[data-profile-view="minimalist"] #sectors .d-tab .ic {display:none}
+:root[data-profile-view="minimalist"] #sectors .d-pane {position:static;border:0;border-radius:0;box-shadow:none;background:none;padding:18px 0;border-top:1px solid var(--line)}
+:root[data-profile-view="minimalist"] #sectors .d-pane .d-ic {display:none}
+:root[data-profile-view="minimalist"] #oss .repo {border:0;border-block:1px solid var(--line);border-radius:0;background:none;padding:16px 0}
+:root[data-profile-view="minimalist"] #oss .explore-grid {grid-template-columns:minmax(0,1fr);gap:0}
+:root[data-profile-view="minimalist"] #oss .explore-card {border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0}
+:root[data-profile-view="minimalist"] #education .edu-bento {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0}
+:root[data-profile-view="minimalist"] #education .edu-tile {grid-column:auto;grid-row:auto;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 0;gap:8px}
+:root[data-profile-view="minimalist"] #education .edu-tile::after, :root[data-profile-view="minimalist"] #education .edu-symbol {display:none}
+:root[data-profile-view="minimalist"] #education .edu-tile h3, :root[data-profile-view="minimalist"] #education .edu-degree h3 {font-size:21px}
+:root[data-profile-view="minimalist"] #courses .cs-kpis {grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+:root[data-profile-view="minimalist"] #courses .cs-kpis button {border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:12px 5px}
+:root[data-profile-view="minimalist"] #courses .cs-kpis button span::before {display:none}
+:root[data-profile-view="minimalist"] #courses .cs-shelves {grid-template-columns:minmax(0,1fr);gap:16px}
+:root[data-profile-view="minimalist"] #courses .cs-stack {grid-template-columns:minmax(0,1fr);gap:0}
+:root[data-profile-view="minimalist"] #courses .cs-stack .cs-tile {grid-column:auto;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:12px 0}
+:root[data-profile-view="minimalist"] #courses .cs-tile::after {display:none}
+:root[data-profile-view="minimalist"] #courses .cs-rowc, :root[data-profile-view="minimalist"] #courses .cs-rowc:nth-child(-n+2) {grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:4px 10px}
+:root[data-profile-view="minimalist"] #courses .cs-rowc .cs-num {grid-column:2;grid-row:3;margin:0}
+:root[data-profile-view="minimalist"] #courses .cs-rowc:nth-child(-n+2) .cs-num b, :root[data-profile-view="minimalist"] #courses .cs-num b {font-size:21px}
+:root[data-profile-view="minimalist"] #courses .cs-rowc .cs-mix {grid-row:4;height:3px}
+:root[data-profile-view="minimalist"] #courses .cs-codec .cs-big {font-size:25px}
+:root[data-profile-view="minimalist"] #stack .skills-grid {grid-template-columns:minmax(0,1fr);gap:20px}
+:root[data-profile-view="minimalist"] #stack .skills-grid > div:first-child {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+:root[data-profile-view="minimalist"] #stack .skills-grid > div:first-child > h3 {grid-row:1;margin:0}
+:root[data-profile-view="minimalist"] #stack .skills-grid > div:first-child > :is(.s-card,.ways) {grid-row:2;margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
+:root[data-profile-view="minimalist"] #stack .s-live {background:none;padding:10px 0}
+:root[data-profile-view="minimalist"] #stack .s-rows div, :root[data-profile-view="minimalist"] #stack .ways li {padding:8px 0}
+:root[data-profile-view="minimalist"] #stack .tech-ai, :root[data-profile-view="minimalist"] #stack .tech-engineering {border:0;border-radius:0;background:none;padding:0;overflow:visible}
+:root[data-profile-view="minimalist"] #stack .tech-domain {border:0;border-top:1px solid var(--line);padding:12px 0}
+:root[data-profile-view="minimalist"] #stack .tech-ai-grid, :root[data-profile-view="minimalist"] #stack .tech-domain-grid {display:flex;flex-wrap:wrap;gap:6px}
+:root[data-profile-view="minimalist"] #stack .tech-ai-grid li, :root[data-profile-view="minimalist"] #stack .tech-domain-grid li {display:flex;flex-direction:row;min-height:0;min-width:0;max-width:100%;padding:5px 9px;border:1px solid var(--line);border-radius:3px;background:none;text-align:left}
+:root[data-profile-view="minimalist"] #stack .tech-ai-grid li > .ic, :root[data-profile-view="minimalist"] #stack .tech-domain-grid li > .ic {display:none}
+:root[data-profile-view="minimalist"] #stack .tech-ai-credential {flex-direction:row}
+:root[data-profile-view="minimalist"] #stack .tech-ai-credential .ic {width:16px;height:16px}
+:root[data-profile-view="minimalist"] #ask .ask-grid {grid-template-columns:minmax(0,1fr);gap:16px}
+:root[data-profile-view="minimalist"] #ask .ask-card {padding:16px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+:root[data-profile-view="minimalist"] #ask .ask-chip {border-radius:3px}
+:root[data-profile-view="minimalist"] #ask .ask-how {grid-template-columns:minmax(0,1fr);gap:0}
+:root[data-profile-view="minimalist"] #ask .ask-how li {border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:10px 0;flex-direction:row}
+:root[data-profile-view="minimalist"] #ask .ask-how-icon {background:none;border:0;width:28px;height:28px}
+:root[data-profile-view="minimalist"] #resume-view #contact .v3-grid {grid-template-columns:minmax(0,1fr);gap:20px;background:none}
+:root[data-profile-view="minimalist"] #contact .v3-rows {grid-template-columns:repeat(2,minmax(0,1fr));border:0;border-radius:0;gap:0}
+:root[data-profile-view="minimalist"] #contact .v3-row {border:0;border-bottom:1px solid var(--line);padding:12px 8px;border-radius:0}
+:root[data-profile-view="minimalist"] #contact .v3-row:first-child .v3-ic, :root[data-profile-view="minimalist"] #contact .v3-ic {background:none;color:var(--link);border:0}
+}
+@media screen and (max-width:900px) {
+:root[data-profile-view="detailed"] #focus .w-feat, :root[data-profile-view="detailed"] #approach .a-mini {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="detailed"] #oss > div, :root[data-profile-view="detailed"] #courses .cs-shelves {grid-template-columns:minmax(0,1fr)}
+:root[data-profile-view="detailed"] #education .edu-bento {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="detailed"] #education .edu-degree {grid-column:1/-1;padding:18px 0}
+:root[data-profile-view="detailed"] #selected .stories {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="cozy"] #focus .w-feat, :root[data-profile-view="cozy"] #education .edu-bento {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="cozy"] #education .edu-degree {grid-column:1/-1}
+:root[data-profile-view="cozy"] #stack .skills-grid {grid-template-columns:minmax(0,1fr)}
+:root[data-profile-view="cozy"] #ask .ask-how {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="minimalist"] #resume-view > .wrap > .row {grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media screen and (max-width:640px) {
+:root[data-profile-view="detailed"] #resume-view > .wrap > .row {padding-block:36px;gap:18px}
+:root[data-profile-view="detailed"] #focus .w-feat, :root[data-profile-view="detailed"] #approach .a-mini, :root[data-profile-view="detailed"] #selected .stories, :root[data-profile-view="detailed"] #education .edu-bento, :root[data-profile-view="detailed"] #stack .tech-engineering, :root[data-profile-view="detailed"] #ask .ask-chips, :root[data-profile-view="detailed"] #ask .ask-how, :root[data-profile-view="detailed"] #contact .v3-rows {grid-template-columns:minmax(0,1fr)}
+:root[data-profile-view="detailed"] #focus .w-feat > .lead {padding:18px;grid-template-columns:minmax(0,1fr)}
+:root[data-profile-view="detailed"] #focus .lead :is(.w-tile,small,h3,p) {grid-row:auto;grid-column:auto}
+:root[data-profile-view="detailed"] #work .c-item {grid-template-columns:minmax(0,1fr);gap:4px}
+:root[data-profile-view="detailed"] #work .c-when, :root[data-profile-view="detailed"] #work .c-item > article {grid-column:1}
+:root[data-profile-view="detailed"] #work .c-when {padding-top:0}
+:root[data-profile-view="detailed"] #work .c-item > article, :root[data-profile-view="detailed"] #sectors .d-pane, :root[data-profile-view="detailed"] #ask .ask-card {padding:16px}
+:root[data-profile-view="detailed"] #education .edu-tile {border-left:0;border-top:1px solid var(--line);padding:16px 0}
+:root[data-profile-view="detailed"] #stack .skills-grid > div:first-child {display:block}
+:root[data-profile-view="detailed"] #stack .skills-grid > div:first-child > h3 {margin:16px 0 8px}
+:root[data-profile-view="detailed"] #stack .tech-ai-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-profile-view="cozy"] #resume-view > .wrap > .row {padding:16px;margin-block:16px;border-radius:16px}
+:root[data-profile-view="cozy"] #resume-view .row > h2 small {margin:0;flex-basis:100%}
+:root[data-profile-view="cozy"] #focus .w-feat, :root[data-profile-view="cozy"] #approach .a-quote, :root[data-profile-view="cozy"] #work .c-rail, :root[data-profile-view="cozy"] #selected .stories, :root[data-profile-view="cozy"] #sectors .d-wrap, :root[data-profile-view="cozy"] #oss .explore-grid, :root[data-profile-view="cozy"] #education .edu-bento, :root[data-profile-view="cozy"] #ask .ask-grid, :root[data-profile-view="cozy"] #resume-view #contact .v3-grid {grid-template-columns:minmax(0,1fr)}
+:root[data-profile-view="cozy"] #selected .stories .alt:last-child {flex-direction:column;align-items:stretch}
+:root[data-profile-view="cozy"] #selected .stories .alt:last-child .mock {flex:auto}
+:root[data-profile-view="cozy"] #courses .cs-shelf {padding:12px}
+:root[data-profile-view="cozy"] #courses .cs-stack {grid-template-columns:minmax(0,1fr)}
+:root[data-profile-view="cozy"] #courses .cs-stack .cs-tile {grid-column:auto}
+:root[data-profile-view="minimalist"] #focus .w-feat > article, :root[data-profile-view="minimalist"] #selected .stories .alt, :root[data-profile-view="minimalist"] #selected .stories .alt:last-child, :root[data-profile-view="minimalist"] #contact .v3-rows {grid-template-columns:minmax(0,1fr)}
+:root[data-profile-view="minimalist"] #work .c-item {grid-template-columns:minmax(0,1fr);gap:4px}
+:root[data-profile-view="minimalist"] #work .c-item > article, :root[data-profile-view="minimalist"] #work .c-when {grid-column:1}
+:root[data-profile-view="minimalist"] #stack .skills-grid > div:first-child {display:block}
+:root[data-profile-view="minimalist"] #stack .skills-grid > div:first-child > h3 {margin:16px 0 8px}
+}
+
+/* Compact width safeguards for nested mockups, controls and long labels. */
+@media screen {
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #resume-view :is(.row > *, .c-fh > div, .v3-t, .v3-row, .ask-card, .tech-domain, .tech-ai-grid li, .tech-domain-grid li) {min-width:0;overflow-wrap:anywhere}
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #selected .m-act {flex-wrap:wrap}
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #selected .m-map li {grid-template-columns:minmax(0,.8fr) 9px minmax(0,1fr) auto}
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #selected .m-plan li {flex-wrap:wrap}
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #contact .v3-ic {flex:none}
+  :root[data-profile-view="detailed"] #focus .w-feat > article:last-child {grid-column:span 2}
+  :root[data-profile-view="minimalist"] #courses .cs-tile .cs-mix {display:flex}
+}
+@media screen and (max-width:900px) {
+  :root[data-profile-view="detailed"] #focus .w-feat > article:last-child {grid-column:auto}
+  :root[data-profile-view="cozy"] #courses .cs-stack {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root[data-profile-view="cozy"] #courses .cs-stack .cs-tile {grid-column:auto}
+}
+@media screen and (max-width:640px) {
+  :root[data-profile-view="cozy"] #courses .cs-stack {grid-template-columns:minmax(0,1fr)}
+  :root[data-profile-view="cozy"] #approach .a-mini,:root[data-profile-view="cozy"] #ask .ask-how {grid-template-columns:minmax(0,1fr)}
+  :root[data-profile-view="cozy"] #selected .stories .mock {margin:0 6px 6px;padding-inline:5px}
+  :root[data-profile-view="cozy"] #selected .stories .alt:last-child .mock {margin:6px}
+  :root[data-profile-view="cozy"] #courses .cs-kpis button {padding:10px 8px}
+  :root[data-profile-view="cozy"] #stack .tech-ai-grid,:root[data-profile-view="cozy"] #stack .tech-domain-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #selected .m-card {padding:9px}
+  :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) #ask .ask-jd-foot {flex-wrap:wrap}
+}
