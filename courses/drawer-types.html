@@ -86,7 +86,7 @@
     return { open: 'kind:' + k.id, label: k.title, icon: icon(k.id), n: n, from: from, accent: accent, latest: latest(k.id) };
   });
   var code = D.group('code');
-  var solved = code.filter(function (s) { return s.difficulty; }).reduce(function (a, s) { var d = s.difficulty; return a + d.easy + d.medium + d.hard; }, 0);
+  var solved = code.reduce(function (n, s) { return n + s.solved; }, 0);
   cards.push({ open: 'group:code', title: 'Coding profiles', sub: 'LeetCode, HackerRank and GeeksforGeeks', label: 'Coding profiles', icon: icon('code'), n: solved, unit: 'problems solved', from: code, accent: '#f59e0b',
     latest: '<span class="latest"><b>On</b>' + code.map(function (s) { return esc(s.name); }).join(', ') + '</span>' });
 

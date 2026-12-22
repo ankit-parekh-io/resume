@@ -87,7 +87,7 @@
   var learn = D.group('learn'), code = D.group('code');
   var all = D.sources.reduce(function (a, s) { return a.concat(s.items); }, []);
   var courses = learn.reduce(function (n, s) { return n + s.items.length; }, 0);
-  var solved = code.filter(function (s) { return s.difficulty; }).reduce(function (n, s) { var d = s.difficulty; return n + d.easy + d.medium + d.hard; }, 0);
+  var solved = code.reduce(function (n, s) { return n + s.solved; }, 0);
 
   document.getElementById('kpis').innerHTML = [
     { n: D.count(all, 'badge'), l: 'Badges', open: 'kind:badge', dot: 'var(--ok)' },

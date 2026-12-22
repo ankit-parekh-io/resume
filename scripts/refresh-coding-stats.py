@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
+CODING_DATA = ROOT / "courses" / "coding.js"
 TIMEOUT = 25
 USER_AGENT = "Mozilla/5.0 (compatible; portfolio-coding-stats/1.0)"
 
@@ -256,6 +257,40 @@ def update_gfg_modal(region, total):
     return region[:start] + metrics + region[end:]
 
 
+def update_coding_data(text, leetcode, hackerrank, gfg_total):
+    text = re.sub(
+        r"// Figures read from the public profiles on .*\n",
+        "// Figures are refreshed with the main portfolio coding statistics.\n",
+        text,
+        count=1,
+    )
+    leet_start = text.index("      id: 'leet',")
+    hr_start = text.index("      id: 'hr',", leet_start)
+    gfg_start = text.index("      id: 'gfg',", hr_start)
+    leet, hr, gfg = text[leet_start:hr_start], text[hr_start:gfg_start], text[gfg_start:]
+
+    leet = replace_once(leet, r"(solved: )\d+", rf'\g<1>{leetcode["total"]}', "courses LeetCode solved")
+    leet = replace_once(leet, r"(label: 'Solved', value: ')\d+", rf'\g<1>{leetcode["total"]}', "courses LeetCode metric")
+    for key in ("easy", "medium", "hard"):
+        leet = replace_once(leet, rf"({key}: )\d+", rf'\g<1>{leetcode[key]}', f"courses LeetCode {key}")
+
+    hr = replace_once(hr, r"(solved: )\d+", rf'\g<1>{hackerrank["solved"]}', "courses HackerRank solved")
+    hr = replace_once(hr, r"(label: 'Solved', value: ')\d+", rf'\g<1>{hackerrank["solved"]}', "courses HackerRank metric")
+    hr = replace_once(hr, r"(label: 'Problem Solving', value: ')\d+★", rf'\g<1>{hackerrank["level"]}★', "courses HackerRank level")
+    hr = replace_once(hr, r"(label: 'Points', value: ')[\d.]+", rf'\g<1>{format_points(hackerrank["points"])}', "courses HackerRank points")
+    hr = replace_once(hr, r"(skill: 'Problem Solving', stars: )\d+", rf'\g<1>{hackerrank["level"]}', "courses HackerRank stars")
+    hr = replace_once(hr, r"(title: 'Problem Solving · )\d+ stars", rf'\g<1>{hackerrank["level"]} stars', "courses HackerRank badge")
+
+    gfg = replace_once(gfg, r"(solved: )\d+", rf'\g<1>{gfg_total}', "courses GeeksforGeeks solved")
+    gfg = replace_once(
+        gfg,
+        r"metrics: \[[\s\S]*?\],\n(?:      //[^\n]*\n)?(?:      difficulty: \{[^}]+\},\n)?",
+        f"metrics: [\n        {{ label: 'Solved', value: '{gfg_total}' }}\n      ],\n",
+        "courses GeeksforGeeks metrics",
+    )
+    return text[:leet_start] + leet + hr + gfg
+
+
 def main():
     try:
         gfg_total = int(os.environ.get("GFG_TOTAL_SOLVED", ""))
@@ -307,6 +342,13 @@ def main():
             lambda region: update_gfg_modal(region, gfg_total),
             "GeeksforGeeks details",
         )
+        total_solved = leetcode["total"] + hackerrank["solved"] + gfg_total
+        html = replace_once(
+            html,
+            r'(<b>)\d+(</b><span>Problems solved</span>)',
+            rf'\g<1>{total_solved}\g<2>',
+            "problems solved total",
+        )
         updated = datetime.now(timezone.utc).strftime("%d %b %Y")
         html = replace_once(
             html,
@@ -314,7 +356,9 @@ def main():
             rf'\g<1> · Updated {updated} UTC\g<2>',
             "coding stats refresh date",
         )
+        coding_data = update_coding_data(CODING_DATA.read_text(encoding="utf-8"), leetcode, hackerrank, gfg_total)
         INDEX.write_text(html, encoding="utf-8")
+        CODING_DATA.write_text(coding_data, encoding="utf-8")
         print(
             "Updated coding stats: "
             f"LeetCode {leetcode['total']} ({leetcode['easy']}/{leetcode['medium']}/{leetcode['hard']}), "

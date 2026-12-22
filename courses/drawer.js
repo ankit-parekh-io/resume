@@ -15,7 +15,7 @@
     var it = C.items(a.id);
     return { id: a.id, name: a.name, short: a.short, group: 'learn', items: it, stats: C.stats(it), verified: a.verified };
   }).concat(K.platforms.map(function (p) {
-    return { id: p.id, name: p.name, short: p.short, group: 'code', items: p.items, stats: C.stats(p.items), metrics: p.metrics, difficulty: p.difficulty, starList: p.stars, profile: p.profile, sample: p.sample };
+    return { id: p.id, name: p.name, short: p.short, group: 'code', items: p.items, stats: C.stats(p.items), solved: p.solved, metrics: p.metrics, difficulty: p.difficulty, starList: p.stars, profile: p.profile, sample: p.sample };
   }));
   function source(id) { return sources.filter(function (s) { return s.id === id; })[0]; }
   function group(g) { return sources.filter(function (s) { return s.group === g; }); }

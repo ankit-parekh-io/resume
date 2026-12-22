@@ -1,5 +1,5 @@
 // Coding-practice profiles shown next to the academy courses.
-// Figures read from the public profiles on 11 Dec 2026. Update them by hand when they change.
+// Figures are refreshed with the main portfolio coding statistics.
 // `solved` feeds the "Problems solved" total; `items` are earned badges and certificates only.
 window.CODING_DATA = {
   platforms: [
@@ -8,11 +8,11 @@ window.CODING_DATA = {
       name: 'LeetCode',
       short: 'LeetCode',
       profile: 'https://leetcode.com/u/ankit77parekh/',
-      solved: 40,
+      solved: 325,
       metrics: [
-        { label: 'Solved', value: '40' }
+        { label: 'Solved', value: '325' }
       ],
-      difficulty: { easy: 25, medium: 15, hard: 0 },
+      difficulty: { easy: 128, medium: 132, hard: 65 },
       items: []
     },
     {
@@ -20,11 +20,11 @@ window.CODING_DATA = {
       name: 'HackerRank',
       short: 'HackerRank',
       profile: 'https://www.hackerrank.com/profile/ankit77parekh',
-      solved: 26,
+      solved: 202,
       metrics: [
         { label: 'Problem Solving', value: '3★' },
-        { label: 'Solved', value: '26' },
-        { label: 'Points', value: '286' }
+        { label: 'Solved', value: '202' },
+        { label: 'Points', value: '8557.06' }
       ],
       stars: [
         { skill: 'Problem Solving', stars: 3 }
@@ -38,14 +38,10 @@ window.CODING_DATA = {
       name: 'GeeksforGeeks',
       short: 'GfG',
       profile: 'https://www.geeksforgeeks.org/profile/ankit77parekh',
-      solved: 47,
+      solved: 208,
       metrics: [
-        { label: 'Solved', value: '47' },
-        { label: 'Coding score', value: '83' },
-        { label: 'Medium + Hard', value: '17' }
+        { label: 'Solved', value: '208' }
       ],
-      // GfG's School and Basic levels are counted as Easy here (1 + 16 + 13).
-      difficulty: { easy: 30, medium: 16, hard: 1 },
       items: []
     }
   ]
