@@ -47,12 +47,16 @@
   document.body.append(dialog);
   const entries = new Map();
   const clean = value => value.replace(/\s+/g, ' ').trim();
-  const norm = value => clean(value).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/ß/g,'ss');
+  const norm = value => clean(value).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/ß/g,'ss').replace(/[-‐‑‒–—−]/g,' ');
   function add(title, href, text, category) {
     const url = new URL(href, location.origin);
     if (url.origin !== location.origin || !title) return;
     const key = url.pathname + url.hash;
-    entries.set(key, {title:clean(title), href:key, text:clean(text), category, haystack:norm(title+' '+text+' '+category)});
+    // The curated aliases must survive extracting the same destination from HTML.
+    // Keep one result per URL, but combine both sets of searchable terms.
+    const previous = entries.get(key);
+    const haystack = [previous?.haystack, norm(title+' '+text+' '+category)].filter(Boolean).join(' ');
+    entries.set(key, {title:clean(title), href:key, text:clean(text), category, haystack});
   }
   [
     ['Experience / Berufserfahrung','/#work','Bluemeteor Forto Berlin Germany Deutschland Amazon Codifyd employment career'],
