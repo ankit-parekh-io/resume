@@ -168,8 +168,9 @@ header.top .res-menu:not([hidden]) {
   to { opacity: 1; translate: 0 0; }
 }
 /* The agent is a primary action, not another plain navigation link. */
-header.top nav > a.ask-nav:not([hidden]) {
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+header.top.nav-ready nav > a.ask-nav:not([hidden]) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding-inline: 16px; min-height: 40px;
   border-radius: 999px;
   background: linear-gradient(120deg, var(--btn-1, #4f46e5), var(--btn-2, #7c3aed));
   color: var(--on-btn, #fff);
@@ -192,8 +193,12 @@ header.top nav > a.ask-nav:is(:hover,:focus-visible) {
 @media (prefers-reduced-motion: no-preference) {
   header.top nav > a.ask-nav:is(:hover,:focus-visible) .ask-nav-icon { transform: rotate(-10deg) scale(1.12); }
 }
+@media (max-width: 1199px) {
+  header.top.nav-ready nav > a.ask-nav:not([hidden]) { min-height: 44px; }
+}
 /* At the narrowest desktop breakpoint retain the full label and all nav controls. */
 @media (min-width: 1200px) and (max-width: 1279px) {
+  header.top.nav-ready nav > a.ask-nav:not([hidden]) { padding-inline: 12px; gap: 5px }
   header.top nav > a.ask-nav .ask-nav-icon { display: none }
 }
 header.top .btn-theme, header.project-header .btn-theme, header.top .nav-toggle {
