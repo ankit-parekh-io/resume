@@ -11,7 +11,7 @@
     const view = views.has(root.dataset.profileView) ? root.dataset.profileView : 'classic';
     const mode = root.dataset.theme === 'dark' || (!root.dataset.theme && darkMode.matches) ? 'dark' : 'light';
     const name = palette === 'aurora' ? `aurora-${view}-${mode}` : `${palette}-${mode}`;
-    const src = `/img/portfolio-avatars/${name}.webp`;
+    const src = '/img/portfolio-avatars/' + name + '.webp';
     document.querySelectorAll('img[data-theme-avatar]').forEach(image => {
       if (image.getAttribute('src') !== src) image.setAttribute('src', src);
     });

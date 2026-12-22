@@ -33,7 +33,7 @@ for file in dest.rglob("*.css"):
 # Only rewrite known site URL literals in the shared utilities, avoiding
 # arbitrary script content, external API endpoints and published example code.
 url_literal = re.compile(r'''(["'])(/(?:#|(?:blog|open-source-projects|assets|css|js|img|favicons)(?:/|\.html)|AnkitParekh_Resume\.|privacy\.html)[^"'\n]*|/)(?=["'])''')
-for name in ("js/header-tools.js", "js/site-theme.js", "js/visitor-analytics.js",
+for name in ("js/avatar-theme.js", "js/header-tools.js", "js/site-theme.js", "js/visitor-analytics.js",
              "blog/assets/theme.js", "blog/assets/ui.js"):
     file = dest / name
     if not file.exists():
@@ -55,6 +55,8 @@ assert 'src="/resume/js/site-theme.js"' in index
 assert 'href="/resume/css/site-header.css"' in index
 assert 'href="/resume/blog/"' in index
 assert 'href="/resume/open-source-projects/"' in index
+assert 'href="/resume/about/"' in index
+assert 'src="/resume/img/portfolio-avatars/aurora-classic-light.webp"' in (dest / "about/index.html").read_text(encoding="utf-8")
 assert "src=\"/js/site-theme.js\"" in (source / "index.html").read_text(encoding="utf-8")
 header = (dest / "js/header-tools.js").read_text(encoding="utf-8")
 assert "'/resume/css/header-tools.css'" in header
