@@ -1,7 +1,6 @@
 /* Homepage views are independent of color mode and palette.
    Classic keeps the original stylesheet and DOM presentation. */
 .profile-intro { display: none }
-.fde-motion-strip { display:none }
 .theme-picker-views { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px }
 .theme-picker-view { position: relative; cursor: pointer; display: block }
 .theme-picker-view > span { display: grid; gap: 3px; min-height: 58px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease, background-color .22s ease }
@@ -650,35 +649,16 @@
   transform:translateY(-50%); transition:top .5s cubic-bezier(.2,.8,.2,1); pointer-events:none;
 }
 :root[data-profile-view="detailed"] .profile-flow li.fde-active .ic { filter:drop-shadow(0 0 7px color-mix(in srgb,var(--link) 50%,transparent)); animation:fde-signal 2.6s ease-in-out infinite }
-:root[data-profile-view="detailed"] .fde-motion-strip {
-  display:block; overflow:hidden; margin-top:32px; padding:10px 0; border-block:1px solid var(--line);
-  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
-}
-:root[data-profile-view="detailed"] .fde-motion-track { display:flex; width:max-content; animation:fde-marquee 28s linear infinite }
-:root[data-profile-view="detailed"] .fde-motion-strip:hover .fde-motion-track { animation-play-state:paused }
-:root[data-profile-view="detailed"] .fde-motion-loop { display:flex; align-items:center; flex:none; gap:12px; padding-right:12px }
-:root[data-profile-view="detailed"] .fde-motion-loop span {
-  display:inline-flex; align-items:center; min-height:32px; padding:5px 13px; border:1px solid var(--line);
-  border-radius:999px; background:color-mix(in srgb,var(--sheet) 75%,transparent);
-  color:var(--body); font:600 11px/1.2 var(--mono); white-space:nowrap; text-transform:uppercase; letter-spacing:.06em;
-}
-:root[data-profile-view="detailed"] .fde-motion-loop span::before { content:""; width:5px; height:5px; margin-right:9px; border-radius:50%; background:var(--link) }
 :root[data-profile-view="detailed"] .profile-actions .btn.primary { position:relative; overflow:hidden; isolation:isolate; box-shadow:0 8px 22px color-mix(in srgb,var(--link) 20%,transparent) }
 :root[data-profile-view="detailed"] .profile-actions .btn.primary::after {
   content:""; position:absolute; inset:0; pointer-events:none; transform:translateX(-140%) skewX(-24deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
 }
 :root[data-profile-view="detailed"] .profile-actions .btn.primary:is(:hover,:focus-visible)::after { animation:fde-sweep .65s ease-out both }
-:root[data-profile-view="detailed"] .profile-impact.fde-in li { animation:fde-rise .65s cubic-bezier(.2,.8,.2,1) both }
-:root[data-profile-view="detailed"] .profile-impact.fde-in li:nth-child(2) { animation-delay:.1s }
-:root[data-profile-view="detailed"] .profile-impact.fde-in li:nth-child(3) { animation-delay:.2s }
-:root[data-profile-view="detailed"] .profile-impact.fde-in li:nth-child(4) { animation-delay:.3s }
 @keyframes fde-orbit { to { transform:rotate(360deg) } }
 @keyframes fde-ambient-drift { to { transform:translate(-35px,28px) scale(1.12) } }
 @keyframes fde-signal { 50% { transform:scale(1.15); filter:drop-shadow(0 0 13px var(--link)) } }
 @keyframes fde-sweep { to { transform:translateX(140%) skewX(-24deg) } }
-@keyframes fde-marquee { to { transform:translateX(-50%) } }
-@keyframes fde-rise { from { opacity:0; transform:translateY(18px) } to { opacity:1; transform:none } }
 @media(max-width:640px){
   :root[data-profile-view="detailed"] .profile-intro::before { background-size:42px 42px; opacity:.45 }
   :root[data-profile-view="detailed"] .profile-intro::after { width:480px; right:-300px; top:130px }
@@ -688,8 +668,6 @@
   :root[data-profile-view="detailed"] .profile-feature::before,
   :root[data-profile-view="detailed"] .profile-feature::after,
   :root[data-profile-view="detailed"] .profile-flow li.fde-active .ic,
-  :root[data-profile-view="detailed"] .profile-impact.fde-in li,
-  :root[data-profile-view="detailed"] .fde-motion-track,
   :root[data-profile-view="detailed"] .profile-actions .btn.primary:is(:hover,:focus-visible)::after { animation:none }
   :root[data-profile-view="detailed"] header.top::after { transition:none }
 }

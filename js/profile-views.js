@@ -28,50 +28,6 @@
   sync();
 })();
 
-/* Keep the full FDE headline in the layout while its visible copy types.
-   This prevents the calls to action from shifting as the letters change. */
-(() => {
-  const root = document.documentElement;
-  const headline = document.querySelector('.profile-headline:not(.profile-headline-ghost)');
-  const accent = headline?.querySelector('span');
-  if (!headline || !accent) return;
-  const lead = headline.firstChild;
-  const leadText = lead.textContent;
-  const accentText = accent.textContent;
-  const full = leadText + accentText;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let timer;
-  let count = 0;
-  let deleting = false;
-
-  function render(length) {
-    lead.textContent = full.slice(0, Math.min(length, leadText.length));
-    accent.textContent = full.slice(leadText.length, length);
-  }
-  function tick() {
-    count += deleting ? -1 : 1;
-    render(count);
-    let delay = deleting ? 16 : 38;
-    if (count === full.length) { deleting = true; delay = 4200; }
-    else if (count === 0) { deleting = false; delay = 500; }
-    timer = window.setTimeout(tick, delay);
-  }
-  function sync() {
-    window.clearTimeout(timer);
-    if (root.dataset.profileView !== 'detailed' || reduced.matches) {
-      render(full.length);
-      return;
-    }
-    count = 0;
-    deleting = false;
-    render(0);
-    timer = window.setTimeout(tick, 380);
-  }
-  document.addEventListener('portfolio:viewchange', sync);
-  reduced.addEventListener('change', sync);
-  sync();
-})();
-
 // A single illustrative map follows the active hero. Keep the static panels
 // as fallbacks when scripting is unavailable and for the print resume.
 (() => {
@@ -145,10 +101,12 @@
       port.setAttribute('cy',y);
     });
   }
+  // In the FDE view, customer outcomes come before the technology panel.
+  const outcomes = document.getElementById('selected');
   function mount() {
     const view = document.documentElement.dataset.profileView || 'classic';
-    const host = view === 'classic' ? classic : view === 'detailed' ? alternate.closest('.profile-intro > .wrap') : alternate;
-    host.append(map);
+    if (view === 'detailed' && outcomes) outcomes.after(map);
+    else (view === 'classic' ? classic : alternate).append(map);
     route();
   }
   mount();
@@ -159,49 +117,15 @@
   } else window.addEventListener('resize',route);
 })();
 
-/* FDE field story: reveal each existing component as it enters view and
-   advance the delivery stages only while the sequence is on screen. */
+/* FDE view: reveal later sections as they enter view and show scroll progress
+   in the header. The story hero and its stats render immediately. */
 (() => {
   const root = document.documentElement;
-  const feature = document.querySelector('.profile-feature');
-  if (!feature) return;
-  const steps = [...feature.querySelectorAll('.profile-flow li')];
-  const grid = document.querySelector('.profile-intro-grid');
-  if (grid && steps.length) {
-    const strip = document.createElement('div');
-    const track = document.createElement('div');
-    strip.className = 'fde-motion-strip';
-    strip.setAttribute('aria-hidden', 'true');
-    track.className = 'fde-motion-track';
-    for (let repeat = 0; repeat < 2; repeat++) {
-      const loop = document.createElement('div');
-      loop.className = 'fde-motion-loop';
-      steps.forEach(step => {
-        const label = document.createElement('span');
-        label.textContent = step.textContent.trim();
-        loop.append(label);
-      });
-      track.append(loop);
-    }
-    strip.append(track);
-    grid.after(strip);
-  }
-  const targets = [document.querySelector('.profile-intro-copy'), feature,
-    document.querySelector('.profile-impact'), document.querySelector('.system-map'),
+  const targets = [document.querySelector('.system-map'),
     ...document.querySelectorAll('#resume-view > .wrap > .row > h2'),
     ...document.querySelectorAll('#selected .stories .alt'),
     ...document.querySelectorAll('#work .c-item')].filter(Boolean);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let active = 0;
-  const activate = index => {
-    active = index;
-    steps.forEach((step, i) => step.classList.toggle('fde-active', i === index));
-    feature.style.setProperty('--fde-stage-progress', `${index * 25}%`);
-    feature.style.setProperty('--fde-signal-top', `${steps[index].offsetTop + steps[index].offsetHeight / 2}px`);
-  };
-  steps.forEach((step, i) => step.addEventListener('pointerenter', () => activate(i)));
-  activate(0);
-
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -229,12 +153,7 @@
     if (progressFrame || root.dataset.profileView !== 'detailed') return;
     progressFrame = requestAnimationFrame(updateProgress);
   }, {passive:true});
-  window.addEventListener('resize', () => { updateProgress(); activate(active); });
+  window.addEventListener('resize', updateProgress);
   document.addEventListener('portfolio:viewchange', () => requestAnimationFrame(updateProgress));
   updateProgress();
-  window.setInterval(() => {
-    if (root.dataset.profileView !== 'detailed' || reduced.matches) return;
-    const rect = feature.getBoundingClientRect();
-    if (rect.bottom > 0 && rect.top < innerHeight) activate((active + 1) % steps.length);
-  }, 2600);
 })();

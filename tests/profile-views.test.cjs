@@ -27,7 +27,8 @@ const base = process.argv[2] || 'http://127.0.0.1:8765';
    for(const view of ['detailed','cozy','minimalist','classic']){
     await panel.locator('label:has(input[name="portfolio-view"][value="'+view+'"])').click();
     assert.equal(await page.locator('html').getAttribute('data-profile-view'),view);
-    assert.equal(await page.locator('.profile-intro').isVisible(),view!=='classic');
+    assert.equal(await page.locator('.profile-intro').isVisible(),view==='cozy'||view==='minimalist');
+    assert.equal(await page.locator('.fs-story').isVisible(),view==='detailed');
     assert.equal(await page.locator('.hero').isVisible(),view==='classic');
     assert.deepEqual((await page.locator('#resume-view > .wrap > section').evaluateAll(nodes=>nodes.map(n=>n.id))).sort(),sectionIds);
     if(view==='classic') assert.deepEqual(await page.locator('#resume-view > .wrap > section').evaluateAll(nodes=>nodes.map(n=>n.id)),original);

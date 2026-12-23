@@ -293,20 +293,38 @@ try:
                     picker.locator(f'input[name="portfolio-view"][value="{view}"] + span').click()
                     assert page.locator("html").get_attribute("data-profile-view") == view
                     assert page.get_by_role("heading", level=1).count() == 1
-                    # The shared map moves between the two hero containers.
-                    host = ".hero" if view == "classic" else ".profile-intro"
-                    diagram = page.locator(host + " .system-map")
+                    # The shared map follows the hero; the FDE view shows customer outcomes first.
+                    host = {"classic": ".hero .system-map", "detailed": "#selected + .fde-loop"}.get(view, ".profile-intro .system-map")
+                    diagram = page.locator(host)
                     assert diagram.is_visible(), (theme, width, view)
-                    assert diagram.locator("button").count() == 4
-                    assert diagram.locator(".sm-lines g").count() == 4
+                    if view == "detailed":
+                        # The FDE view replaces the flat map with the build, ship, observe loop.
+                        assert diagram.locator(".fl-stop").count() == 4
+                        assert not page.locator(".system-map").is_visible(), (theme, width, view)
+                    else:
+                        assert diagram.locator("button").count() == 4
+                        assert diagram.locator(".sm-lines g").count() == 4
+                        assert page.locator(".fde-loop").count() == 0, (theme, width, view, "loop outside FDE view")
+                    assert page.locator(".fw-list").is_visible() == (view == "detailed"), (theme, width, view, "field reports")
+                    assert page.locator("#selected .stories").is_visible() == (view != "detailed"), (theme, width, view, "case cards")
+                    # Experience is a scroll-driven race track in the FDE view only.
+                    assert page.locator(".ft-race").is_visible() == (view == "detailed"), (theme, width, view, "career track")
+                    assert page.locator("#work .c-rail").is_visible() == (view != "detailed"), (theme, width, view, "experience rail")
+                    assert page.locator(".ft-card").count() == 4, (theme, width, view, "career track roles")
+                    # Courses, Education and Skills swap their layout in the FDE view only.
+                    for fde, original in ((".fc-passport", "#courses .cs-shelves"), (".fc-pass", "#education .edu-bento"), (".fc-kit", "#stack .skills-grid")):
+                        assert page.locator(fde).is_visible() == (view == "detailed"), (theme, width, view, fde)
+                        assert page.locator(original).is_visible() == (view != "detailed"), (theme, width, view, original)
+                    assert page.locator(".fc-layer > ul > li").count() == 58, (theme, width, view, "skills")
                     assert not page.locator(".profile-editorial").is_visible(), (theme, width, view, "editorial")
-                    assert page.locator(".profile-feature").is_visible() == (view == "detailed"), (theme, width, view, "feature")
+                    assert not page.locator(".profile-feature").is_visible(), (theme, width, view, "feature")
                     assert not page.locator(".profile-dossier").is_visible(), (theme, width, view, "dossier")
                     assert not page.locator(".hero .expertise-cards").is_visible(), (theme, width, view, "expertise cards")
-                    assert page.locator(".fde-motion-strip").is_visible() == (view == "detailed"), (theme, width, view, "motion strip")
+                    assert page.locator(".fde-motion-strip").count() == 0, (theme, width, view, "motion strip")
                     assert page.locator(".hero").is_visible() == (view == "classic"), (theme, width, view)
+                    assert page.locator(".fs-story").is_visible() == (view == "detailed"), (theme, width, view, "story")
                     if view != "classic":
-                        assert page.locator(".profile-intro").is_visible(), (theme, width, view)
+                        assert page.locator(".profile-intro").is_visible() == (view != "detailed"), (theme, width, view)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (theme, width, view, "profile overflow")
                         card = page.locator("#selected .stories .alt").first
                         if view == "cozy":
@@ -315,13 +333,13 @@ try:
                             copy = card.locator(".a-body").bounding_box()
                             assert artwork["y"] > copy["y"], (theme, width, view, "case card composition")
                         elif view == "detailed":
-                            assert card.evaluate("(el) => getComputedStyle(el).display") == "grid"
-                            artwork = card.locator(".mock").bounding_box()
-                            copy = card.locator(".a-body").bounding_box()
+                            report = page.locator(".fw-card").first
+                            demo = report.locator(".fw-demo").bounding_box()
+                            copy = report.locator(".fw-copy").bounding_box()
                             if width > 900:
-                                assert artwork["x"] > copy["x"], (theme, width, view, "case card composition")
+                                assert demo["x"] > copy["x"], (theme, width, view, "field report composition")
                             else:
-                                assert artwork["y"] < copy["y"], (theme, width, view, "case card composition")
+                                assert demo["y"] > copy["y"], (theme, width, view, "field report composition")
                         else:
                             assert card.evaluate("(el) => getComputedStyle(el).display") == "grid"
                             assert page.locator(".profile-name").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)") >= 38
@@ -348,8 +366,14 @@ try:
                                     .map(el => props.map(p => getComputedStyle(el)[p])))];
                             }));
                         }""", section_selectors)
-                    if view == "detailed" and width == 1440:
-                        assert page.locator(".profile-headline:not(.profile-headline-ghost)").get_attribute("aria-label") == "I turn complex enterprise problems into reliable software and AI systems."
+                    if view == "detailed":
+                        story = page.locator(".fs-story")
+                        assert story.get_by_role("heading", level=1).inner_text() == "Ankit Parekh"
+                        assert story.locator(".fs-ch").count() == 7, (theme, width, "story chapters")
+                        # The stats row renders with the hero, never behind a scroll reveal.
+                        stats = story.locator(".profile-impact")
+                        assert stats.locator("li").count() == 4 and stats.is_visible(), (theme, width, "stats")
+                        assert "fde-reveal" not in (stats.get_attribute("class") or ""), (theme, width, "stats reveal")
                 if width == 1440:
                     for section_id in section_selectors:
                         assert len({signatures[v][section_id] for v in signatures}) == 4, (

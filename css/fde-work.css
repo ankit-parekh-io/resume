@@ -1,0 +1,275 @@
+/* FDE Engineer — field reports, product loop, What I do and Approach
+   (see js/fde-work.js). Resting styles are the finished state; motion is added
+   only for visitors who have not asked for reduced motion. */
+.fw-list, .fde-loop, .fw-kit, .fw-creed { display:none }
+
+@media screen {
+  :root.fw-ready[data-profile-view="detailed"] #selected .stories,
+  :root.fw-ready[data-profile-view="detailed"] .system-map,
+  :root.fw-ready[data-profile-view="detailed"] #focus .w-feat,
+  :root.fw-ready[data-profile-view="detailed"] #approach .a-quote { display:none }
+  :root.fw-ready[data-profile-view="detailed"] .fw-kit { display:grid }
+  :root.fw-ready[data-profile-view="detailed"] .fw-creed { display:block }
+  :root.fw-ready[data-profile-view="detailed"] .fw-list { display:grid; gap:clamp(28px,4vw,48px) }
+  :root.fw-ready[data-profile-view="detailed"] .fde-loop { display:block }
+}
+.fw-list, .fde-loop, .fw-kit, .fw-creed { --fw-ease:cubic-bezier(.2,.8,.2,1); color:var(--body) }
+.fw-list :is(p,ol,ul,li,h3), .fde-loop :is(p,ul,li), .fw-kit :is(p,ul,li,h3), .fw-creed :is(p,ul,li) { margin:0; padding:0; list-style:none }
+.fw-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+:is(.fw-list,.fde-loop) button:focus-visible { outline:3px solid var(--link); outline-offset:3px }
+
+/* Report shell */
+.fw-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border:1px solid var(--line); border-radius:14px; background:var(--sheet); box-shadow:14px 14px 0 color-mix(in srgb,var(--spark-1) 16%,var(--paper)); overflow:hidden }
+.fw-copy { padding:clamp(22px,3.4vw,46px) }
+.fw-file { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font:600 11px/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted) }
+.fw-file b { display:inline-grid; place-items:center; min-width:34px; height:24px; border:1px solid currentColor; border-radius:999px; color:var(--link) }
+.fw-file span:nth-child(2) { color:var(--link) }
+.fw-list .fw-copy h3 { margin:18px 0 8px; font:800 clamp(26px,2.9vw,40px)/1.06 var(--display); letter-spacing:-.045em; color:var(--ink); text-wrap:balance }
+.fw-name { color:var(--link); font-weight:600; font-size:15px }
+
+/* The same route line as the story, one stop per stage of the engagement */
+.fw-list .fw-route { margin-top:26px }
+.fw-list .fw-route li { position:relative; padding:0 0 20px 32px }
+.fw-list .fw-route li:last-child { padding-bottom:0 }
+.fw-route li::before { content:""; position:absolute; z-index:1; left:0; top:3px; width:15px; height:15px; box-sizing:border-box; border:3px solid var(--link); border-radius:50%; background:var(--sheet) }
+.fw-route li:last-child::before { background:var(--link) }
+.fw-route li:not(:last-child)::after { content:""; position:absolute; left:6.5px; top:14px; bottom:-6px; width:2px; background:var(--link); transform-origin:top }
+.fw-route strong { display:block; font:700 15px/1.4 var(--display); color:var(--ink) }
+.fw-route p { font-size:15px; line-height:1.5; max-width:52ch }
+
+/* Working demo */
+.fw-demo { display:grid; align-content:center; justify-items:center; gap:14px; min-width:0; padding:clamp(18px,3vw,40px); background:radial-gradient(color-mix(in srgb,var(--link) 15%,transparent) 1px,transparent 1.3px) center/18px 18px,color-mix(in srgb,var(--spark-2) 15%,var(--sheet)) }
+.fw-card:nth-child(2) .fw-demo { background:radial-gradient(color-mix(in srgb,var(--spark-1) 26%,transparent) 1px,transparent 1.3px) center/18px 18px,color-mix(in srgb,var(--spark-1) 13%,var(--sheet)) }
+.fw-panel { width:100%; max-width:440px; box-sizing:border-box; padding:clamp(14px,1.8vw,22px); border:1px solid var(--line); border-radius:12px; background:var(--sheet); color:var(--ink); box-shadow:0 18px 40px color-mix(in srgb,var(--ink) 10%,transparent) }
+.fw-panel-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 12px; font-weight:700; font-size:15px }
+.fw-panel-head span { display:inline-flex; align-items:center; gap:8px }
+.fw-panel-head small { font-size:12px; font-weight:400; color:var(--muted) }
+.fw-live { width:8px; height:8px; border-radius:50%; background:var(--ok) }
+.fw-cap { font:12px/1.4 var(--mono); color:var(--body) }
+.fw-btn { min-height:44px; padding:10px 18px; border:1px solid var(--link); border-radius:6px; background:var(--link); color:var(--sheet); font:700 14px/1.2 var(--text); cursor:pointer; transition:transform .2s var(--fw-ease),opacity .2s }
+.fw-btn:hover { transform:translateY(-2px) }
+.fw-btn[aria-disabled=true] { opacity:.5; cursor:default; transform:none }
+.fw-act { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:16px }
+.fw-act p { flex:1 1 170px; min-height:2.8em; display:flex; align-items:center; font-size:13px; line-height:1.4; color:var(--body) }
+
+/* 01 plan */
+.fw-list .fw-plan { display:grid; gap:8px; margin-top:16px }
+.fw-list .fw-plan li { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font-size:14px; transition:border-color .35s,background-color .35s }
+.fw-plan li > i { display:inline-grid; color:var(--muted); opacity:.45; transition:color .35s,opacity .35s,transform .5s var(--fw-ease) }
+.fw-plan em { margin-left:auto; font-style:normal; font-size:12px; color:var(--body) }
+.fw-plan .is-done { background:color-mix(in srgb,var(--ok) 9%,var(--sheet)); border-color:color-mix(in srgb,var(--ok) 38%,var(--line)) }
+.fw-plan .is-done > i { color:var(--ok); opacity:1 }
+.fw-plan .is-now { border-color:var(--link); background:color-mix(in srgb,var(--link) 7%,var(--sheet)) }
+.fw-plan .is-now > i { color:var(--link); opacity:1 }
+.fw-plan .fw-write em { color:var(--link); font-weight:600 }
+.fw-plan .fw-write.is-done em { color:var(--ok) }
+
+/* 02 mapping */
+.fw-list .fw-map { display:grid; gap:8px; margin-top:16px }
+.fw-list .fw-map li { display:grid; grid-template-columns:minmax(0,.85fr) minmax(24px,.6fr) minmax(0,1fr) 74px; align-items:center; gap:8px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px }
+.fw-map code { overflow-wrap:anywhere; font:13px/1.3 var(--mono); color:var(--body) }
+.fw-map b { font-weight:700 }
+.fw-map em { font-style:normal; font-size:12px; text-align:right; color:var(--muted); transition:color .3s calc(var(--i)*.14s) }
+.fw-wire { position:relative; height:2px; background:var(--line) }
+.fw-wire::before { content:""; position:absolute; inset:0; background:var(--link); transform-origin:left; transition:background-color .3s calc(var(--i)*.14s) }
+.fw-wire i { position:absolute; right:-4px; top:-3px; width:8px; height:8px; border-radius:50%; background:var(--link); transition:background-color .3s calc(var(--i)*.14s) }
+.is-accepted .fw-wire::before, .is-accepted .fw-wire i { background:var(--ok) }
+.is-accepted .fw-map em { color:var(--ok); font-weight:700 }
+
+/* 03 lookups */
+.fw-count { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin:8px 0 14px }
+.fw-count strong { font:800 clamp(42px,5vw,64px)/1 var(--display); letter-spacing:-.05em; color:var(--link); font-variant-numeric:tabular-nums }
+.fw-toggle { display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden }
+.fw-toggle button { position:relative; min-height:44px; padding:8px 16px; border:0; background:transparent; color:var(--ink); font:600 14px/1 var(--text); cursor:pointer; transition:background-color .25s,color .25s }
+.fw-toggle button[aria-pressed=true] { background:var(--link); color:var(--sheet) }
+.fw-toggle button:focus-visible { outline-offset:-5px; outline-color:currentColor }
+.fw-dots { display:block; width:100%; height:auto; overflow:visible }
+.fw-dropped { fill:var(--link); opacity:.1; transition:opacity .9s ease }
+.fw-kept { fill:var(--link) }
+.fw-window { fill:none; stroke:var(--ink); stroke-width:2 }
+[data-phase=before] .fw-dropped { opacity:1 }
+.fw-list .fw-key { margin-top:12px; font-size:13px; line-height:1.4 }
+
+/* Outcome strip */
+.fw-proof { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px dashed var(--line) }
+.fw-list .fw-proof li { padding:18px clamp(14px,2.4vw,46px) }
+.fw-proof li + li { border-left:1px dashed var(--line) }
+.fw-proof strong { display:block; font:800 clamp(19px,2.3vw,30px)/1.1 var(--display); letter-spacing:-.04em; color:var(--link) }
+.fw-proof span { display:block; margin-top:4px; font-size:13px; line-height:1.35 }
+
+/* Product system loop */
+.fde-loop { margin:clamp(36px,5vw,64px) 0 0; padding:clamp(18px,3vw,38px); border:1px solid var(--line); border-radius:14px; background:var(--sheet) }
+.fl-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 20px }
+.fl-head strong { display:block; font:800 clamp(24px,2.7vw,36px)/1.1 var(--display); letter-spacing:-.045em; color:var(--ink) }
+.fl-head span { display:block; margin-top:5px; font-size:15px }
+.fl-play { display:inline-flex; align-items:center; gap:8px; min-height:44px; min-width:94px; justify-content:center; padding:8px 16px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:600 14px/1 var(--text); cursor:pointer }
+.fl-play[hidden] { display:none }
+.fl-play:hover { border-color:var(--link) }
+.fl-rail { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:28px; padding-bottom:42px }
+.fl-stop { position:relative; display:grid; justify-items:center; align-content:start; gap:10px; padding:0 6px 8px; border:0; border-radius:8px; background:none; color:var(--ink); font:inherit; cursor:pointer }
+.fl-phase { font:600 11px/16px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted) }
+.fl-node { position:relative; display:grid; place-items:center; width:56px; height:56px; box-sizing:border-box; border:2px solid var(--line); border-radius:50%; background:var(--sheet); color:var(--body); transition:transform .45s var(--fw-ease),background-color .3s,border-color .3s,color .3s }
+.fl-name { font:700 14px/1.25 var(--display); text-align:center }
+.fl-stop:hover .fl-node { border-color:var(--link) }
+.fl-stop[aria-pressed=true] .fl-node { background:var(--link); border-color:var(--link); color:var(--sheet); transform:scale(1.12) }
+.fl-stop[aria-pressed=true] .fl-phase { color:var(--link) }
+.fl-seg { position:absolute; top:53px; left:calc(12.5% + 25%*var(--i)); width:25%; height:2px; background:var(--line) }
+.fl-seg i { position:absolute; inset:0; background:var(--link); clip-path:inset(-8px 100% -8px -8px) }
+.fl-seg.is-past i { clip-path:none }
+.fl-seg i::after { content:""; position:absolute; right:0; top:-5px; width:12px; height:12px; border-radius:50%; background:var(--link); opacity:0 }
+.fl-seg:nth-child(4) { top:auto; bottom:16px; left:12.5%; width:75%; background:none; height:20px; border:2px solid var(--line); border-top:0; border-radius:0 0 12px 12px; box-sizing:border-box }
+.fl-seg:nth-child(4) i { inset:auto 0 -2px; height:2px }
+.fl-back { position:absolute; bottom:7px; left:50%; transform:translateX(-50%); padding:0 12px; background:var(--sheet); font:600 11px/20px var(--mono); letter-spacing:.06em; white-space:nowrap; color:var(--body) }
+.fl-panels { display:grid; margin-top:14px; border-radius:10px; background:var(--paper); border:1px solid var(--line) }
+.fl-panel { grid-area:1/1; visibility:hidden; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; gap:clamp(18px,4vw,56px); padding:clamp(16px,2.6vw,34px) }
+.fl-panel.is-active { visibility:visible }
+.fl-scene { display:block; width:100%; height:auto; overflow:visible; color:var(--ink) }
+.fl-scene text { fill:var(--ink); font:600 12px var(--mono); text-anchor:middle }
+.fl-scene .fl-row { text-anchor:start }
+.fl-box { fill:var(--sheet); stroke:color-mix(in srgb,var(--ink) 45%,var(--line)); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.fl-box path { fill:none }
+.fl-fill rect { fill:color-mix(in srgb,var(--link) 65%,var(--sheet)) }
+.fl-core { color:var(--sheet); fill:var(--link); stroke:var(--link); stroke-width:2 }
+.fl-core use { fill:none; stroke:var(--sheet) }
+.fl-core path { fill:none; stroke:var(--sheet); stroke-width:3; stroke-linecap:round; stroke-linejoin:round }
+.fl-wire { fill:none; stroke:var(--line); stroke-width:2 }
+.fl-hot { stroke:var(--link) }
+.fl-packet { fill:var(--link); stroke:var(--paper); stroke-width:2 }
+.fl-bar { fill:color-mix(in srgb,var(--link) 55%,var(--sheet)) }
+.fl-bar-main { fill:var(--link) }
+.fl-kicker { font:600 11px/1.5 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--link) }
+.fde-loop .fl-title { margin:6px 0 8px; font:800 clamp(21px,2.2vw,28px)/1.12 var(--display); letter-spacing:-.04em; color:var(--ink) }
+.fl-text p { font-size:16px; line-height:1.5 }
+.fl-text p.fl-kicker { font-size:11px }
+.fl-text ul { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px }
+.fde-loop .fl-text li { padding:4px 9px; border:1px solid var(--line); border-radius:5px; background:var(--sheet); font-size:13px; color:var(--ink) }
+
+/* What I do: tools laid out along the route */
+.fw-kit { grid-template-columns:repeat(6,minmax(0,1fr)); margin:0; padding:6px 0 0; list-style:none }
+.fw-stop { position:relative; grid-column:span var(--n); display:grid; grid-template-rows:auto 1fr; row-gap:16px; min-width:0 }
+.fw-kit > .fw-stop { padding-top:34px }
+.fw-stop::before { content:""; position:absolute; z-index:1; left:0; top:0; width:18px; height:18px; box-sizing:border-box; border:4px solid var(--link); border-radius:50%; background:var(--paper) }
+.fw-stop:last-child::before { background:var(--link) }
+.fw-stop::after { content:""; position:absolute; left:9px; right:-9px; top:8px; height:2px; background:var(--link); transform-origin:left }
+.fw-stop:last-child::after { display:none }
+.fw-kit h3 { font:800 clamp(20px,2vw,26px)/1.15 var(--display); letter-spacing:-.04em; color:var(--ink) }
+.fw-stop > ul { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:12px; padding-right:12px }
+.fw-stop:last-child > ul { padding-right:0 }
+.fw-tool { display:flex; flex-direction:column; gap:6px; min-width:0; box-sizing:border-box; font-size:13.5px; line-height:1.4; border:1px solid var(--line); border-radius:10px; background:var(--sheet) }
+.fw-kit .fw-tool { padding:16px 14px 18px }
+.fw-tool-icon { display:grid; place-items:center; width:46px; height:46px; margin-bottom:10px; border-radius:10px; background:color-mix(in srgb,var(--link) 10%,var(--sheet)); color:var(--link) }
+.fw-tool strong { font:700 16px/1.2 var(--display); letter-spacing:-.02em; color:var(--ink) }
+.fw-tool em { align-self:start; margin-top:auto; font:600 11px/1.4 var(--mono); font-style:normal; color:var(--link) }
+.fw-main { border-color:var(--link); box-shadow:0 0 0 1px var(--link) }
+.fw-main .fw-tool-icon { background:var(--link); color:var(--sheet) }
+
+/* Approach: sticky notes from the Discovery chapter, each pulled to a response */
+.fw-creed-line { max-width:17ch; font:800 clamp(32px,4.6vw,58px)/1.02 var(--display); letter-spacing:-.055em; color:var(--ink); text-wrap:balance }
+.fw-creed-line em { font-style:normal; color:var(--link) }
+.fw-creed-head, .fw-creed li { display:grid; grid-template-columns:minmax(0,220px) minmax(40px,1fr) minmax(0,2.6fr); align-items:center; column-gap:14px }
+.fw-creed-head { margin-top:34px; font:600 11px/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--body) }
+.fw-creed-head span:last-child { grid-column:3; color:var(--link) }
+.fw-creed ul { display:grid; gap:18px; margin-top:16px }
+.fw-creed .fw-note { padding:18px 16px; border-radius:3px 3px 12px 3px; background:color-mix(in srgb,var(--spark-2) 26%,var(--sheet)); color:var(--ink); font:700 16px/1.25 var(--display); transform:rotate(var(--r)); box-shadow:0 8px 18px color-mix(in srgb,var(--ink) 9%,transparent) }
+.fw-pull { position:relative; height:2px }
+.fw-pull::before { content:""; position:absolute; inset:0; background:var(--link); transform-origin:left }
+.fw-pull i { position:absolute; right:-1px; top:-4px; width:10px; height:10px; border-radius:50%; background:var(--link) }
+.fw-answer { display:grid; grid-template-columns:48px minmax(0,1fr); align-items:center; gap:14px; padding:14px 18px; border:1px solid var(--line); border-radius:10px; background:var(--sheet) }
+.fw-answer > span { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--link); color:var(--sheet) }
+.fw-answer p { font-size:15px; line-height:1.4 }
+.fw-answer strong { display:block; margin-bottom:2px; font:800 clamp(18px,1.9vw,23px)/1.2 var(--display); letter-spacing:-.03em; color:var(--ink) }
+
+@media (max-width:900px) {
+  .fw-kit { grid-template-columns:minmax(0,1fr) }
+  .fw-stop { grid-column:auto }
+  .fw-kit > .fw-stop { padding:0 0 28px 34px }
+  .fw-stop:last-child { padding-bottom:0 }
+  .fw-stop::after { left:8px; right:auto; top:9px; bottom:-9px; width:2px; height:auto; transform-origin:top }
+  .fw-stop > ul { padding-right:0 }
+  .fw-card { grid-template-columns:minmax(0,1fr) }
+  .fl-panel { grid-template-columns:minmax(0,1fr) }
+  .fl-panel { align-content:start }
+}
+@media (max-width:640px) {
+  .fw-stop > ul { grid-template-columns:minmax(0,1fr) }
+  .fw-kit .fw-tool { display:grid; grid-template-columns:46px minmax(0,1fr); column-gap:14px; row-gap:2px; padding:12px }
+  .fw-tool-icon { grid-row:1/4; margin:0 }
+  .fw-creed-head { display:none }
+  .fw-creed ul { gap:26px; margin-top:26px }
+  .fw-creed li { grid-template-columns:minmax(0,1fr) }
+  .fw-creed .fw-note { justify-self:start; max-width:80%; padding:13px 14px; box-sizing:border-box }
+  .fw-pull { width:2px; height:24px; margin-left:41px }
+  .fw-pull::before { transform-origin:top }
+  .fw-pull i { right:-4px; top:auto; bottom:-1px }
+}
+@media (max-width:560px) {
+  .fw-card { box-shadow:none }
+  .fw-list .fw-proof li { padding:14px 10px }
+  .fw-proof span { font-size:12px }
+  .fw-list .fw-map li { grid-template-columns:minmax(0,.8fr) 18px minmax(0,1fr) 66px; font-size:13px }
+  .fl-node { width:48px; height:48px }
+  .fl-seg { top:49px }
+  .fl-name { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0) }
+  .fl-phase { font-size:10px; letter-spacing:.04em }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Reports: the route draws downward as each stage is read */
+  .is-animated .fw-card { opacity:0; transform:translateY(34px); transition:opacity .6s ease,transform .8s var(--fw-ease) }
+  .is-animated .fw-card.is-in { opacity:1; transform:none }
+  .is-animated .fw-route li::before { transform:scale(.4); transition:transform .5s cubic-bezier(.34,1.56,.64,1) .15s }
+  .is-animated .fw-route li.is-in::before { transform:none }
+  .is-animated .fw-route li::after { transform:scaleY(0); transition:transform .8s var(--fw-ease) .3s }
+  .is-animated .fw-route li.is-in::after { transform:none }
+  .is-animated .fw-route li > * { opacity:0; transform:translateX(12px); transition:opacity .5s ease .15s,transform .6s var(--fw-ease) .15s }
+  .is-animated .fw-route li.is-in > * { opacity:1; transform:none }
+  .is-animated .fw-plan .is-now > i { animation:fw-nudge .9s ease-in-out 2 }
+  .is-animated .fw-card:not(.is-running) .fw-wire::before { transform:scaleX(0) }
+  .is-animated .fw-card:not(.is-running) :is(.fw-wire i,.fw-map b,.fw-map em) { opacity:0 }
+  .is-animated .is-running .fw-wire::before { animation:fw-wire .7s var(--fw-ease) calc(.25s + var(--i)*.35s) both }
+  .is-animated .is-running :is(.fw-wire i,.fw-map b,.fw-map em) { animation:fw-appear .45s ease calc(.75s + var(--i)*.35s) both }
+
+  .is-animated .fw-stop::before { transform:scale(.3); transition:transform .5s cubic-bezier(.34,1.56,.64,1) }
+  .is-animated .fw-stop.is-in::before { transform:none }
+  .is-animated .fw-stop::after { transform:scale(0); transition:transform .9s var(--fw-ease) .2s }
+  .is-animated .fw-stop.is-in::after { transform:none }
+  .is-animated .fw-tool { opacity:0; transform:translateY(22px); transition:opacity .5s ease calc(.2s + var(--i)*.13s),transform .7s var(--fw-ease) calc(.2s + var(--i)*.13s) }
+  .is-animated .fw-stop.is-in .fw-tool { opacity:1; transform:none }
+  .is-animated .fw-note { opacity:0; transform:rotate(calc(var(--r)*-3)) scale(.85); transition:opacity .3s ease,transform .6s cubic-bezier(.34,1.56,.64,1) }
+  .is-animated .is-in .fw-note { opacity:1; transform:rotate(var(--r)) }
+  .is-animated .fw-pull::before { transform:scale(0); transition:transform .6s var(--fw-ease) .4s }
+  .is-animated .is-in .fw-pull::before { transform:none }
+  .is-animated :is(.fw-pull i,.fw-answer) { opacity:0; transition:opacity .4s ease .8s,transform .6s var(--fw-ease) .8s }
+  .is-animated .fw-answer { transform:translateX(18px) }
+  .is-animated .is-in :is(.fw-pull i,.fw-answer) { opacity:1; transform:none }
+
+  /* Loop: the signal travels to the next stop, then that stop's scene plays once */
+  .fde-loop .fl-seg.is-active i { animation:fl-travel 5s linear both }
+  .fde-loop .fl-seg.is-active i::after { opacity:1; animation:fl-dot 5s linear both }
+  .fde-loop .fl-seg:nth-child(4).is-active i { animation-name:fl-travel-back }
+  .fde-loop .fl-seg:nth-child(4).is-active i::after { animation-name:fl-dot-back }
+  .fde-loop:is([data-play=paused],:not(.is-live)) .fl-seg i,
+  .fde-loop:is([data-play=paused],:not(.is-live)) .fl-seg i::after,
+  .fde-loop:not(.is-live) .fl-panel * { animation-play-state:paused }
+  .fl-panel.is-active .fl-text { animation:fw-appear .45s ease both }
+  .fl-panel.is-active .fl-in { animation:fw-appear .5s ease var(--d,0s) both }
+  .fl-panel.is-active .fl-grow { transform-box:fill-box; transform-origin:left; animation:fw-wire .6s var(--fw-ease) var(--d,2.3s) both }
+  .fl-panel.is-active .fl-draw { stroke-dasharray:1; animation:fl-draw .6s ease var(--d,0s) both }
+  .fl-panel.is-active .fl-pulse { transform-box:fill-box; transform-origin:center; animation:fl-pulse .8s ease 1.1s 2 }
+  .fl-panel.is-active .fl-roundtrip { animation:fl-roundtrip 2.4s ease-in-out both }
+  .fl-panel.is-active .fl-queue { animation:fl-queue 1s var(--fw-ease) var(--d,0s) both }
+  .fl-panel.is-active .fl-job { animation:fl-job 3.4s ease-in-out .4s both }
+}
+@keyframes fw-nudge { 50% { transform:scale(1.25) } }
+@keyframes fw-wire { from { transform:scaleX(0) } to { transform:none } }
+@keyframes fw-appear { from { opacity:0 } to { opacity:1 } }
+@keyframes fl-travel { from { clip-path:inset(-8px 100% -8px -8px) } to { clip-path:inset(-8px -8px -8px -8px) } }
+@keyframes fl-travel-back { from { clip-path:inset(-8px -8px -8px 100%) } to { clip-path:inset(-8px -8px -8px -8px) } }
+@keyframes fl-dot { from { right:100% } to { right:0 } }
+@keyframes fl-dot-back { from { right:0 } to { right:calc(100% - 12px) } }
+@keyframes fl-draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes fl-pulse { 50% { transform:scale(1.1) } }
+@keyframes fl-roundtrip { 0% { transform:none } 50% { transform:translateX(164px) } 100% { transform:none } }
+@keyframes fl-queue { from { transform:translateX(-49px); opacity:0 } to { transform:none; opacity:1 } }
+@keyframes fl-job { 0% { transform:translateX(-54px); opacity:0 } 15% { opacity:1 } 30%,45% { transform:none; opacity:1 } 50%,55% { transform:translateX(-54px); opacity:0 } 65% { opacity:1 } 85%,100% { transform:none; opacity:1 } }
+@media print { .fw-list, .fde-loop, .fw-kit, .fw-creed { display:none!important } }

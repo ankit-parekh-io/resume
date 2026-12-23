@@ -1,0 +1,62 @@
+/* FDE Engineer view: contact footer as the road ahead. Scoped by .fo-ready. */
+.fo-scene { display:none }
+@media screen {
+.fo-ready #resume-view { --fo-accent:color-mix(in srgb,var(--link) 32%,#ffe9dc) }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact {
+  --ink:#f8f5ee; --body:#cdd6ea; --muted:#aab6d2; --line:rgb(255 255 255/.17); --sheet:#1b2647; --link:var(--fo-accent);
+  position:relative; overflow:clip; margin-top:40px; padding:clamp(56px,8vw,104px) 0 0; color:var(--body);
+  background:linear-gradient(#0b1230,#17224a 62%,#2b3a66) #131c3d;
+}
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-grid { grid-template-columns:minmax(0,.85fr) minmax(0,1fr); align-items:center; gap:clamp(28px,5vw,72px); padding:0; border:0; border-radius:0; background:none }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact h2 { margin-top:10px; font-size:clamp(52px,8vw,104px); line-height:.92; letter-spacing:-.055em; color:var(--ink) }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-left > p:not(.v3-kick) { margin-top:24px; max-width:46ch; font-size:17px; line-height:1.6 }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-tags li { border:1px solid var(--line); background:none; color:var(--ink) }
+
+/* Contact routes: email leads, the rest follow in pairs */
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-rows { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; overflow:visible }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row { padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--sheet); color:var(--ink); transition:translate .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background-color .25s }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row[hidden] { display:none }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row:hover { border-color:var(--link); background:#243158 }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-ic { flex:none; border-radius:50%; background:rgb(255 255 255/.09); color:var(--link) }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row:first-child { grid-column:1/-1; padding:22px 24px; border-color:transparent; background:var(--link); --muted:#262e4b; color:#131a33 }
+/* The last route fills its row when the count is odd */
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-rows:has(#ctaMsg[hidden]):has(#ctaFit[hidden]) .v3-row:nth-child(4), :root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-rows:has(#ctaMsg[hidden]) #ctaAsk { grid-column:1/-1 }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row:first-child:hover { background:color-mix(in srgb,var(--link) 86%,#fff) }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row:first-child .v3-ic { background:#131a33; color:var(--link) }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row:first-child b { font:800 24px/1.15 var(--display); letter-spacing:-.03em }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row:first-child > .ic { color:#131a33 }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact :is(a,button):focus-visible { outline:3px solid #fff; outline-offset:3px }
+
+/* The scene, with the closing line set into the road */
+.fo-ready .fo-scene { display:block; position:relative; z-index:1; pointer-events:none; height:250px; margin:8px calc(50% - 50vw) 0 }
+.fo-stars, .fo-moon, .fo-city { position:absolute }
+.fo-stars { inset:-30px 0 60px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='220' fill='%23fff'%3E%3Ccircle cx='491' cy='74' r='1.8' opacity='0.9'/%3E%3Ccircle cx='364' cy='42' r='1.3' opacity='0.5'/%3E%3Ccircle cx='389' cy='129' r='1' opacity='0.9'/%3E%3Ccircle cx='477' cy='182' r='1.8' opacity='0.5'/%3E%3Ccircle cx='577' cy='6' r='1.8' opacity='0.5'/%3E%3Ccircle cx='456' cy='100' r='1' opacity='0.7'/%3E%3Ccircle cx='221' cy='21' r='1.8' opacity='0.5'/%3E%3Ccircle cx='82' cy='137' r='1' opacity='0.9'/%3E%3Ccircle cx='420' cy='210' r='0.8' opacity='0.5'/%3E%3Ccircle cx='68' cy='175' r='1.8' opacity='0.5'/%3E%3Ccircle cx='99' cy='114' r='1.3' opacity='0.5'/%3E%3Ccircle cx='439' cy='40' r='1.8' opacity='0.7'/%3E%3Ccircle cx='577' cy='47' r='0.8' opacity='0.9'/%3E%3Ccircle cx='181' cy='135' r='0.8' opacity='0.7'/%3E%3Ccircle cx='434' cy='177' r='1.8' opacity='0.7'/%3E%3Ccircle cx='494' cy='161' r='1.3' opacity='0.9'/%3E%3Ccircle cx='37' cy='170' r='0.8' opacity='0.5'/%3E%3Ccircle cx='273' cy='97' r='1' opacity='0.9'/%3E%3Ccircle cx='400' cy='178' r='1' opacity='0.5'/%3E%3Ccircle cx='264' cy='66' r='1' opacity='0.7'/%3E%3Ccircle cx='386' cy='136' r='1.8' opacity='0.9'/%3E%3Ccircle cx='189' cy='13' r='1.3' opacity='0.7'/%3E%3Ccircle cx='39' cy='138' r='0.8' opacity='0.5'/%3E%3Ccircle cx='443' cy='17' r='1.3' opacity='0.5'/%3E%3Ccircle cx='111' cy='198' r='1.8' opacity='0.5'/%3E%3Ccircle cx='188' cy='25' r='1' opacity='0.5'/%3E%3Ccircle cx='449' cy='76' r='1.3' opacity='0.7'/%3E%3Ccircle cx='59' cy='137' r='1.3' opacity='0.7'/%3E%3Ccircle cx='219' cy='92' r='1' opacity='0.7'/%3E%3Ccircle cx='493' cy='184' r='1.3' opacity='0.5'/%3E%3Ccircle cx='177' cy='124' r='1.8' opacity='0.7'/%3E%3Ccircle cx='192' cy='54' r='1' opacity='0.9'/%3E%3Ccircle cx='12' cy='74' r='1' opacity='0.5'/%3E%3Ccircle cx='253' cy='209' r='0.8' opacity='0.9'/%3E%3Ccircle cx='46' cy='69' r='1.8' opacity='0.5'/%3E%3Ccircle cx='375' cy='145' r='1.8' opacity='0.5'/%3E%3Ccircle cx='30' cy='88' r='1' opacity='0.9'/%3E%3Ccircle cx='126' cy='64' r='1.8' opacity='0.9'/%3E%3Ccircle cx='494' cy='131' r='1' opacity='0.7'/%3E%3Ccircle cx='461' cy='195' r='1' opacity='0.7'/%3E%3Ccircle cx='304' cy='163' r='0.8' opacity='0.7'/%3E%3Ccircle cx='343' cy='137' r='1.3' opacity='0.9'/%3E%3Ccircle cx='225' cy='193' r='1' opacity='0.9'/%3E%3Ccircle cx='267' cy='13' r='0.8' opacity='0.9'/%3E%3Ccircle cx='33' cy='39' r='1.8' opacity='0.7'/%3E%3Ccircle cx='436' cy='41' r='1' opacity='0.5'/%3E%3C/svg%3E") 0 0/600px 220px; opacity:.75 }
+.fo-moon { top:22px; left:max(24px,calc(50vw - 500px)); width:54px; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 30% 34%,#cfd3e0 0 11%,transparent 12%),radial-gradient(circle at 60% 66%,#c9cede 0 15%,transparent 16%),radial-gradient(circle at 40% 38%,#fdfcf2,#e3e6ef); box-shadow:0 0 0 10px rgb(214 224 255/.08),0 0 46px 14px rgb(200 214 255/.28) }
+.fo-city { inset:auto 0 0; height:92px; background:#101936; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='92'%3E%3Cpath d='M0 92V58h34V40h38v22h22V28h14v-9h20v9h12v38h30V48h52v18h24V34l24-14 24 14v32h34V52h28V24h40v30h26v14h30V44h16V32h26v12h14v22h40V50h48v16h30v26z'/%3E%3C/svg%3E") 0 100%/620px 92px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='92'%3E%3Cpath d='M0 92V58h34V40h38v22h22V28h14v-9h20v9h12v38h30V48h52v18h24V34l24-14 24 14v32h34V52h28V24h40v30h26v14h30V44h16V32h26v12h14v22h40V50h48v16h30v26z'/%3E%3C/svg%3E") 0 100%/620px 92px repeat-x }
+.fo-stage { position:absolute; bottom:0; left:50%; width:min(1072px,calc(100% - 48px)); height:100%; transform:translateX(-50%) }
+.fo-him { position:absolute; z-index:1; left:52%; bottom:-5px; width:112px }
+.fo-him .ft-walker { display:block; width:100%; overflow:visible }
+.fo-sign { position:absolute; bottom:104px; left:74%; margin:0; display:grid; padding:9px 32px 10px 16px; background:var(--link); color:#131a33; clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%); white-space:nowrap; font-size:13px; line-height:1.3 }
+.fo-sign b { font:800 19px/1.2 var(--display); letter-spacing:-.02em }
+.fo-stage::after { content:""; position:absolute; left:calc(74% + 92px); bottom:0; width:5px; height:104px; background:#f8f5ee }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .f-legal { position:relative; align-items:center; margin:0; padding:30px 0 26px; border:0; font-size:14px; color:var(--body); background:#0a1024; box-shadow:0 0 0 100vmax #0a1024; clip-path:inset(0 -100vmax) }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .f-legal::before { content:""; position:absolute; top:0; left:-100vmax; right:-100vmax; height:8px; border-top:2px solid #f8f5ee; background:repeating-linear-gradient(90deg,var(--link) 0 22px,#0a1024 22px 44px) }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .f-legal a { min-height:44px }
+:root.fo-ready[data-profile-view="detailed"] #resume-view #contact .f-legal .site-destinations { gap:0 22px }
+
+@media(prefers-reduced-motion:no-preference) {
+  :root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-row:hover { translate:0 -3px }
+  .fo-sign { animation:fo-nudge 2.6s ease-in-out infinite }
+}
+@keyframes fo-nudge { 50% { transform:translateX(6px) } }
+@media(max-width:900px) {
+  :root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-grid { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:560px) {
+  :root.fo-ready[data-profile-view="detailed"] #resume-view #contact .v3-rows { grid-template-columns:minmax(0,1fr) }
+  .fo-ready .fo-scene { height:200px }
+  .fo-him { left:10%; width:88px }
+  .fo-sign { left:auto; right:0; bottom:84px }
+  .fo-stage::after { left:auto; right:90px; height:84px }
+}
+}

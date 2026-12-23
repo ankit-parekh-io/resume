@@ -27,7 +27,7 @@ Evidence label for everything in this role: employer work (private; he can walk 
 - Removed a multi-minute UI freeze by reducing about 551 lookup operations to 40 for visible rows (92.7% fewer lookup operations).
 - Stack signals: multi-provider LLM routing, eval-gated releases, Angular, NestJS.
 
-### Senior Frontend Architect. Forto GmbH, Berlin, Germany (Sep 2021 to Sep 2022)
+### Senior Frontend Engineer. Forto GmbH, Berlin, Germany (Sep 2021 to Sep 2022)
 Digital freight forwarding. Relocated to Berlin on a permanent contract and held an EU Blue Card (former holder).
 Evidence label: employer work (private; ask for a walkthrough).
 - Led frontend architecture for a production Next.js application, working across React, TypeScript and API integration.
@@ -43,7 +43,7 @@ Evidence label: employer work (private; ask for a walkthrough).
 - Drove reusable UI patterns and consistency across three products.
 - Ran release coordination with DevOps and platform teams on CI/CD and build tooling.
 
-### Senior Frontend Engineer. Verdantis (2012 to 2016)
+### Senior Frontend Engineer. Verdantis (2012 to 2018)
 Evidence label: employer work (private; ask for a walkthrough). User-reported user and engagement metrics.
 - Owned the product roadmap end to end as primary hands-on developer, leading a four-member cross-functional team through two-week Agile sprints, Jira planning, bug triage and production deployments.
 - Designed a scalable, modular frontend architecture based on MVC principles and translated Figma designs into a pixel-perfect, mobile-responsive production application.
