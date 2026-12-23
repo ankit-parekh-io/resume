@@ -22,8 +22,8 @@
   --link:#eda87e; --btn-1:#ab5936; --btn-2:#ab5936; --spark-1:#6fb595; --spark-2:#d58d6d; --spark-3:#eda87e; --spark-4:#8eaa92; --ok:#a7cb98;
 }
 :root[data-profile-view="cozy"][data-palette="aurora"][data-theme="dark"] {
-  --paper:#0b101a; --sheet:#141c2a; --ink:#f3f5ff; --body:#c5cde1; --muted:#a6afc9; --line:#303b51;
-  --link:#b9a7ff; --btn-1:#6043dd; --btn-2:#5030c5; --spark-1:#75acef; --spark-2:#927cf5; --spark-3:#b9a7ff; --spark-4:#8a85df;
+  --paper:#0a1b33; --sheet:#102644; --ink:#f1f6ff; --body:#c6d6ee; --muted:#a3b8d8; --line:#2c4a73;
+  --link:#8fc0ff; --btn-1:#2a62c9; --btn-2:#2a62c9; --spark-1:#75acef; --spark-2:#5b9be8; --spark-3:#8fc0ff; --spark-4:#7fa6d8;
 }
 :root[data-profile-view="minimalist"][data-palette="aurora"][data-theme="light"] {
   --paper:#faf9f6; --sheet:#fff; --ink:#22232a; --body:#44464f; --muted:#60616e; --line:#d9d9df;
@@ -36,8 +36,8 @@
 
 /* The appearance picker changes presentation, not content, URLs or saved color mode. */
 :root[data-profile-view="cozy"][data-palette="aurora"][data-theme="light"] {
-  --paper:#eef1fb; --sheet:#fcfcff; --ink:#17203e; --body:#394361; --muted:#5d6586; --line:#ccd4e9;
-  --link:#5138ad; --btn-1:#5036bb; --btn-2:#6948d6; --spark-1:#557dcc; --spark-2:#927cf5; --spark-3:#5138ad; --spark-4:#8093c8; --ok:#197750;
+  --paper:#f3f7fc; --sheet:#fff; --ink:#0c2340; --body:#34496a; --muted:#566a89; --line:#c5d4e8;
+  --link:#1550b8; --btn-1:#1550b8; --btn-2:#1550b8; --spark-1:#3f7fd6; --spark-2:#6fa0e4; --spark-3:#1550b8; --spark-4:#7d9cc9; --ok:#157048;
 }
 :root:is([data-profile-view="detailed"],[data-profile-view="cozy"],[data-profile-view="minimalist"]) {
   --card-wash:var(--sheet); --card-edge:var(--line); --card-shadow:none; --card-shadow-hover:none

@@ -1,0 +1,75 @@
+/* Frontend Architect colours: the "Sweet" palette from Agenium Studio
+   (agenium-studio.github.io/agenium-agents-site). One hue per part, so the
+   structure can be read by colour. --c* is for text and lines, --s* for fills
+   under white text, --f* for bright shapes that carry no text. The hues belong
+   to the default palette; Graphite and Forest keep their own. */
+:root.arc-ready { --c1:var(--link); --c2:var(--link); --c3:var(--link); --c4:var(--link); --c5:var(--link); --s1:var(--btn-1); --s2:var(--btn-1); --s3:var(--btn-1); --s4:var(--btn-1); --s5:var(--btn-1); --f1:var(--link); --f2:var(--link); --f3:var(--link); --f4:var(--link); --f5:var(--link) }
+:root.arc-ready[data-profile-view="cozy"][data-palette="aurora"] { --s1:#6833e7; --s2:#225c92; --s3:#a22a9f; --s4:#4952fe; --s5:#c84522; --f1:#6833e7; --f2:#22caf4; --f3:#fe61a8; --f4:#4952fe; --f5:#f99d15; --btn-1:#5d2ce0; --btn-2:#a22a9f; --link:var(--c1); --spark-1:#54ddf6; --spark-2:#7e91e6; --spark-3:#6833e7; --spark-4:#fe61a8 }
+:root.arc-ready[data-profile-view="cozy"][data-palette="aurora"][data-theme="light"] {
+  --paper:#fdfdfd; --sheet:#fff; --ink:#242037; --body:#5c486d; --muted:#6c657c; --line:#e5dfed;
+  --c1:#6833e7; --c2:#225c92; --c3:#a22a9f; --c4:#4952fe; --c5:#c84522; --ok:#225c92; --arc-warm:#e92967;
+  --h1:#6833e7; --h2:#b82ab2; --h3:#e92967
+}
+:root.arc-ready[data-profile-view="cozy"][data-palette="aurora"][data-theme="dark"] {
+  --paper:#15131c; --sheet:#211e2c; --ink:#fff; --body:#e5e3e6; --muted:#b9b5c5; --line:#ffffff24;
+  --c1:#b49aff; --c2:#54ddf6; --c3:#fe61a8; --c4:#7e91e6; --c5:#f99d15; --ok:#54ddf6; --arc-warm:#fe61a8; --f1:#b49aff; --f4:#7e91e6;
+  --h1:#b49aff; --h2:#fe61a8; --h3:#f79270
+}
+
+@media screen {
+/* Which hue each part takes. */
+:is(.arc-chapters > li,.arc-record,.arc-roles > li,.arc-legend li,.arc-plan li):nth-child(5n+1), .arc-ready[data-profile-view="cozy"] .profile-impact li:nth-child(1), .arc-r0, .arc-plate:nth-child(4), .arc-plate .arc-block:nth-of-type(5n+2), .arc-floor[data-floor="0"], .arc-elevation p span:nth-child(1), .ah-nav > span:nth-child(2), .ah-plan li:nth-child(1), .ah-grid, .arc-line li:nth-child(1) { --h:var(--c1); --s:var(--s1); --f:var(--f1) }
+:is(.arc-chapters > li,.arc-record,.arc-roles > li,.arc-legend li):nth-child(5n+2), .arc-ready[data-profile-view="cozy"] .profile-impact li:nth-child(2), .arc-r1, .arc-plate:nth-child(3), .arc-plate .arc-block:nth-of-type(5n+3), .arc-floor[data-floor="1"], .arc-elevation p span:nth-child(2), .ah-nav > span:nth-child(1), .ah-plan li:nth-child(2), .ah-xray .ah-nav, .ah-ui [data-f="0"], .arc-line li:nth-child(2) { --h:var(--c2); --s:var(--s2); --f:var(--f2) }
+:is(.arc-chapters > li,.arc-record,.arc-roles > li,.arc-legend li):nth-child(5n+3), .arc-ready[data-profile-view="cozy"] .profile-impact li:nth-child(3), .arc-r2, .arc-plate:nth-child(2), .arc-plate .arc-block:nth-of-type(5n+4), .arc-floor[data-floor="2"], .arc-elevation p span:nth-child(3), .ah-nav > span:nth-child(3), .ah-plan li:nth-child(3), .ah-xray .ah-chart, .ah-ui [data-f="1"], .arc-line li:nth-child(3) { --h:var(--c3); --s:var(--s3); --f:var(--f3) }
+:is(.arc-chapters > li,.arc-record,.arc-roles > li,.arc-legend li):nth-child(5n+4), .arc-ready[data-profile-view="cozy"] .profile-impact li:nth-child(4), .arc-r3, .arc-plate:nth-child(1), .arc-plate .arc-block:nth-of-type(5n+5), .arc-floor[data-floor="3"], .arc-elevation p span:nth-child(4), .ah-nav > span:nth-child(4), .ah-panel, .ah-ui [data-f="2"], .arc-line li:nth-child(4) { --h:var(--c4); --s:var(--s4); --f:var(--f4) }
+:is(.arc-chapters > li):nth-child(5n+5), .arc-r4, .ah-plan li:nth-child(4), .arc-line li:nth-child(5) { --h:var(--c5); --s:var(--s5); --f:var(--f5) }
+.arc-r5 { --h:var(--c1); --s:var(--s1); --f:var(--f1) }
+
+/* Repaint each part from its hue. */
+.arc-chapters > li, .arc-record,  .arc-roles > li, .arc-legend li, .arc-ready[data-profile-view="cozy"] .profile-impact li, .arc-room, .arc-plate, .arc-plate .arc-block, .arc-floor, .arc-elevation p span, .ah-nav > span, .ah-plan li, .ah-ui .ah-panel, .ah-ui [data-f], .arc-line li:not(.arc-token) {
+  --link:var(--h); --btn-1:var(--s); --btn-2:var(--s); --arc-ink:color-mix(in srgb,var(--h) 78%,var(--ink)); --arc-grid:color-mix(in srgb,var(--f) 16%,transparent); --arc-tint:color-mix(in srgb,var(--f) 15%,var(--sheet));
+  --arc-paper:linear-gradient(var(--arc-grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--arc-grid) 1px,transparent 1px) 0 0/24px 24px
+}
+}
+
+/* Places where the hues meet. Default palette only. */
+@media screen {
+[data-palette="aurora"] .arc-headline .is-hot .ah-word:nth-child(1) { color:var(--h1) }
+[data-palette="aurora"] .arc-headline .is-hot .ah-word:nth-child(2) { color:var(--h2) }
+[data-palette="aurora"] .arc-headline .is-hot .ah-word:nth-child(n+3) { color:var(--h3) }
+[data-palette="aurora"] .ah-back i:nth-child(2) { --link:var(--f3) } [data-palette="aurora"] .ah-back i:nth-child(3) { --link:var(--f2) } [data-palette="aurora"] .ah-back i:nth-child(4) { --link:var(--f5) }
+[data-palette="aurora"] .ah-meter i { background:linear-gradient(90deg,#6833e7,#fe61a8,#54ddf6) }
+[data-palette="aurora"] .ah-nav > span:not(.is-now) .ic { color:var(--h) }
+[data-palette="aurora"] .ah-ui .ah-to { color:var(--h) }
+[data-palette="aurora"] .ah-xray .ah-cell { --ah-blue:color-mix(in srgb,var(--s,var(--s1)) 46%,#15131c) }
+[data-palette="aurora"] .arc-room:not(.is-changed) { background:var(--arc-paper),color-mix(in srgb,var(--f) 13%,var(--sheet)) }
+[data-palette="aurora"] .arc-room h3 { color:var(--arc-ink) }
+:root.arc-ready[data-profile-view="cozy"][data-palette="aurora"] .profile-impact li strong { color:var(--h) }
+[data-palette="aurora"] .is-asked .ah-state::before { color:var(--c3) }
+[data-palette="aurora"] .ah-ui .ah-chart i { background-image:linear-gradient(var(--f),var(--f)) }
+[data-palette="aurora"] .ah-xray :is(.ah-cell,.ah-nav em,.ah-panel em,.ah-grid > p) { border-color:#cab6da } [data-palette="aurora"] .ah-xray span { color:#f5f2fa } [data-palette="aurora"] .ah-xray em { color:#f1d6e9 }
+[data-palette="aurora"] .arc-floor .arc-glass { fill:var(--f)!important }
+[data-palette="aurora"] .arc-legend li { --link:var(--f) }
+}
+
+/* Hero background: a slow colour mesh in place of the drawing-paper grid. The
+   four <i> elements are the colour fields; the pointer carries a soft light. */
+@media screen {
+:root.arc-ready .ah-back { --k:18%; background:none; overflow:hidden }
+:root.arc-ready[data-theme="dark"] .ah-back { --k:30% }
+:root.arc-ready .ah-back::before { z-index:1; background:radial-gradient(circle 300px at var(--px,78%) var(--py,16%),color-mix(in srgb,var(--f3) 15%,transparent),transparent); -webkit-mask:none; mask:none }
+:root.arc-ready .ah-back i { display:block; left:var(--l); top:var(--t); width:var(--w); height:auto; aspect-ratio:1; margin:0; opacity:1; border-radius:50%; background:radial-gradient(closest-side,color-mix(in srgb,var(--m) var(--k),transparent),color-mix(in srgb,var(--m) calc(var(--k)*.45),transparent) 48%,transparent) }
+:root.arc-ready .ah-back i:nth-child(1) { --m:var(--s1); --w:max(62vw,560px); --l:-18%; --t:-22% }
+:root.arc-ready .ah-back i:nth-child(2) { --m:var(--f3); --w:max(52vw,480px); --l:58%; --t:-20% }
+:root.arc-ready .ah-back i:nth-child(3) { --m:var(--f2); --w:max(50vw,460px); --l:62%; --t:44% }
+:root.arc-ready .ah-back i:nth-child(4) { --m:var(--s3); --w:max(48vw,440px); --l:8%; --t:50% }
+/* The width label sat on a patch of paper; leave a gap in its line instead. */
+:root.arc-ready .ah-size span { background:none }
+:root.arc-ready .ah-size::before { background:linear-gradient(var(--arc-ink),var(--arc-ink)) 0 50%/calc(50% - 76px) 1.5px no-repeat,linear-gradient(var(--arc-ink),var(--arc-ink)) 100% 50%/calc(50% - 76px) 1.5px no-repeat }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  :root.arc-ready .ah-back i { animation:ah-drift 26s ease-in-out infinite alternate }
+  :root.arc-ready .ah-back i:nth-child(2) { animation-duration:32s; animation-direction:alternate-reverse } :root.arc-ready .ah-back i:nth-child(3) { animation-duration:38s } :root.arc-ready .ah-back i:nth-child(4) { animation-duration:29s; animation-direction:alternate-reverse }
+  :root.arc-ready .ah-paused .ah-back i { animation-play-state:paused }
+}
+@keyframes ah-drift { from { transform:translate(-7%,-5%) scale(.94) } to { transform:translate(11%,9%) scale(1.12) } }

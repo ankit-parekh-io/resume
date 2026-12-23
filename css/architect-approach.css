@@ -1,0 +1,85 @@
+/* Frontend Architect view: Approach as a working loop (js/architect-approach.js).
+   Resting styles are the finished diagrams; motion is added at the end. */
+.arc-approach { display:none }
+@media screen {
+:root.arc-ready #approach:has(.arc-approach) .a-quote { display:none }
+:root.arc-ready .arc-approach { display:grid; position:relative; grid-template-columns:minmax(0,1fr) clamp(210px,21vw,264px) minmax(0,1fr); align-items:center; column-gap:clamp(34px,5vw,72px); perspective:1400px; isolation:isolate }
+.arc-approach :where(ol,li,p,h3,blockquote) { margin:0; padding:0; list-style:none }
+.apr-c0 { --h:var(--c1); --f:var(--f1); --s:var(--s1) } .apr-c1 { --h:var(--c2); --f:var(--f2); --s:var(--s2) } .apr-c2 { --h:var(--c3); --f:var(--f3); --s:var(--s3) } .apr-c3 { --h:var(--c5); --f:var(--f5); --s:var(--s5) }
+/* The cards run clockwise, so the loop reads as a loop. */
+.arc-approach > ol { display:contents }
+.apr-c0.apr-card { grid-area:1/1 } .apr-c1.apr-card { grid-area:1/3 } .apr-c2.apr-card { grid-area:2/3 } .apr-c3.apr-card { grid-area:2/1 }
+.apr-card { min-width:0; padding-block:clamp(12px,1.6vw,20px)!important; transform-style:preserve-3d }
+.apr-tilt { --rx:0deg; --ry:0deg; position:relative; padding:18px 20px 20px; border:1.5px solid color-mix(in srgb,var(--h) 32%,var(--line)); border-radius:18px; background:radial-gradient(circle 260px at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--f) 20%,transparent),transparent),color-mix(in srgb,var(--f) 6%,var(--sheet)); transform:rotateX(var(--rx)) rotateY(var(--ry)) }
+.is-now > .apr-tilt { border-color:var(--h); box-shadow:0 26px 60px -30px var(--h) }
+.apr-card h3 { margin-top:14px; font:750 clamp(19px,1.7vw,23px)/1.15 var(--display); letter-spacing:-.025em; color:var(--ink) }
+.apr-card h3 button { padding:0; border:0; background:none; font:inherit; letter-spacing:inherit; color:inherit; text-align:left; cursor:pointer }
+.apr-card h3 button::after { content:""; position:absolute; inset:0; border-radius:18px }
+.apr-card h3 button:focus-visible { outline:none } .apr-card h3 button:focus-visible::after { outline:3px solid var(--link); outline-offset:3px }
+.apr-card p { margin-top:5px; font-size:15.5px; line-height:1.4; color:var(--body) }
+
+/* Diagrams */
+.apr-art { display:block; width:100%; height:auto; overflow:visible }
+.apr-art :is(rect,circle,path,ellipse) { fill:none; stroke:color-mix(in srgb,var(--h) 55%,var(--sheet)); stroke-width:1.6 }
+.apr-art text { font:600 13.5px var(--text); fill:var(--ink); text-anchor:middle } .apr-layer text { text-anchor:start }
+.apr-art :is(.apr-layer,.apr-stop,.apr-block) rect { fill:color-mix(in srgb,var(--f) 15%,var(--sheet)) }
+.apr-art .apr-wire { stroke-dasharray:3 5 } .apr-art :is(.apr-flow,.apr-run) { stroke:var(--f); stroke-width:4; stroke-linecap:round }
+.apr-art .apr-flow { stroke-dasharray:14 86; opacity:0 } .apr-art .apr-port { fill:var(--f); stroke:var(--sheet); stroke-width:3 }
+.apr-art .apr-step circle { fill:var(--s); stroke:none } .apr-art .apr-tick { stroke:#fff; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100 } .apr-art .apr-cross { stroke:#fff; stroke-width:3.2; stroke-linecap:round; opacity:0 }
+.apr-art .apr-retry { stroke:var(--h); stroke-width:2.4; stroke-dasharray:100 }
+.apr-art .apr-bound { stroke:var(--h); stroke-width:2.4; stroke-dasharray:100 }
+
+/* Hub and connectors */
+.apr-hub { grid-area:1/2/3/3; position:relative; display:grid; place-items:center; aspect-ratio:1; border-radius:50%; background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 16%,var(--sheet)),color-mix(in srgb,var(--c3) 7%,var(--sheet)) 82%,transparent 84%) }
+.apr-hub > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.apr-hub path { fill:none; stroke:color-mix(in srgb,var(--f) 26%,var(--line)); stroke-width:7; stroke-linecap:round }
+.apr-hub .apr-time { stroke:var(--f); stroke-dasharray:calc(var(--p,0)*1px) 200; opacity:0 } .apr-hub .is-now .apr-time { opacity:1 }
+.apr-hub blockquote { width:68%; font:750 clamp(18px,1.75vw,23px)/1.14 var(--display); letter-spacing:-.03em; text-align:center; text-wrap:balance; color:var(--ink) }
+.apr-toggle { position:absolute; bottom:11%; min-width:64px; min-height:32px; padding:4px 12px; border:0; border-radius:999px; background:none; color:var(--c1); font:600 13.5px var(--text); cursor:pointer }
+.apr-toggle:hover { background:color-mix(in srgb,var(--c1) 12%,transparent) } .apr-toggle:focus-visible { outline:3px solid var(--link); outline-offset:1px }
+.apr-wires { position:absolute; inset:0; width:100%; height:100%; z-index:-1; overflow:visible }
+.apr-wires path { fill:none; stroke:color-mix(in srgb,var(--h) 34%,var(--line)); stroke-width:2.5 } .apr-wires .is-now path { stroke:var(--h) }
+.apr-wires .apr-pulse { stroke:var(--f)!important; stroke-width:6; stroke-linecap:round; stroke-dasharray:16 200; stroke-dashoffset:16; opacity:0 }
+}
+@media print { .arc-approach { display:none!important } }
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .apr-tilt { transition:transform .5s var(--arc-ease),border-color .4s,box-shadow .5s } .apr-card:hover > .apr-tilt { transition:transform .14s linear,border-color .4s,box-shadow .5s }
+  .apr-card { transition:opacity .6s ease calc(.25s + var(--i)*.14s),transform 1s var(--arc-ease) calc(.25s + var(--i)*.14s) }
+  .arc-approach:not(.is-in) .apr-card { opacity:0 } .arc-approach:not(.is-in) .apr-card:is(.apr-c0,.apr-c3) { transform:translate3d(-20px,34px,-160px) rotateY(26deg) } .arc-approach:not(.is-in) .apr-card:is(.apr-c1,.apr-c2) { transform:translate3d(20px,34px,-160px) rotateY(-26deg) }
+  .apr-hub { transition:transform 1s var(--arc-ease),opacity .5s } .arc-approach:not(.is-in) .apr-hub { transform:scale(.6) rotate(-50deg); opacity:0 }
+  .apr-wires { transition:opacity .7s 1s } .arc-approach:not(.is-in) .apr-wires { opacity:0 }
+  .apr-wires path { transition:stroke .4s } .is-now .apr-pulse { animation:apr-pulse 1.6s cubic-bezier(.4,0,.3,1) infinite }
+  .is-in .is-now .apr-flow { animation:apr-flow 2.4s linear infinite }
+  .is-in .is-now .apr-layer rect { animation:apr-light 2.4s linear calc(var(--n)*.72s) infinite } .is-in .is-now .apr-port { transform-box:fill-box; transform-origin:center; animation:apr-pop 2.4s ease-out calc(var(--n)*.72s) infinite }
+  .is-in .is-now .apr-stop rect { animation:apr-light 2.4s linear calc(1.2s + var(--n)*.8s) infinite }
+  .is-in .is-now .apr-run { stroke-dasharray:100; animation:apr-run 4.6s linear infinite } .is-in .is-now .apr-tick { animation:apr-tick 4.6s linear infinite; animation-delay:calc(var(--n)*.42s) }
+  .is-in .is-now .is-retry .apr-tick { animation-name:apr-tick-late; animation-delay:0s } .is-in .is-now .is-retry .apr-cross { animation:apr-cross 4.6s linear infinite } .is-in .is-now .is-retry circle { animation:apr-fail 4.6s linear infinite } .is-in .is-now .apr-retry { animation:apr-retry 4.6s linear infinite }
+  .is-in .is-now .apr-step:nth-of-type(4) .apr-tick { animation-name:apr-tick-last; animation-delay:0s }
+  .is-in .is-now .apr-block { animation:apr-land 4.6s var(--arc-ease) infinite; animation-delay:calc(var(--n)*.16s) } .is-in .is-now .apr-bound { animation:apr-draw 4.6s ease-in-out infinite }
+  .arc-approach.is-still * { animation:none!important }
+  .is-away * { animation-play-state:paused!important }
+}
+@keyframes apr-pulse { 0% { stroke-dashoffset:16; opacity:1 } 80%,100% { stroke-dashoffset:-100; opacity:1 } }
+@keyframes apr-flow { from { stroke-dashoffset:14; opacity:1 } to { stroke-dashoffset:-86; opacity:1 } }
+@keyframes apr-light { 0%,30%,100% { fill:color-mix(in srgb,var(--f) 15%,var(--sheet)) } 10% { fill:color-mix(in srgb,var(--f) 42%,var(--sheet)) } }
+@keyframes apr-pop { 0%,30%,100% { transform:none } 9% { transform:scale(1.7) } }
+@keyframes apr-run { 0% { stroke-dashoffset:100 } 30%,58% { stroke-dashoffset:33 } 72%,100% { stroke-dashoffset:0 } }
+@keyframes apr-tick { 0%,4% { stroke-dashoffset:100 } 12%,100% { stroke-dashoffset:0 } }
+@keyframes apr-tick-late { 0%,56% { stroke-dashoffset:100 } 63%,100% { stroke-dashoffset:0 } }
+@keyframes apr-tick-last { 0%,72% { stroke-dashoffset:100 } 79%,100% { stroke-dashoffset:0 } }
+@keyframes apr-cross { 0%,29% { opacity:0 } 32%,52% { opacity:1 } 55%,100% { opacity:0 } }
+@keyframes apr-fail { 0%,29%,56%,100% { fill:var(--s) } 32%,52% { fill:#c84522 } }
+@keyframes apr-retry { 0%,36% { stroke-dashoffset:100 } 52%,100% { stroke-dashoffset:0 } }
+@keyframes apr-land { 0% { transform:translateY(-46px); opacity:0 } 16%,94% { transform:none; opacity:1 } 100% { transform:none; opacity:0 } }
+@keyframes apr-draw { 0%,18% { stroke-dashoffset:100 } 48%,100% { stroke-dashoffset:0 } }
+
+@media (prefers-reduced-motion:reduce) { .apr-toggle { display:none } }
+
+@media screen and (max-width:899px) {
+  :root.arc-ready .arc-approach { grid-template-columns:minmax(0,1fr); justify-items:center; row-gap:6px }
+  .arc-approach .apr-card.apr-card { grid-area:auto; width:100%; max-width:480px }
+  .apr-hub { grid-area:auto; width:216px; margin-bottom:10px } .apr-wires { display:none }
+  .arc-approach:not(.is-in) .apr-card.apr-card { transform:translateY(40px) }
+  .apr-card + .apr-card::before { content:""; position:absolute; left:50%; top:-14px; width:2.5px; height:28px; background:var(--h) } .apr-card { position:relative }
+}

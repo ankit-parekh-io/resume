@@ -42,7 +42,7 @@
         <p class="fs-kicker"><b>01</b>Arrival</p>
         <div class="fs-name" role="heading" aria-level="1">Ankit Parekh</div>
         <h2 class="fs-title fs-hero-title">I go where <em>the problem is.</em></h2>
-        <p class="fs-lede">11+ years of experience across enterprise architecture, customer engagement and production AI.</p>
+        <p class="fs-lede">14+ years of experience across enterprise architecture, customer engagement and production AI.</p>
         <p class="fs-meta">${STATUS}</p>
         <p class="fs-actions">
           <a class="btn primary" href="#selected">Explore my work <span aria-hidden="true">→</span></a>

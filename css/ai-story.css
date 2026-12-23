@@ -1,0 +1,121 @@
+/* AI Engineer view: palette, type and the scroll story (see js/ai-story.js).
+   Two inks, like a print: indigo for the machine, marigold for what matters. */
+.aie-story { display:none }
+:root.aie-ready {
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --aie-dot:var(--link); --aie-hot:#ffc02e; --aie-on-hot:#1a1d3d; --aie-risk:#d2452c; --aie-ok:#1f8a62;
+  --aie-ease:cubic-bezier(.2,.8,.2,1);
+}
+:root.aie-ready[data-theme="dark"] { --aie-hot:#ffc94d; --aie-risk:#ff8468; --aie-ok:#5fd0a0 }
+:root.aie-ready[data-palette="forest"] { --aie-hot:#d3e35c }
+:root.aie-ready[data-profile-view="minimalist"][data-palette="aurora"][data-theme="light"] {
+  --paper:#f4f5f8; --sheet:#fff; --ink:#1a1d3d; --body:#444863; --muted:#61657f; --line:#d3d6e2;
+  --link:#2c3387; --btn-1:#2c3387; --btn-2:#2c3387; --spark-1:#6d74b8; --spark-2:#8c92c9; --spark-3:#2c3387; --spark-4:#9da2c6; --ok:#1f7a58;
+}
+:root.aie-ready[data-profile-view="minimalist"][data-palette="aurora"][data-theme="dark"] {
+  --paper:#12142c; --sheet:#1c1f3f; --ink:#f3f3f8; --body:#c8cbe0; --muted:#a2a6c6; --line:#363a63;
+  --link:#b7beff; --btn-1:#4a52b3; --btn-2:#4a52b3; --spark-1:#9aa2ea; --spark-2:#858dd8; --spark-3:#b7beff; --spark-4:#7d84bd; --ok:#6fd3a8;
+}
+
+@media screen {
+  :root.aie-ready .profile-intro > .wrap { display:none }
+  :root.aie-ready[data-profile-view="minimalist"] .profile-intro { padding:0; border:0; background:none }
+  :root.aie-ready .aie-story { display:block; position:relative }
+}
+@media print { .aie-story { display:none!important } }
+
+/* The highlighter: how much a phrase matters is how strongly it is marked. */
+.aie-story mark, .aie-mark { background:linear-gradient(var(--aie-hot),var(--aie-hot)) 0 88%/100% 44% no-repeat; color:inherit; padding:0 .06em; -webkit-box-decoration-break:clone; box-decoration-break:clone }
+:root[data-theme="dark"] :is(.aie-story mark,.aie-mark) { background-size:100% 9%; background-position:0 94% }
+
+.aie-stage { position:sticky; top:var(--aie-top,64px); height:calc(100vh - var(--aie-top,64px)); height:calc(100svh - var(--aie-top,64px)); min-height:520px; overflow:hidden }
+.aie-stage canvas { position:absolute; inset:0; width:100%; height:100% }
+.aie-frame { position:relative; height:100%; display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; column-gap:clamp(32px,6vw,88px); padding-block:clamp(20px,4vh,44px) 22px }
+.aie-visual { grid-column:2; position:relative; min-width:0 }
+.aie-pane { position:absolute; inset:0; visibility:hidden; opacity:0; transition:opacity .35s ease,visibility 0s .35s }
+.aie-pane.is-now { visibility:visible; opacity:1; transition:opacity .6s ease .45s }
+
+.aie-steps { position:relative; margin-top:calc(-100vh + var(--aie-top,64px)); margin-top:calc(-100svh + var(--aie-top,64px)); pointer-events:none }
+.aie-step { width:calc((100% - clamp(32px,6vw,88px)) * .4505); min-height:105vh; display:grid; align-items:center }
+.aie-step:first-child { min-height:calc(100vh - var(--aie-top,64px)); min-height:calc(100svh - var(--aie-top,64px)) }
+.aie-step > div { pointer-events:auto; opacity:.18; transition:opacity .5s ease }
+.aie-step.is-now > div { opacity:1 }
+.aie-step :where(p,h2) { margin:0 }
+.aie-step h2 { font:500 clamp(34px,4vw,56px)/1.06 var(--display); letter-spacing:-.03em; color:var(--ink); text-wrap:balance }
+.aie-step h2.aie-hero { font-size:clamp(44px,5.6vw,80px); line-height:1 }
+.aie-step h2 + p { margin-top:22px; font-size:clamp(17px,1.4vw,19px); line-height:1.55; color:var(--body); max-width:44ch; text-wrap:pretty }
+.aie-step .aie-name { margin-bottom:18px; font:600 19px/1.2 var(--text); color:var(--ink) }
+.aie-status { margin-top:18px; font-size:15px; line-height:1.6; color:var(--body) }
+.aie-status span { display:inline-flex; align-items:center; gap:8px; margin-right:10px; font-weight:600; color:var(--ink) }
+.aie-status i { width:9px; height:9px; border-radius:50%; background:var(--aie-ok) }
+.aie-actions { display:flex; flex-wrap:wrap; gap:10px }
+:is(.aie-step,.aie-status) + .aie-actions, .aie-step .aie-actions { margin-top:26px }
+:root.aie-ready .aie-story .btn { min-height:46px; padding:11px 18px; border-radius:4px; font:600 15px/1.4 var(--text) }
+:root.aie-ready .aie-story .btn:not(.primary) { background:var(--paper); border-color:var(--link); color:var(--link) }
+.aie-story :is(a,button):focus-visible { outline:3px solid var(--link); outline-offset:3px }
+
+/* The steps of the run, as spans in a trace */
+.aie-trace { grid-column:2; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; z-index:1 }
+.aie-trace button { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; min-height:44px; align-content:end; padding:0 0 2px; border:0; background:none; font:500 13.5px/1.2 var(--text); color:var(--muted); text-align:left; cursor:pointer }
+.aie-trace i { position:relative; display:block; height:5px; background:var(--line); overflow:hidden }
+.aie-trace i::after { content:""; position:absolute; inset:0; background:var(--link); transform:scaleX(var(--p,0)); transform-origin:left }
+.aie-trace button:hover, .aie-trace .is-now { color:var(--ink) }
+.aie-trace .is-now { font-weight:600 }
+
+/* Everything between the opening and the customer count is a drawing */
+.aie-note { position:absolute; right:0; top:0; margin:0; font-size:14px; line-height:1.2; color:var(--muted) }
+.aie-stage:is([data-step="start"],[data-step="live"]) .aie-note { display:none }
+/* Read */
+.aie-words { position:absolute; inset:auto 0 22%; display:flex; justify-content:center; gap:clamp(3px,.6vw,8px); margin:0 }
+.aie-words span { padding:7px clamp(4px,.65vw,9px); font:500 clamp(12px,1.55vw,22px)/1.2 var(--display); color:var(--aie-on-hot); background:color-mix(in srgb,var(--aie-hot) calc(var(--a) * 100%),#fff) }
+/* Retrieve */
+.aie-cites { position:absolute; right:0; top:42%; translate:0 -50%; display:grid; gap:9px; margin:0; padding:0; list-style:none }
+.aie-cites li { display:flex; align-items:center; gap:10px; padding:9px 14px 9px 10px; background:var(--sheet); border:1.5px solid var(--link); color:var(--ink); font-size:15px; font-weight:600 }
+.aie-cites b { display:grid; place-items:center; width:24px; height:24px; background:var(--aie-hot); color:var(--aie-on-hot); font-size:14px }
+/* Plan */
+.aie-plan { position:absolute; inset:0; display:grid; align-content:center; gap:clamp(18px,4vh,36px); margin:0; padding:0; list-style:none }
+.aie-plan li { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:clamp(16px,3.2vh,28px) 24px; background:var(--sheet); font:500 clamp(18px,2vw,27px)/1.2 var(--display); letter-spacing:-.015em; color:var(--ink) }
+.aie-plan li:nth-child(1) { margin-right:16% } .aie-plan li:nth-child(2) { margin-inline:8% } .aie-plan li:nth-child(3) { margin-left:16% }
+.aie-plan em { font:600 15px/1.2 var(--text); letter-spacing:0; color:var(--link) }
+.aie-plan .is-write em { color:var(--aie-risk) }
+/* Approve */
+.aie-gate { position:absolute; inset:0 }
+.aie-lane { position:absolute; left:0; top:6%; margin:0; font-size:15px; font-weight:600; color:var(--ink) }
+.aie-bar { position:absolute; left:calc(50% - 4px); top:24%; width:8px; height:46%; background:var(--ink); transform-origin:top; transition:transform .5s var(--aie-ease) }
+.aie-ask { position:absolute; inset:auto 0 3%; display:grid; justify-items:center; gap:10px; text-align:center }
+.aie-ask p { margin:0; font-size:15px; color:var(--body) }
+/* Check */
+.aie-evals { position:absolute; inset:32px 0 3%; display:grid; grid-template-rows:minmax(0,1fr) auto; gap:14px }
+.aie-evals p { display:flex; align-items:center; gap:12px; margin:0; font-size:17px; font-weight:600; color:var(--ink) }
+.aie-evals b { padding:5px 14px; background:var(--aie-risk); color:var(--sheet); transition:background-color .3s }
+:root[data-theme="dark"] .aie-evals b { color:var(--paper) }
+.aie-evals b.is-open { background:var(--aie-ok) }
+/* Live */
+.aie-eleven { position:absolute; left:50%; top:47%; translate:-50% -50%; margin:0; font:500 clamp(96px,13vw,190px)/1 var(--display); letter-spacing:-.06em; color:var(--ink) }
+
+@media (max-width:899px) {
+  .aie-stage { height:44svh; min-height:300px; z-index:2; background:var(--paper); border-bottom:1px solid var(--line) }
+  .aie-frame { grid-template-columns:minmax(0,1fr); padding-block:14px 8px }
+  .aie-visual, .aie-trace { grid-column:1 }
+  .aie-steps { margin-top:0 }
+  .aie-step, .aie-step:first-child { width:auto; min-height:58svh; align-items:start; padding-block:30px 40px }
+  .aie-step h2.aie-hero { font-size:clamp(40px,11.5vw,64px) }
+  .aie-step h2 + p { margin-top:16px }
+  .aie-trace { gap:4px }
+  .aie-trace button { min-height:30px; font-size:12px; gap:5px }
+  .aie-trace button:not(.is-now) span { visibility:hidden }
+  .aie-trace button span { white-space:nowrap }
+  .aie-words { inset:auto 0 4% }
+  .aie-cites { gap:5px }
+  .aie-cites li { padding:5px 10px 5px 6px; font-size:13px }
+  .aie-cites b { width:20px; height:20px }
+  .aie-plan { gap:14px }
+  .aie-plan li { padding:12px 14px }
+  .aie-lane { top:0; font-size:13px }
+  .aie-bar { top:20%; height:42% }
+  .aie-ask { bottom:0; gap:4px }
+  .aie-ask p { font-size:13px }
+  .aie-evals { gap:8px; inset-block:22px 0 }
+  .aie-note { font-size:12px }
+}
+@media (prefers-reduced-motion:reduce) { .aie-pane, .aie-pane.is-now, .aie-step > div, .aie-evals b { transition:none } }

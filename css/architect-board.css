@@ -1,0 +1,53 @@
+/* Frontend Architect view: sticky-note Courses and the footer workbench
+   (js/architect-board.js). */
+.arc-board, .arc-bench { display:none }
+@media screen {
+:root.arc-ready :is(.arc-board,.arc-bench) { display:block; min-width:0 }
+.arc-board :where(ul,li,p,h3) { margin:0; padding:0; list-style:none } .arc-board :is(button,a) { font:inherit; color:inherit; text-decoration:none; cursor:pointer } .arc-board :is(button,a):focus-visible, .abn-toggle:focus-visible { outline:3px solid var(--link); outline-offset:3px }
+.abd-n0 { --h:var(--c5); --f:var(--f5); --s:var(--s5) } .abd-n1 { --h:var(--c2); --f:var(--f2); --s:var(--s2) } .abd-n2 { --h:var(--c1); --f:var(--f1); --s:var(--s1) } .abd-n3 { --h:var(--c3); --f:var(--f3); --s:var(--s3) } .abd-n4 { --h:var(--c4); --f:var(--f4); --s:var(--s4) }
+.abd-totals { display:flex; flex-wrap:wrap; gap:6px 34px } .abd-totals button { min-height:44px; padding:0; border:0; background:none; font-size:16px; color:var(--body) } .abd-totals b { margin-right:3px; font:750 30px/1 var(--display); letter-spacing:-.03em; color:var(--ink) } .abd-totals button:hover { color:var(--link) }
+.abd-tabs { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px }
+.abd-tabs button { min-height:40px; padding:6px 14px; border:1.5px solid color-mix(in srgb,var(--h,var(--ink)) 45%,var(--line)); border-radius:999px; background:var(--sheet); color:var(--ink); font-weight:600; font-size:14.5px } .abd-tabs button:hover { border-color:var(--h,var(--ink)) } .abd-tabs span { font-weight:500; margin-left:2px }
+.abd-tabs button[aria-pressed="true"] { background:var(--s,var(--s1)); border-color:var(--s,var(--s1)); color:#fff }
+.abd-wall { margin-top:18px; padding:clamp(20px,2.6vw,34px); border:2px solid var(--arc-ink,var(--ink)); border-radius:18px; background:var(--arc-paper),color-mix(in srgb,var(--f1) 7%,var(--sheet)); text-align:center }
+.abd-notes { display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:28px 22px; text-align:left }
+.abd-notes li { position:relative; min-width:0; rotate:var(--r) } .abd-notes li[hidden] { display:none }
+.abd-notes li > * { position:relative; display:flex; flex-direction:column; box-sizing:border-box; width:100%; height:100%; min-height:158px; padding:26px 15px 14px; border:0; border-radius:2px 2px 26px 2px; background:linear-gradient(180deg,color-mix(in srgb,var(--f) 56%,#fff),color-mix(in srgb,var(--f) 40%,#fff)); color:#242037!important; text-align:left; box-shadow:0 14px 18px -12px rgb(20 12 50/.5) }
+/* The lifted corner, and the pin. */
+.abd-notes li > *::after { content:""; position:absolute; right:0; bottom:0; width:26px; height:26px; border-radius:26px 0 26px 0; background:linear-gradient(135deg,color-mix(in srgb,var(--f) 62%,#4a3a78),color-mix(in srgb,var(--f) 22%,#fff) 55%) }
+.abd-notes li::before { content:""; position:absolute; z-index:1; left:50%; top:-7px; width:18px; height:18px; margin-left:-9px; border-radius:50%; background:radial-gradient(circle at 34% 30%,#fff 0 12%,var(--s) 34%); box-shadow:0 5px 5px -1px rgb(20 12 50/.45) }
+.abd-t { font:700 17px/1.22 var(--display); letter-spacing:-.015em; overflow-wrap:anywhere } .abd-m { margin-top:auto; padding:12px 20px 0 0; font-size:13.5px; line-height:1.35 }
+.abd-more { min-height:44px; margin-top:28px; padding:8px 20px; border:1.5px solid var(--ink); border-radius:999px; background:var(--sheet); color:var(--ink)!important; font-weight:650!important } .abd-more:hover { background:var(--ink); color:var(--sheet)!important }
+.arc-board h3 { margin:34px 0 22px; font:700 22px var(--display); color:var(--ink) }
+.abd-code { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)) } .abd-big b { font:800 46px/1.1 var(--display); letter-spacing:-.04em }
+.abd-next { margin-top:28px!important; font-weight:650; color:var(--ink) } .abd-next span { margin-right:8px; color:var(--link) }
+
+/* Workbench */
+.arc-bench { position:relative; margin-top:44px; overflow-x:clip; --t:var(--f1); --px:0; --py:0 }
+.arc-bench[data-tone="1"] { --t:var(--f2) } .arc-bench[data-tone="2"] { --t:var(--f3) } .arc-bench[data-tone="3"] { --t:var(--f4) } .arc-bench[data-tone="4"] { --t:var(--f5) }
+.arc-bench svg { display:block; width:100%; height:auto; overflow:visible } .arc-bench text { font:650 12px var(--text); fill:#fff } .arc-bench .cap { font-size:16px; fill:var(--ink) }
+.arc-bench .glow { fill:var(--t); opacity:.15 } .arc-bench .wood { fill:color-mix(in srgb,var(--f5) 55%,#7a4a2c) } .arc-bench .desk { stroke:var(--ink); stroke-width:4 } .arc-bench .leaf { fill:#3fa77a }
+.arc-bench .slot { fill:none; stroke:color-mix(in srgb,var(--ink) 35%,transparent); stroke-width:1.5; stroke-dasharray:4 4 }
+.arc-bench .abn-shell { fill:#2b2640; stroke:color-mix(in srgb,var(--t) 40%,#4a4366); stroke-width:2 } .arc-bench .glass { fill:var(--sheet) } .arc-bench .keys { fill:none; stroke:#5a5378; stroke-width:4; stroke-linecap:round }
+.arc-bench .paper { fill:var(--sheet); stroke:color-mix(in srgb,var(--ink) 30%,var(--sheet)); stroke-width:2 }
+.t0,.s0 rect { fill:var(--s1) } .t1,.s1 rect { fill:var(--s2) } .t2,.s2 rect { fill:var(--s3) } .t3,.s3 rect { fill:var(--s4) } .t4,.s4 rect { fill:var(--s5) } .t0 { fill:var(--f1) } .t1 { fill:var(--f2) } .t2 { fill:var(--f3) } .t3 { fill:var(--f4) } .t4 { fill:var(--f5) }
+.token { cursor:pointer } .token circle { stroke:transparent; stroke-width:3; transform-box:fill-box; transform-origin:center } .token.is-now circle { stroke:var(--ink); transform:scale(1.18) }
+.arc-bench :is(.part,.mini) { fill:color-mix(in srgb,var(--t) 26%,var(--sheet)); stroke:color-mix(in srgb,var(--t) 60%,var(--sheet)); stroke-width:1.4; pointer-events:none } .arc-bench :is(.abn-bar,.m0,.p4) { fill:color-mix(in srgb,var(--t) 52%,var(--sheet)) } .arc-bench :is(.abn-cta,.m4) { fill:var(--t) } .arc-bench :is(.abn-hero,.m1) { fill:color-mix(in srgb,var(--t) 38%,var(--sheet)) }
+.arc-bench .cup { fill:var(--t) } .arc-bench :is(.ear,.steam) { fill:none; stroke:var(--t); stroke-width:6 } .arc-bench .steam { stroke-width:3; stroke-linecap:round; opacity:.6 }
+.arc-bench .cursor { fill:var(--ink); stroke:var(--sheet); stroke-width:2; pointer-events:none }
+.abn-toggle { position:absolute; right:0; top:0; min-height:40px; padding:6px 14px; border:0; border-radius:999px; background:none; color:var(--c1); font:600 14px var(--text); cursor:pointer } .abn-toggle:hover { background:color-mix(in srgb,var(--c1) 12%,transparent) }
+}
+@media print { .arc-board, .arc-bench { display:none!important } }
+@media (prefers-reduced-motion:reduce) { .abn-toggle, .cursor { display:none } }
+@media screen and (max-width:719px) { .abd-notes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px } .abd-wall { padding:22px 14px } .abd-notes li > * { padding:22px 12px 12px } .abd-t { font-size:15.5px } .abd-code { grid-template-columns:minmax(0,1fr) } .abd-code li > * { min-height:120px } .arc-bench { padding-top:40px } }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .abd-notes li { transform-origin:50% 0; transition:rotate .45s var(--arc-ease),translate .45s var(--arc-ease),scale .45s var(--arc-ease) } .abd-notes li > * { transition:box-shadow .4s,border-radius .4s } .abd-notes li > *::after { transition:width .4s,height .4s,border-radius .4s } .abd-notes li::before { transition:translate .35s var(--arc-ease) }
+  .abd-notes li:is(:hover,:focus-within) { z-index:2; rotate:calc(var(--r)*-1.4); translate:0 -9px; scale:1.07 } .abd-notes li:is(:hover,:focus-within) > * { box-shadow:0 34px 34px -20px rgb(20 12 50/.55); border-bottom-right-radius:42px } .abd-notes li:is(:hover,:focus-within) > *::after { width:42px; height:42px; border-radius:42px 0 42px 0 } .abd-notes li:is(:hover,:focus-within)::before { translate:0 -4px }
+  .arc-board:not(.is-in) .abd-notes li { opacity:0 } .arc-board.is-in .abd-notes li { animation:abd-pin .75s var(--arc-ease) calc(var(--n)*45ms) backwards }
+  .arc-bench :is(.part,.mini) { transition:x .8s var(--arc-ease),y .8s var(--arc-ease),width .8s var(--arc-ease),height .8s var(--arc-ease),fill .7s,stroke .7s } .arc-bench :is(.glow,.abn-shell,.cup,.ear,.steam) { transition:fill .7s,stroke .7s } .token circle { transition:transform .4s var(--arc-ease),stroke .3s } .cursor { transition:transform .9s var(--arc-ease) .35s }
+  .far { transform:translate(calc(var(--px)*-16px),calc(var(--py)*-8px)); transition:transform .3s ease-out } .phone, .mug { transform:translate(calc(var(--px)*14px),0); transition:transform .3s ease-out }
+  .steam { animation:abn-steam 2.4s ease-in-out infinite } .glow { transform-origin:550px 380px; animation:abn-glow 5.2s ease-in-out infinite } .spine { transition:transform .4s var(--arc-ease) } .spine:hover { transform:translateY(-12px) }
+  .is-still *, .is-away * { animation-play-state:paused!important }
+}
+@keyframes abd-pin { 0% { opacity:0; translate:0 -70px; rotate:calc(var(--r)*6 + 8deg) } 55% { opacity:1; translate:0 0; rotate:calc(var(--r)*-2) } }
+@keyframes abn-steam { 0%,100% { transform:translateY(4px); opacity:.2 } 50% { transform:translateY(-6px); opacity:.75 } } @keyframes abn-glow { 50% { transform:scale(1.08) } }

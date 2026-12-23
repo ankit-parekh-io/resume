@@ -1,0 +1,90 @@
+/* Frontend Architect view: the Courses drawer, drawn as a pinned sheet so it
+   continues the sticky-note board it opens from. Markup and behaviour are the
+   shared ones in index.html; other views keep their own look. */
+@property --sweep { syntax:"<angle>"; inherits:false; initial-value:360deg }
+@media screen {
+/* Same hue as the note that opens it. */
+.arc-ready #csDrawer, .arc-ready #csDrawer [data-platform] { --h:var(--c1); --f:var(--f1); --s:var(--s1) }
+.arc-ready #csDrawer:is([data-platform="hr"],[data-platform="lc"],[data-platform="certificate"]), .arc-ready #csDrawer :is([data-platform="hr"],[data-platform="lc"]) { --h:var(--c2); --f:var(--f2); --s:var(--s2) }
+.arc-ready #csDrawer:is([data-platform="gfg"],[data-platform="hf"],[data-platform="code"]), .arc-ready #csDrawer :is([data-platform="gfg"],[data-platform="hf"]) { --h:var(--c3); --f:var(--f3); --s:var(--s3) }
+.arc-ready #csDrawer[data-platform="gg"], .arc-ready #csDrawer [data-platform="gg"] { --h:var(--c4); --f:var(--f4); --s:var(--s4) }
+.arc-ready #csDrawer:is([data-platform="cl"],[data-platform="badge"]), .arc-ready #csDrawer [data-platform="cl"] { --h:var(--c5); --f:var(--f5); --s:var(--s5) }
+
+.arc-ready #csDrawer { --g:color-mix(in srgb,var(--f) 13%,transparent); width:min(560px,100vw); border:2px solid color-mix(in srgb,var(--h) 78%,var(--ink)); border-right:0; border-radius:18px 0 0 18px; box-shadow:none; font-family:var(--text);
+  background:linear-gradient(var(--g) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--g) 1px,transparent 1px) 0 0/24px 24px,color-mix(in srgb,var(--f) 6%,var(--sheet)) }
+.arc-ready #csDrawer.in::backdrop { background:rgb(28 16 66/.55); backdrop-filter:blur(3px) }
+
+/* Header: the note itself, pinned to the sheet. */
+.arc-ready #csDrawer .cs-head { --ink:#242037; --body:#3a3350; --muted:#443c5c; --sheet:#fff; --line:rgb(36 32 55/.28); position:relative; margin:30px 24px 6px; padding:28px 20px 22px; max-height:none; overflow:visible; border-radius:2px 2px 34px 2px; background:linear-gradient(180deg,color-mix(in srgb,var(--f) 46%,#fff),color-mix(in srgb,var(--f) 34%,#fff)); color:var(--ink); box-shadow:0 20px 24px -16px rgb(20 12 50/.55); rotate:-.8deg }
+.arc-ready #csDrawer .cs-head::before { content:""; position:absolute; z-index:1; left:50%; top:-9px; width:22px; height:22px; margin:0 0 0 -11px; border-radius:50%; background:radial-gradient(circle at 34% 30%,#fff 0 12%,var(--s) 34%); box-shadow:0 6px 6px -1px rgb(20 12 50/.45) }
+.arc-ready #csDrawer .cs-head::after { content:""; position:absolute; right:0; bottom:0; width:34px; height:34px; border-radius:34px 0 34px 0; background:linear-gradient(135deg,color-mix(in srgb,var(--f) 62%,#4a3a78),color-mix(in srgb,var(--f) 22%,#fff) 55%) }
+.arc-ready #csDrawer .cs-eyebrow { font:500 14px/1.35 var(--text); letter-spacing:0; text-transform:none; color:var(--body) }
+.arc-ready #csDrawer .cs-htitle h2 { font:800 clamp(27px,5vw,36px)/1.05 var(--display); letter-spacing:-.04em }
+.arc-ready #csDrawer .cs-htitle p { margin-top:5px; font-size:15px; color:var(--body) }
+.arc-ready #csDrawer .cs-htop .cr-mark { background:#fff; border:0; border-radius:12px; rotate:-5deg }
+.arc-ready #csDrawer .cs-close { align-self:flex-start; border:0; border-radius:50%; background:#242037; color:#fff } .arc-ready #csDrawer .cs-close:hover { background:var(--s) }
+.arc-ready #csDrawer .cs-close:focus-visible { outline:3px solid #242037; outline-offset:3px }
+.arc-ready #csDrawer .cs-search { border-radius:999px; border:1.5px solid var(--line) } .arc-ready #csDrawer .cs-search input::placeholder { font-size:15px }
+.arc-ready #csDrawer .cs-chips button { min-height:40px; border-radius:999px; padding:8px 13px; border:1.5px solid var(--line); font:600 14px/1.2 var(--text); color:var(--ink) } .arc-ready #csDrawer .cs-chips button b { font:500 14px/1.2 var(--text) }
+.arc-ready #csDrawer .cs-chips button[aria-pressed="true"] { background:#242037; border-color:#242037; color:#fff } .arc-ready #csDrawer .cs-chips button[aria-pressed="true"] b { color:#fff }
+
+/* Body: numbers as small notes, one hue each. */
+.arc-ready #csDrawer .cs-body { padding:26px 26px max(32px,env(safe-area-inset-bottom)) }
+.arc-ready #csDrawer .cs-extra { margin:0; padding:0; border:0; border-radius:0; background:none }
+.arc-ready #csDrawer :is(.cs-extra,.cs-overview) .cs-metrics { grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:20px 16px }
+.arc-ready #csDrawer .cs-metrics div { --m:var(--f); position:relative; padding:20px 14px 14px; border:0; border-radius:2px 2px 20px 2px; background:linear-gradient(180deg,color-mix(in srgb,var(--m) 50%,#fff),color-mix(in srgb,var(--m) 34%,#fff)); box-shadow:0 12px 14px -10px rgb(20 12 50/.5); rotate:-1.2deg }
+.arc-ready #csDrawer .cs-metrics div:nth-child(2) { --m:var(--f5); rotate:1.4deg } .arc-ready #csDrawer .cs-metrics div:nth-child(3) { --m:var(--f3); rotate:-.7deg } .arc-ready #csDrawer .cs-metrics div:nth-child(4) { --m:var(--f2); rotate:1deg }
+.arc-ready #csDrawer .cs-metrics div::before { content:""; position:absolute; left:50%; top:-6px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:radial-gradient(circle at 34% 30%,#fff 0 12%,color-mix(in srgb,var(--m) 70%,#2a1a55) 36%); box-shadow:0 4px 4px -1px rgb(20 12 50/.4) }
+.arc-ready #csDrawer .cs-metrics b { font:800 clamp(26px,5.4vw,34px)/1.05 var(--display); letter-spacing:-.045em; color:#242037 }
+.arc-ready #csDrawer .cs-metrics span { font:500 14px/1.3 var(--text); letter-spacing:0; text-transform:none; color:#3a3350 }
+
+/* A lone total: the dial already shows it, so keep it for screen readers only. */
+.arc-ready #csDrawer .cs-extra:has(.cs-ring) .cs-metrics:has(> div:only-child) { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%) } .arc-ready #csDrawer .cs-extra:has(.cs-ring) { position:relative }
+.arc-ready #csDrawer .cs-metrics div:only-child { width:min(240px,100%); box-sizing:border-box; justify-self:center; padding:34px 22px 24px } .arc-ready #csDrawer .cs-metrics div:only-child b { font-size:64px }
+.arc-ready #csDrawer:is([data-platform="badge"],[data-platform="cl"]) .cs-overview .cs-metrics div:nth-child(2) { --m:var(--f2) } .arc-ready #csDrawer:is([data-platform="badge"],[data-platform="cl"]) .cs-overview .cs-metrics div:nth-child(4) { --m:var(--f4) }
+
+/* Difficulty dial and bar in the palette. */
+.arc-ready #csDrawer .cs-diff { margin-top:26px; gap:16px }
+.arc-ready #csDrawer .cs-ring { width:212px; height:212px; margin:0 auto 6px } .arc-ready #csDrawer .cs-ring::before { inset:24px; background:var(--sheet) } .arc-ready #csDrawer .cs-ring b { font:800 54px/1 var(--display); letter-spacing:-.05em } .arc-ready #csDrawer .cs-ring small { font:500 15px/1.4 var(--text); color:var(--body) }
+.arc-ready #csDrawer .cs-diff .cs-mix { height:14px; border-radius:7px }
+.arc-ready #csDrawer .cs-diff .cs-legend { justify-content:center; gap:8px 22px; font:600 16px/1.4 var(--text); color:var(--ink) }
+.arc-ready #csDrawer .cs-mix .easy, .arc-ready #csDrawer .cs-legend .easy::before { background:var(--f2) } .arc-ready #csDrawer .cs-mix .med, .arc-ready #csDrawer .cs-legend .med::before { background:var(--f5) } .arc-ready #csDrawer .cs-mix .hard, .arc-ready #csDrawer .cs-legend .hard::before { background:var(--f3) }
+.arc-ready #csDrawer .cs-legend > span::before { width:12px; height:12px; border-radius:50% }
+.arc-ready #csDrawer .cs-overview .cs-mix { height:10px; margin-top:8px } .arc-ready #csDrawer .cs-overview .cs-mix .badge { background:var(--f5) } .arc-ready #csDrawer .cs-overview .cs-mix .certificate { background:var(--f3) } .arc-ready #csDrawer .cs-overview .cs-mix .completed { background:var(--f2) }
+.arc-ready #csDrawer .cs-starlist { margin-top:24px; padding:0; background:none } .arc-ready #csDrawer .cs-starlist div { align-items:center; font:650 17px/1.3 var(--text) } .arc-ready #csDrawer .cs-starlist span { color:var(--c5); font-size:25px } .arc-ready #csDrawer .cs-starlist i { color:color-mix(in srgb,var(--ink) 50%,var(--sheet)) }
+
+.arc-ready #csDrawer .cs-actions { margin-top:26px }
+.arc-ready #csDrawer .cs-profile:not([aria-disabled="true"]) { align-items:center; min-height:50px; border:0; border-radius:999px; background:var(--s); color:#fff; font:650 16px/1.2 var(--text) } .arc-ready #csDrawer .cs-profile .ic { color:inherit }
+.arc-ready #csDrawer .cs-section { margin:0 0 34px } .arc-ready #csDrawer .cs-section > h3 { margin:0 0 18px; font:750 22px/1.2 var(--display); letter-spacing:-.02em } .arc-ready #csDrawer .cs-section > h3 .cr-mark { background:var(--s); color:#fff; border-radius:7px }
+.arc-ready #csDrawer .cs-extra + ul:not(:empty) { margin-top:24px } .arc-ready #csDrawer .cs-body ul { gap:12px }
+.arc-ready #csDrawer .cs-result-count { font:500 15px/1.4 var(--text); color:var(--body); margin:20px 0 12px }
+
+/* Entries: paper strips with a pin. */
+.arc-ready #csDrawer .cs-body li .cs-row { grid-template-columns:28px minmax(0,1fr) auto; padding:14px 16px 14px 12px; border:1.5px solid color-mix(in srgb,var(--h) 34%,var(--line)); border-radius:2px 2px 20px 2px; background:color-mix(in srgb,var(--f) 14%,var(--sheet)) }
+.arc-ready #csDrawer .cs-body li .cs-row::before { align-self:center; justify-self:center; width:14px; height:14px; border-radius:50%; background:radial-gradient(circle at 34% 30%,#fff 0 12%,var(--s) 34%); box-shadow:0 4px 4px -1px rgb(20 12 50/.4) } .arc-ready #csDrawer .cs-row .cs-item-icon { display:none }
+.arc-ready #csDrawer .cs-t { font:700 16.5px/1.28 var(--display); letter-spacing:-.01em } .arc-ready #csDrawer .cs-row :is(.type,time) { font:500 14px/1.4 var(--text); color:var(--body) }
+.arc-ready #csDrawer a.cs-row:hover { border-color:var(--h); box-shadow:0 18px 20px -16px rgb(20 12 50/.6) }
+.arc-ready #csDrawer :is(.cs-row,.cs-profile):focus-visible { outline:3px solid var(--link); outline-offset:3px }
+.arc-ready #csDrawer :is(.cs-empty,.cs-no-results) { border:2px dashed color-mix(in srgb,var(--h) 45%,var(--line)); border-radius:14px; color:var(--body); font-size:16px }
+}
+@media screen and (max-width:760px) {
+  .arc-ready #csDrawer { width:100%; border:2px solid color-mix(in srgb,var(--h) 78%,var(--ink)); border-width:2px 0 0; border-radius:18px 18px 0 0 }
+  .arc-ready #csDrawer .cs-head { margin:24px 14px 4px; padding:24px 14px 18px } .arc-ready #csDrawer .cs-body { padding:22px 18px max(26px,env(safe-area-inset-bottom)) }
+  .arc-ready #csDrawer :is(.cs-extra,.cs-overview) .cs-metrics { grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:18px 12px } .arc-ready #csDrawer .cs-metrics:has(> div:nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)) } .arc-ready #csDrawer .cs-chips { scrollbar-width:none } .arc-ready #csDrawer .cs-ring { width:188px; height:188px }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .arc-ready #csDrawer { transition:transform .36s cubic-bezier(.4,0,.7,.3) } .arc-ready #csDrawer.in { transition:transform .6s var(--arc-ease) }
+  .arc-ready #csDrawer.in .cs-body.cs-enter :is(.cs-overview,.cs-section,.cs-ring) { animation:none }
+  .arc-ready #csDrawer.in .cs-head:has(+ .cs-enter) .cs-htop .cr-mark { animation:adr-mark .7s var(--arc-ease) .25s backwards }
+  .arc-ready #csDrawer.in .cs-enter .cs-metrics div { animation:adr-pin .7s var(--arc-ease) .22s backwards } .arc-ready #csDrawer.in .cs-enter .cs-metrics div:nth-child(2) { animation-delay:.31s } .arc-ready #csDrawer.in .cs-enter .cs-metrics div:nth-child(3) { animation-delay:.4s } .arc-ready #csDrawer.in .cs-enter .cs-metrics div:nth-child(4) { animation-delay:.49s }
+  .arc-ready #csDrawer.in .cs-enter .cs-ring { -webkit-mask:conic-gradient(#000 var(--sweep),transparent 0); mask:conic-gradient(#000 var(--sweep),transparent 0); animation:adr-sweep 1.1s cubic-bezier(.3,.1,.2,1) .3s backwards }
+  .arc-ready #csDrawer.in .cs-enter .cs-diff .cs-mix { transform-origin:0 50%; animation:adr-grow .8s var(--arc-ease) .55s backwards }
+  .arc-ready #csDrawer.in .cs-enter .cs-starlist span { transform-origin:100% 50%; animation:adr-mark .7s var(--arc-ease) .5s backwards }
+  .arc-ready #csDrawer.in .cs-body.cs-enter li:nth-child(-n+6) { animation:adr-strip .55s var(--arc-ease) backwards; animation-delay:calc(.3s + var(--cs-item-index,0)*55ms) }
+  .arc-ready #csDrawer .cs-metrics div { transition:rotate .4s var(--arc-ease),translate .4s var(--arc-ease),box-shadow .4s } .arc-ready #csDrawer .cs-metrics div:hover { rotate:2deg; translate:0 -6px; box-shadow:0 24px 24px -16px rgb(20 12 50/.6) }
+  .arc-ready #csDrawer a.cs-row { transition:transform .4s var(--arc-ease),box-shadow .4s,border-color .3s } .arc-ready #csDrawer a.cs-row:hover { transform:translateY(-4px) rotate(-.8deg) }
+  .arc-ready #csDrawer a.cs-profile { transition:translate .35s var(--arc-ease),box-shadow .35s } .arc-ready #csDrawer a.cs-profile:hover { translate:0 -3px; box-shadow:0 16px 20px -12px var(--s) } .arc-ready #csDrawer a.cs-profile .ic { transition:translate .35s var(--arc-ease) } .arc-ready #csDrawer a.cs-profile:hover .ic { translate:3px -3px }
+  .arc-ready #csDrawer .cs-close svg { transition:rotate .4s var(--arc-ease) } .arc-ready #csDrawer .cs-close:hover svg { rotate:90deg }
+}
+@keyframes adr-pin { 0% { opacity:0; translate:0 -46px; rotate:9deg } 55% { opacity:1; translate:0 0; rotate:-3deg } }
+@keyframes adr-mark { from { opacity:0; scale:.4; rotate:24deg } } @keyframes adr-sweep { from { --sweep:0deg } } @keyframes adr-grow { from { transform:scaleX(0) } } @keyframes adr-strip { from { opacity:0; translate:34px 0; rotate:2deg } }

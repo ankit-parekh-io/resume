@@ -285,7 +285,7 @@ try:
                 signatures = {}
                 expected_order = {
                     "detailed": ["selected", "focus", "approach", "work", "sectors", "oss", "education", "courses", "stack", "ask"],
-                    "cozy": ["selected", "focus", "stack", "oss", "work", "approach", "sectors", "courses", "education", "ask"],
+                    "cozy": ["selected", "focus", "approach", "work", "stack", "oss", "sectors", "courses", "education", "ask"],
                     "minimalist": ["work", "selected", "focus", "stack", "education", "courses", "sectors", "oss", "approach", "ask"],
                     "classic": original_order,
                 }
@@ -294,27 +294,35 @@ try:
                     assert page.locator("html").get_attribute("data-profile-view") == view
                     assert page.get_by_role("heading", level=1).count() == 1
                     # The shared map follows the hero; the FDE view shows customer outcomes first.
-                    host = {"classic": ".hero .system-map", "detailed": "#selected + .fde-loop"}.get(view, ".profile-intro .system-map")
+                    host = {"classic": ".hero .system-map", "detailed": "#selected + .fde-loop", "cozy": ".profile-intro .arc-hero"}.get(view, ".profile-intro .system-map")
                     diagram = page.locator(host)
                     assert diagram.is_visible(), (theme, width, view)
                     if view == "detailed":
                         # The FDE view replaces the flat map with the build, ship, observe loop.
                         assert diagram.locator(".fl-stop").count() == 4
                         assert not page.locator(".system-map").is_visible(), (theme, width, view)
+                    elif view == "cozy":
+                        # The Frontend Architect view replaces the map and the shared cards with its drawing set.
+                        assert not page.locator(".system-map").is_visible(), (theme, width, view)
+                        for part in (".arc-story", ".arc-records", ".arc-plan", ".arc-temple", ".arc-tower", ".arc-skills", ".arc-register", ".arc-block-title", ".arc-site"):
+                            assert page.locator(part).is_visible(), (theme, width, view, part)
+                        assert page.locator(".arc-lists li").count() == 58, (theme, width, view, "skills")
+                        assert page.locator(".arc-roles > li").count() == 4, (theme, width, view, "roles")
                     else:
+                        assert not page.locator(".arc-story").is_visible(), (theme, width, view, "architect story")
                         assert diagram.locator("button").count() == 4
                         assert diagram.locator(".sm-lines g").count() == 4
                         assert page.locator(".fde-loop").count() == 0, (theme, width, view, "loop outside FDE view")
                     assert page.locator(".fw-list").is_visible() == (view == "detailed"), (theme, width, view, "field reports")
-                    assert page.locator("#selected .stories").is_visible() == (view != "detailed"), (theme, width, view, "case cards")
-                    # Experience is a scroll-driven race track in the FDE view only.
+                    assert page.locator("#selected .stories").is_visible() == (view not in ("detailed", "cozy")), (theme, width, view, "case cards")
+                    # Experience is a race track in the FDE view and a growing building in the architect view.
                     assert page.locator(".ft-race").is_visible() == (view == "detailed"), (theme, width, view, "career track")
-                    assert page.locator("#work .c-rail").is_visible() == (view != "detailed"), (theme, width, view, "experience rail")
+                    assert page.locator("#work .c-rail").is_visible() == (view not in ("detailed", "cozy")), (theme, width, view, "experience rail")
                     assert page.locator(".ft-card").count() == 4, (theme, width, view, "career track roles")
-                    # Courses, Education and Skills swap their layout in the FDE view only.
+                    # Courses, Education and Skills swap their layout in the FDE and architect views.
                     for fde, original in ((".fc-passport", "#courses .cs-shelves"), (".fc-pass", "#education .edu-bento"), (".fc-kit", "#stack .skills-grid")):
                         assert page.locator(fde).is_visible() == (view == "detailed"), (theme, width, view, fde)
-                        assert page.locator(original).is_visible() == (view != "detailed"), (theme, width, view, original)
+                        assert page.locator(original).is_visible() == (view not in ("detailed", "cozy")), (theme, width, view, original)
                     assert page.locator(".fc-layer > ul > li").count() == 58, (theme, width, view, "skills")
                     assert not page.locator(".profile-editorial").is_visible(), (theme, width, view, "editorial")
                     assert not page.locator(".profile-feature").is_visible(), (theme, width, view, "feature")
@@ -328,10 +336,7 @@ try:
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (theme, width, view, "profile overflow")
                         card = page.locator("#selected .stories .alt").first
                         if view == "cozy":
-                            assert card.evaluate("(el) => getComputedStyle(el).display") == "flex"
-                            artwork = card.locator(".mock").bounding_box()
-                            copy = card.locator(".a-body").bounding_box()
-                            assert artwork["y"] > copy["y"], (theme, width, view, "case card composition")
+                            assert page.locator(".arc-record").count() == 3, (theme, width, view, "decision records")
                         elif view == "detailed":
                             report = page.locator(".fw-card").first
                             demo = report.locator(".fw-demo").bounding_box()

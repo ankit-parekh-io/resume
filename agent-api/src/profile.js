@@ -5,7 +5,7 @@ export const PROFILE = `# Ankit Parekh: profile
 
 ## Headline
 Frontend Architect | Principal Forward Deployed Engineer | Enterprise AI Architect.
-Based in Mumbai, India. Building enterprise frontends since 2012 and production AI systems more recently.
+Based in Mumbai, India. 14+ years of experience: building enterprise frontends since 2012 and production AI systems more recently.
 
 ## Positioning (in his own words, from his site)
 - He understands the problem first, then ships the software end to end.

@@ -81,6 +81,8 @@
     if (!button) return;
     opener = button;
     [...courses.querySelectorAll('[data-cs-open]')].find(b => b.dataset.csOpen === button.dataset.fcOpen)?.click();
+    // The drawer writes the dial's colours inline; match them to the passport's bars.
+    document.querySelectorAll('#csDrawer .cs-ring').forEach(ring => ring.style.setProperty('--ring-bg', ring.style.getPropertyValue('--ring-bg').replaceAll('#16a34a', 'var(--easy)').replaceAll('#f59e0b', 'var(--med)').replaceAll('#dc2626', 'var(--hard)')));
   });
   document.getElementById('csDrawer')?.addEventListener('close', () => {
     opener?.focus({ preventScroll: true });

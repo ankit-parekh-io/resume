@@ -1,0 +1,48 @@
+/* Frontend Architect view: Skills as a field (js/architect-skills.js). */
+.arc-field { display:none }
+@media screen {
+:root.arc-ready .arc-field { display:block; min-width:0; color:var(--body) }
+.arc-field :where(ul,li,p,h3,h4) { margin:0; padding:0; list-style:none }
+.arc-field button { font:inherit; color:inherit; cursor:pointer } .arc-field :is(button,a):focus-visible { outline:3px solid var(--link); outline-offset:3px }
+.asf-d0, .asf-d5 { --h:var(--c1); --f:var(--f1); --s:var(--s1) } .asf-d1, .asf-d6 { --h:var(--c2); --f:var(--f2); --s:var(--s2) } .asf-d2 { --h:var(--c3); --f:var(--f3); --s:var(--s3) } .asf-d3 { --h:var(--c4); --f:var(--f4); --s:var(--s4) } .asf-d4 { --h:var(--c5); --f:var(--f5); --s:var(--s5) }
+.asf-tabs { display:flex; flex-wrap:wrap; gap:8px }
+.asf-tabs button { min-height:44px; padding:8px 16px; border:1.5px solid color-mix(in srgb,var(--h) 45%,var(--line)); border-radius:999px; background:color-mix(in srgb,var(--f) 9%,var(--sheet)); color:var(--ink); font-weight:650; font-size:15.5px }
+.asf-tabs button span { margin-left:4px; font-weight:500; color:var(--body) }
+.asf-tabs button:hover { border-color:var(--h) }
+.asf-tabs button[aria-pressed="true"] { border-color:var(--s); background:var(--s); color:#fff } .asf-tabs button[aria-pressed="true"] span { color:inherit }
+.asf-body { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:clamp(24px,3vw,44px); margin-top:22px }
+.asf-stage { position:relative; height:580px; min-width:0 } .asf-stage canvas { position:absolute; inset:0; width:100%; height:100% }
+.asf-hub { position:absolute; left:50%; top:50%; translate:-50% -50%; display:grid; place-content:center; justify-items:center; gap:2px; width:158px; height:158px; padding:14px; border:3px solid var(--h,var(--ink)); border-radius:50%; background:color-mix(in srgb,var(--f,var(--c1)) 13%,var(--sheet)); text-align:center }
+.asf-hub strong { font:750 19px/1.12 var(--display); letter-spacing:-.02em; color:var(--ink) } .asf-hub span { font-size:14px }
+.asf-toggle { min-height:30px; padding:2px 12px; border:0; border-radius:999px; background:none; color:var(--c1)!important; font-weight:600!important; font-size:13.5px!important }
+.asf-toggle:hover { background:color-mix(in srgb,var(--c1) 14%,transparent) }
+.asf-stage li { position:absolute; left:50%; top:50%; width:0; height:0; visibility:hidden }
+.asf-chip { position:absolute; translate:-50% -50%; display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:7px 14px; border:1.5px solid color-mix(in srgb,var(--h) 50%,var(--line)); border-radius:12px; background:color-mix(in srgb,var(--f) 9%,var(--sheet)); color:var(--ink)!important; font-weight:600!important; font-size:14.5px!important; white-space:nowrap }
+.asf-chip svg { width:20px; height:20px; flex:none }
+.asf-chip:hover, .is-lit > .asf-chip { border-color:var(--h); box-shadow:0 12px 28px -14px var(--h) }
+.asf-chip[aria-pressed="true"] { border-color:var(--h); box-shadow:inset 0 0 0 1.5px var(--h); background:color-mix(in srgb,var(--f) 24%,var(--sheet)) }
+.asf-panel { align-self:center; min-height:430px } .asf-panel > div { display:grid; gap:12px; align-content:start }
+.asf-kind { color:var(--h); font-weight:650; font-size:15px }
+.asf-panel h3 { display:flex; align-items:center; gap:10px; margin-top:-8px; font:750 27px/1.12 var(--display); letter-spacing:-.03em; color:var(--ink) } .asf-panel h3 svg { width:28px; height:28px; flex:none }
+.asf-panel h4 { margin-top:6px; font:650 15px var(--text); color:var(--ink) }
+.asf-panel a { display:inline-flex; align-items:center; min-height:40px; color:var(--link); font-weight:600 }
+.asf-where { display:grid; gap:8px }
+.asf-where button { display:grid; gap:1px; width:100%; padding:10px 14px; border:1.5px solid var(--line); border-radius:12px; background:var(--sheet); text-align:left } .asf-where button:hover { border-color:var(--h) }
+.asf-where b { color:var(--ink) } .asf-where span { font-size:14.5px; line-height:1.35 }
+.asf-near { display:flex; flex-wrap:wrap; gap:7px }
+.asf-near button { min-height:36px; padding:5px 12px; border:1.5px solid color-mix(in srgb,var(--h) 45%,var(--line)); border-radius:10px; background:color-mix(in srgb,var(--f) 9%,var(--sheet)); color:var(--ink); font-size:14px } .asf-near button:hover { border-color:var(--h) }
+.is-flow .asf-body { grid-template-columns:minmax(0,1fr) } .is-flow .asf-stage { height:auto } .is-flow :is(canvas,.asf-hub) { display:none }
+.is-flow .asf-stage ul { display:flex; flex-wrap:wrap; gap:9px } .is-flow .asf-stage li { display:none; position:static; width:auto; height:auto; visibility:visible!important; opacity:1!important; transform:none!important } .is-flow .asf-stage li.is-on { display:block } .is-flow .asf-chip { position:static; translate:none; min-height:44px }
+.is-flow .asf-panel { min-height:0; padding:18px; border:1.5px solid var(--line); border-radius:16px; background:var(--sheet) }
+}
+@media print { .arc-field { display:none!important } }
+@media (prefers-reduced-motion:reduce) { .asf-toggle { display:none } }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .asf-tabs button, .asf-where button, .asf-near button { transition:background-color .25s,border-color .2s,color .2s }
+  .asf-chip { transition:border-color .2s,box-shadow .25s,background-color .25s,opacity .25s } .is-pointing li:not(.is-lit) > .asf-chip { opacity:.38 }
+  .asf-hub { transition:scale .8s var(--arc-ease),border-color .4s,background-color .4s } .arc-field:not(.is-in) .asf-hub { scale:.3 }
+  .asf-panel h3 { animation:asf-rise .45s var(--arc-ease) } .asf-where li { animation:asf-rise .5s var(--arc-ease) calc(.06s + var(--n)*.07s) backwards } .asf-near { animation:asf-rise .5s var(--arc-ease) .25s backwards }
+  .is-flow .asf-stage li.is-on > .asf-chip { animation:asf-pop .45s var(--arc-ease) calc(var(--n)*.035s) backwards }
+}
+@keyframes asf-rise { from { opacity:0; transform:translateY(14px) } }
+@keyframes asf-pop { from { opacity:0; transform:scale(.6) translateY(12px) } }

@@ -1,0 +1,125 @@
+/* Frontend Architect hero (see js/architect-hero.js). The .arc-headline and
+   .arc-hero elements are shown and hidden by architect-view.css. */
+.ah-back { display:none }
+@media screen {
+:root.arc-ready[data-profile-view="cozy"] .profile-intro { --ah-blue:color-mix(in srgb,var(--btn-1) 38%,#06153a); position:relative; background:var(--paper); overflow:clip }
+:root.arc-ready[data-profile-view="cozy"] .profile-intro > .wrap { position:relative }
+:root.arc-ready[data-profile-view="cozy"] .profile-intro-grid { grid-template-columns:minmax(0,1fr); gap:clamp(18px,2.6vw,30px) }
+
+/* Paper grid: brighter around the pointer, with work travelling along it. */
+:root.arc-ready .ah-back { display:block; position:absolute; inset:0; background:var(--arc-paper) }
+.ah-back::before { content:""; position:absolute; inset:0; background:linear-gradient(color-mix(in srgb,var(--link) 42%,transparent) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,color-mix(in srgb,var(--link) 42%,transparent) 1px,transparent 1px) 0 0/24px 24px; -webkit-mask:radial-gradient(circle 210px at var(--px,78%) var(--py,16%),#000,transparent); mask:radial-gradient(circle 210px at var(--px,78%) var(--py,16%),#000,transparent) }
+.ah-back i { position:absolute; left:0; top:var(--t); width:120px; height:2px; margin-top:-1px; background:linear-gradient(90deg,transparent,var(--link)); opacity:0 }
+/* Only on lines that no text sits on. */
+.ah-back i:nth-child(1) { --t:24px } .ah-back i:nth-child(2) { --t:432px; --d:-3s } .ah-back i:nth-child(3) { --t:552px; --d:-6s } .ah-back i:nth-child(4) { --t:648px; --d:-8s }
+
+/* Copy: headline on the left, the rest beside it. */
+:root.arc-ready[data-profile-view="cozy"] .profile-intro-copy { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,39%); grid-template-rows:auto auto auto 1fr; column-gap:clamp(24px,4vw,56px); align-items:start }
+.arc-ready[data-profile-view="cozy"] .profile-intro-copy > :is(.profile-specialty,.profile-name) { grid-column:1 }
+.arc-ready[data-profile-view="cozy"] .profile-intro-copy > .arc-headline { grid-column:1; grid-row:3/5; margin:0 }
+.arc-ready[data-profile-view="cozy"] .profile-intro-copy > :is(.profile-summary,.profile-status,.profile-actions) { grid-column:2 }
+.arc-ready[data-profile-view="cozy"] .profile-intro-copy > .profile-summary { grid-row:1/3; margin-top:0; font-size:17px; line-height:1.45 }
+.arc-ready[data-profile-view="cozy"] .profile-intro-copy > .profile-status { grid-row:3; margin-top:16px }
+.arc-ready[data-profile-view="cozy"] .profile-actions .btn { padding-inline:15px }
+.arc-ready[data-profile-view="cozy"] .profile-intro-copy > .profile-actions { grid-row:4; margin-top:14px }
+:root.arc-ready[data-profile-view="cozy"] .profile-intro { padding-top:44px }
+:root.arc-ready .profile-intro .arc-headline { position:relative; font-size:clamp(38px,4.45vw,57px); line-height:1.02 }
+.arc-headline .ah-phrase { display:block; color:inherit } .arc-headline .ah-phrase { grid-area:1/1; min-width:0 } .arc-headline .ah-phrase + .ah-phrase { visibility:hidden }
+:root.arc-ready[data-profile-view="cozy"] .profile-intro .arc-headline { display:grid; grid-template-columns:minmax(0,1fr); align-items:start }
+.ah-caret { position:absolute; left:0; top:0; width:.07em; min-width:3px; background:currentColor; pointer-events:none } .ah-caret[hidden] { display:none }
+.ah-line { display:block } :root.arc-ready .arc-headline .ah-line { color:inherit } :root.arc-ready .arc-headline .ah-line.is-hot { color:var(--link) }
+.arc-headline .ah-word { display:inline-block; overflow:clip; overflow-clip-margin:.02em; padding-block:.06em .16em; margin-block:-.06em -.16em; color:inherit }
+.arc-headline .ah-word > span { display:inline-block; color:inherit }
+
+/* The screen */
+.arc-hero { margin:0; min-width:0 }
+.ah-stage { position:relative; height:clamp(430px,57vh,540px); perspective:1500px }
+.ah-tilt { height:100%; display:grid; grid-template-rows:26px minmax(0,1fr); justify-items:center; transform-style:preserve-3d; transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) }
+.ah-size { position:relative; margin:0; text-align:center; font:600 13px/1 var(--text); color:var(--arc-ink); font-variant-numeric:tabular-nums }
+.ah-size::before { content:""; position:absolute; inset:6px 0 auto; height:10px; box-sizing:border-box; border-inline:1.5px solid var(--arc-ink); background:linear-gradient(var(--arc-ink),var(--arc-ink)) center/100% 1.5px no-repeat }
+.ah-size span { position:relative; display:inline-block; padding:4px 12px; background:var(--paper) }
+.ah-app { --g:8px; position:relative; width:100%; height:100%; box-sizing:border-box; transform-style:preserve-3d; border:1.5px solid var(--arc-ink); border-radius:16px; background:color-mix(in srgb,var(--link) 7%,var(--paper)); box-shadow:0 30px 70px -30px color-mix(in srgb,var(--link) 55%,transparent) }
+.ah-layer { position:absolute; inset:0; display:grid; gap:var(--g); padding:var(--g); transform-style:preserve-3d; grid-template:42px minmax(0,1fr) 104px/150px minmax(0,1fr) 270px; grid-template-areas:"bar bar bar" "nav grid panel" "nav chart panel" }
+[data-layout="tablet"] .ah-layer { grid-template:42px minmax(0,1fr) 138px/54px minmax(0,1fr); grid-template-areas:"bar bar" "nav grid" "nav panel" }
+[data-layout="phone"] .ah-layer { grid-template:42px minmax(0,1fr) 138px 48px/minmax(0,1fr); grid-template-areas:"bar" "grid" "panel" "nav" }
+.ah-app:not([data-layout="desktop"]) .ah-chart { display:none }
+.ah-bar { grid-area:bar } .ah-nav { grid-area:nav } .ah-grid { grid-area:grid } .ah-chart { grid-area:chart } .ah-panel { grid-area:panel }
+.ah-cell { min-width:0; min-height:0; box-sizing:border-box; overflow:hidden; border-radius:9px }
+.ah-ui .ah-cell { background:var(--sheet); border:1px solid var(--line); color:var(--body); font-size:13.5px }
+.ah-ui { visibility:hidden } .is-live .ah-ui { visibility:visible }
+.ah-ui .ah-bar { display:flex; align-items:center; gap:14px; padding:0 14px; white-space:nowrap } .ah-bar b { color:var(--ink); font-size:14.5px }
+.ah-meter { flex:1; height:6px; border-radius:3px; background:var(--arc-tint); overflow:hidden } .ah-meter i { display:block; height:100%; background:var(--link); border-radius:3px; transform:scaleX(0); transform-origin:left }
+.ah-count { font-variant-numeric:tabular-nums }
+.ah-ui .ah-nav { display:flex; flex-direction:column; gap:4px; padding:8px } .ah-nav > span { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:7px } .ah-nav em { font-style:normal } .ah-nav .is-now { background:var(--btn-1); color:var(--on-btn); font-weight:600 }
+.ah-app:not([data-layout="desktop"]) .ah-nav em { display:none } [data-layout="phone"] .ah-ui .ah-nav { flex-direction:row; justify-content:space-around; padding:4px }
+.ah-row { display:grid; grid-template-columns:1fr 1.1fr 1.1fr 1fr; align-items:center; gap:10px; height:34px; padding:0 14px; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; white-space:nowrap }
+.ah-head { border:0; font-weight:600; color:var(--muted) }
+[data-layout="phone"] .ah-row { grid-template-columns:1fr 1fr 1fr } [data-layout="phone"] .ah-row > :nth-child(2) { display:none }
+.ah-row.is-asked { background:color-mix(in srgb,var(--arc-warm) 13%,transparent) }
+.ah-to { font-weight:600; color:var(--ink) } .ah-row:not(.is-done):not(.ah-head) .ah-to { clip-path:inset(0 100% 0 0) }
+.ah-state::before { content:"Review"; color:var(--muted) } .is-asked .ah-state::before { content:"Suggested"; color:var(--arc-warm); font-weight:600 } .is-done .ah-state::before { content:"✓ Mapped"; color:var(--link); font-weight:600 }
+.ah-ui .ah-chart { display:grid; align-content:center; gap:10px; padding:0 16px } .ah-chart div { display:grid; grid-template-columns:74px 1fr; align-items:center; gap:10px } .ah-chart i { height:12px; border-radius:3px; background:linear-gradient(var(--link),var(--link)) left/12% 100% no-repeat,var(--arc-tint) } .ah-chart .is-done i { background-size:100% 100% }
+.ah-ui .ah-panel { position:relative; display:flex; flex-direction:column; gap:12px; padding:16px } .ah-panel p { margin:0 } .ah-who { display:flex; align-items:center; gap:7px; font-weight:600; color:var(--link) }
+.ah-say { min-height:2.8em; font-size:17px; line-height:1.4; color:var(--ink) }
+.ah-plan { flex:1; margin:0; padding:0; list-style:none; display:grid; align-content:start; gap:10px; overflow:hidden } .ah-plan li { display:flex; align-items:center; gap:10px; color:var(--muted) } .ah-plan li::before { content:""; box-sizing:border-box; width:18px; height:18px; flex:none; border:1.5px solid var(--muted); border-radius:50%; font:700 12px/15px var(--text); text-align:center }
+.ah-plan:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"]) li:nth-child(1), .ah-plan:is([data-step="2"],[data-step="3"],[data-step="4"]) li:nth-child(2), .ah-plan:is([data-step="3"],[data-step="4"]) li:nth-child(3), .ah-plan[data-step="4"] li:nth-child(4) { color:var(--ink) }
+.ah-plan:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"]) li:nth-child(1)::before, .ah-plan:is([data-step="2"],[data-step="3"],[data-step="4"]) li:nth-child(2)::before, .ah-plan:is([data-step="3"],[data-step="4"]) li:nth-child(3)::before, .ah-plan[data-step="4"] li:nth-child(4)::before { content:"✓"; background:var(--btn-1); border-color:var(--btn-1); color:var(--on-btn) }
+.ah-app:not([data-layout="desktop"]) .ah-plan { display:none }
+.ah-app:not([data-layout="desktop"]) .ah-panel { gap:6px; padding:10px 14px } .ah-app:not([data-layout="desktop"]) .ah-say { flex:1; min-height:0; font-size:15px }
+.ah-go { align-self:stretch; min-height:44px; border:1.5px solid var(--btn-1); border-radius:8px; background:var(--btn-1); color:var(--on-btn); font:600 15px var(--text); cursor:pointer }
+.ah-go[aria-disabled="true"] { background:transparent; border-color:var(--line); color:var(--muted); cursor:default }
+
+/* What is underneath */
+.ah-xray { pointer-events:none; clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%)) }
+.is-landing:not(.is-live) .ah-xray { clip-path:none }
+.ah-xray .ah-cell { position:relative; display:flex; flex-direction:column; justify-content:center; gap:4px; padding:10px 14px; border:1.5px solid #b9d2ff; color:#fff; font-size:13.5px; line-height:1.35; background:linear-gradient(#ffffff1c 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#ffffff1c 1px,transparent 1px) 0 0/16px 16px,var(--ah-blue) }
+.ah-xray p { margin:0; display:grid; gap:4px } .ah-xray b { font:700 17px/1.2 var(--display); color:#fff } .ah-xray span { color:#dbe7ff } .ah-xray .ah-bar b { font-size:15px }
+.ah-xray em { font-style:normal; color:#ffcfa3 }
+.ah-xray .ah-grid { display:block; padding:0 } .ah-xray .ah-row { border-color:#ffffff40 } .ah-xray .ah-grid > p { position:absolute; left:14px; right:14px; top:112px; justify-items:center; text-align:center; padding:10px; border:1.5px solid #b9d2ff; border-radius:7px; background:var(--ah-blue) }
+.ah-xray .ah-nav { justify-content:flex-start; gap:4px; padding:8px } .ah-xray .ah-nav em { padding:9px 10px; border:1px dashed #b9d2ff; border-radius:7px } .ah-xray .ah-nav p { margin-top:14px }
+.ah-xray .ah-panel { justify-content:space-between; padding:16px } .ah-xray .ah-panel em { padding:7px 10px; border:1px dashed #b9d2ff; border-radius:7px } .ah-xray .ah-panel p { order:-1 }
+.ah-xray .ah-chart { display:grid; grid-template-columns:auto 1fr; gap:6px 20px; align-content:center; justify-content:start } .ah-xray .ah-chart p { grid-column:2; grid-row:1/4; align-self:center }
+.ah-app:not([data-layout="desktop"]) .ah-xray .ah-panel { flex-flow:row wrap; align-content:space-between; gap:6px } .ah-app:not([data-layout="desktop"]) .ah-xray .ah-panel p { width:100% }
+[data-layout="phone"] .ah-xray .ah-panel em { padding:4px 9px }
+.ah-app:not([data-layout="desktop"]) .ah-xray .ah-nav { padding:4px; text-align:center } .ah-app:not([data-layout="desktop"]) .ah-xray .ah-nav :is(span,em) { display:none } .ah-app:not([data-layout="desktop"]) .ah-xray .ah-nav p { margin:auto } [data-layout="tablet"] .ah-xray .ah-nav b { writing-mode:vertical-rl }
+.ah-xray .ah-cell > i { position:absolute; left:0; bottom:0; width:42%; height:3px; background:linear-gradient(90deg,transparent,#ffb072) }
+.ah-lens { position:absolute; left:0; top:0; width:calc(var(--r,0px)*2); height:calc(var(--r,0px)*2); box-sizing:border-box; border:2.5px solid var(--arc-warm); border-radius:50%; translate:calc(var(--x,0px) - 50%) calc(var(--y,0px) - 50%); pointer-events:none; opacity:0 }
+.ah-ghost { position:absolute; left:0; top:0; z-index:3; pointer-events:none; opacity:0 } .ah-ghost path { fill:var(--ink); stroke:var(--sheet); stroke-width:1.5; stroke-linejoin:round } .ah-ghost.is-out { opacity:1 }
+.ah-handle { position:absolute; z-index:2; right:-22px; top:calc(50% - 44px); width:44px; height:88px; padding:0; border:0; background:none; cursor:ew-resize; touch-action:none } .ah-handle i { display:block; width:10px; height:60px; margin:auto; box-sizing:border-box; border:2px solid var(--sheet); border-radius:6px; background:var(--arc-warm) }
+.is-small .ah-handle, .is-small .ah-sizes { display:none }
+
+.ah-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px }
+.ah-sizes { display:flex; margin-right:4px }
+.ah-tools button { min-height:44px; padding:8px 15px; border:1.5px solid var(--arc-ink); border-radius:8px; background:var(--sheet); color:var(--ink); font:600 14px var(--text); cursor:pointer }
+.ah-sizes button { border-radius:0; margin-left:-1.5px } .ah-sizes button:first-child { border-radius:8px 0 0 8px; margin:0 } .ah-sizes button:last-child { border-radius:0 8px 8px 0 }
+.ah-tools button[aria-pressed="true"] { background:var(--ah-blue); color:#fff }
+.ah-pause { min-width:122px } .ah-tools figcaption { margin-left:auto }
+.arc-hero button:focus-visible { outline:3px solid var(--link); outline-offset:3px }
+.ah-live { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%) }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .profile-intro:not(.ah-in) .ah-word > span { clip-path:inset(0 100% 0 0) }
+  .ah-caret.is-waiting { animation:ah-blink 1.1s steps(1) infinite }
+  .arc-hero:not(.is-landing) .ah-app { opacity:0 }
+  .ah-back i { animation:ah-run 9s linear var(--d,0s) infinite }
+  .ah-xray .ah-cell > i { animation:ah-wire 2.4s linear infinite }
+  .ah-paused .ah-back i, .ah-paused .ah-xray .ah-cell > i, .is-away .ah-xray .ah-cell > i { animation-play-state:paused }
+  .ah-meter i { transition:transform .5s var(--arc-ease) } .ah-chart i { transition:background-size .9s var(--arc-ease) }
+  .ah-to { transition:clip-path .5s var(--arc-ease) } .ah-row { transition:background .3s }
+  .ah-ghost { transition:transform .9s var(--arc-ease),opacity .25s }
+  .ah-go { transition:scale .15s,background .2s } .ah-go.is-pressed, .ah-go:active { scale:.96 }
+  .ah-handle i { transition:scale .2s } .ah-handle:hover i { scale:1.25 1.1 }
+}
+@keyframes ah-blink { 50% { opacity:0 } }
+@keyframes ah-run { 0% { transform:translateX(-120px); opacity:.75 } 100% { transform:translateX(100vw); opacity:.75 } }
+@keyframes ah-wire { from { transform:translateX(-100%) } to { transform:translateX(240%) } }
+
+@media screen and (max-width:899px) {
+  :root.arc-ready[data-profile-view="cozy"] .profile-intro-copy { display:block }
+}
+@media screen and (max-width:620px) {
+  .ah-back i:nth-child(n+2) { display:none }
+  .ah-stage { height:470px }
+  .ah-tools figcaption { width:100%; margin:0; text-align:left }
+}

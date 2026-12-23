@@ -8,7 +8,7 @@
   // Each reading path has a different emphasis; the default view keeps source order.
   const paths = {
     detailed: ['selected','focus','approach','work','sectors','oss','education','courses','stack','ask'],
-    cozy: ['selected','focus','stack','oss','work','approach','sectors','courses','education','ask'],
+    cozy: ['selected','focus','approach','work','stack','oss','sectors','courses','education','ask'],
     minimalist: ['work','selected','focus','stack','education','courses','sectors','oss','approach','ask']
   };
   let lastView = 'classic';
