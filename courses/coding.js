@@ -8,11 +8,11 @@ window.CODING_DATA = {
       name: 'LeetCode',
       short: 'LeetCode',
       profile: 'https://leetcode.com/u/ankit77parekh/',
-      solved: 494,
+      solved: 583,
       metrics: [
-        { label: 'Solved', value: '494' }
+        { label: 'Solved', value: '583' }
       ],
-      difficulty: { easy: 184, medium: 192, hard: 118 },
+      difficulty: { easy: 217, medium: 225, hard: 141 },
       items: []
     },
     {
