@@ -221,9 +221,9 @@ try:
                 # Sector tabs: valid accessible relationships and keyboard selection.
                 sector = page.get_by_role("tablist", name="Industry sectors")
                 tabs = sector.get_by_role("tab")
-                assert tabs.count() == 5
+                assert tabs.count() == 9
                 tabs.first.focus()
-                for key, selected in (("ArrowDown", 1), ("End", 4), ("ArrowDown", 0), ("ArrowUp", 4), ("Home", 0)):
+                for key, selected in (("ArrowDown", 1), ("End", 8), ("ArrowDown", 0), ("ArrowUp", 8), ("Home", 0)):
                     page.keyboard.press(key)
                     assert tabs.nth(selected).get_attribute("aria-selected") == "true"
                     assert tabs.nth(selected).evaluate("(el) => el === document.activeElement")
@@ -286,7 +286,7 @@ try:
                 expected_order = {
                     "detailed": ["selected", "focus", "approach", "work", "sectors", "oss", "education", "courses", "stack", "ask"],
                     "cozy": ["selected", "focus", "approach", "work", "stack", "oss", "sectors", "courses", "education", "ask"],
-                    "minimalist": ["work", "selected", "focus", "stack", "education", "courses", "sectors", "oss", "approach", "ask"],
+                    "minimalist": ["selected", "ask", "focus", "approach", "work", "stack", "courses", "education", "sectors", "oss"],
                     "classic": original_order,
                 }
                 for view in ("detailed", "cozy", "minimalist", "classic"):
@@ -294,7 +294,7 @@ try:
                     assert page.locator("html").get_attribute("data-profile-view") == view
                     assert page.get_by_role("heading", level=1).count() == 1
                     # The shared map follows the hero; the FDE view shows customer outcomes first.
-                    host = {"classic": ".hero .system-map", "detailed": "#selected + .fde-loop", "cozy": ".profile-intro .arc-hero"}.get(view, ".profile-intro .system-map")
+                    host = {"classic": ".hero .system-map", "detailed": "#selected + .fde-loop", "cozy": ".profile-intro .arc-hero", "minimalist": ".profile-intro .aie-story"}.get(view, ".profile-intro .system-map")
                     diagram = page.locator(host)
                     assert diagram.is_visible(), (theme, width, view)
                     if view == "detailed":
@@ -304,25 +304,33 @@ try:
                     elif view == "cozy":
                         # The Frontend Architect view replaces the map and the shared cards with its drawing set.
                         assert not page.locator(".system-map").is_visible(), (theme, width, view)
-                        for part in (".arc-story", ".arc-records", ".arc-plan", ".arc-temple", ".arc-tower", ".arc-skills", ".arc-register", ".arc-block-title", ".arc-site"):
+                        for part in (".arc-story", ".arc-records", ".arc-plan", ".arc-approach", ".arc-tower", ".arc-field", ".arc-skills", ".arc-board", ".asc-campus", ".arc-bench"):
                             assert page.locator(part).is_visible(), (theme, width, view, part)
-                        assert page.locator(".arc-lists li").count() == 58, (theme, width, view, "skills")
+                        assert page.locator(".arc-field .asf-chip").count() == 58, (theme, width, view, "skills")
                         assert page.locator(".arc-roles > li").count() == 4, (theme, width, view, "roles")
+                    elif view == "minimalist":
+                        # The AI Engineer view replaces the map and the shared cards with a run of its own.
+                        assert not page.locator(".system-map").is_visible(), (theme, width, view)
+                        assert page.locator(".arc-story").count() == 0 or not page.locator(".arc-story").is_visible(), (theme, width, view, "architect story")
+                        for part in (".aie-stage", ".aie-cases", ".aie-focus", ".aie-loop", ".aie-career", ".aie-skills", ".aie-courses", ".aie-edu", ".aie-board"):
+                            assert page.locator(part).is_visible(), (theme, width, view, part)
+                        assert page.locator(".aie-role").count() == 4, (theme, width, view, "roles")
+                        assert page.locator(".aie-keys > *").count() == 9, (theme, width, view, "sectors")
                     else:
-                        assert not page.locator(".arc-story").is_visible(), (theme, width, view, "architect story")
+                        assert page.locator(".arc-story").count() == 0 or not page.locator(".arc-story").is_visible(), (theme, width, view, "architect story")
                         assert diagram.locator("button").count() == 4
                         assert diagram.locator(".sm-lines g").count() == 4
                         assert page.locator(".fde-loop").count() == 0, (theme, width, view, "loop outside FDE view")
                     assert page.locator(".fw-list").is_visible() == (view == "detailed"), (theme, width, view, "field reports")
-                    assert page.locator("#selected .stories").is_visible() == (view not in ("detailed", "cozy")), (theme, width, view, "case cards")
-                    # Experience is a race track in the FDE view and a growing building in the architect view.
+                    assert page.locator("#selected .stories").is_visible() == (view == "classic"), (theme, width, view, "case cards")
+                    # Experience is a race track in the FDE view and has its own form in the other two.
                     assert page.locator(".ft-race").is_visible() == (view == "detailed"), (theme, width, view, "career track")
-                    assert page.locator("#work .c-rail").is_visible() == (view not in ("detailed", "cozy")), (theme, width, view, "experience rail")
+                    assert page.locator("#work .c-rail").is_visible() == (view == "classic"), (theme, width, view, "experience rail")
                     assert page.locator(".ft-card").count() == 4, (theme, width, view, "career track roles")
-                    # Courses, Education and Skills swap their layout in the FDE and architect views.
+                    # Courses, Education and Skills keep the shared layout in the Detailed view only.
                     for fde, original in ((".fc-passport", "#courses .cs-shelves"), (".fc-pass", "#education .edu-bento"), (".fc-kit", "#stack .skills-grid")):
                         assert page.locator(fde).is_visible() == (view == "detailed"), (theme, width, view, fde)
-                        assert page.locator(original).is_visible() == (view not in ("detailed", "cozy")), (theme, width, view, original)
+                        assert page.locator(original).is_visible() == (view == "classic"), (theme, width, view, original)
                     assert page.locator(".fc-layer > ul > li").count() == 58, (theme, width, view, "skills")
                     assert not page.locator(".profile-editorial").is_visible(), (theme, width, view, "editorial")
                     assert not page.locator(".profile-feature").is_visible(), (theme, width, view, "feature")
@@ -334,7 +342,6 @@ try:
                     if view != "classic":
                         assert page.locator(".profile-intro").is_visible() == (view != "detailed"), (theme, width, view)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (theme, width, view, "profile overflow")
-                        card = page.locator("#selected .stories .alt").first
                         if view == "cozy":
                             assert page.locator(".arc-record").count() == 3, (theme, width, view, "decision records")
                         elif view == "detailed":
@@ -346,8 +353,12 @@ try:
                             else:
                                 assert demo["y"] > copy["y"], (theme, width, view, "field report composition")
                         else:
-                            assert card.evaluate("(el) => getComputedStyle(el).display") == "grid"
-                            assert page.locator(".profile-name").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)") >= 38
+                            assert page.locator(".aie-case").count() == 3, (theme, width, view, "case studies")
+                            case = page.locator(".aie-case").first
+                            demo = case.locator(".aie-demo").bounding_box()
+                            copy = case.locator(".aie-case-copy").bounding_box()
+                            assert (demo["x"] >= copy["x"] + copy["width"] - 1 or copy["x"] >= demo["x"] + demo["width"] - 1
+                                    or demo["y"] >= copy["y"] + copy["height"] - 1 or copy["y"] >= demo["y"] + demo["height"] - 1), (theme, width, view, "case study overlap")
                     orders[view] = page.locator("#resume-view > .wrap > .row").evaluate_all(
                         "(els) => els.map(el => el.id)"
                     )
