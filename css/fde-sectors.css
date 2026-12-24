@@ -1,0 +1,35 @@
+/* FDE Engineer — Sectors: one tidy index beside its detail page.
+   Wide screens list the nine sectors in equal rows; narrower ones use an even 3 x 3 grid,
+   so names never break mid-word. */
+@media screen {
+  :root[data-profile-view="detailed"] #sectors .d-wrap { grid-template-columns:minmax(230px,.42fr) minmax(0,1fr); gap:0; align-items:stretch; border-radius:18px; background:var(--sheet); box-shadow:14px 14px 0 color-mix(in srgb,var(--spark-1) 16%,var(--paper)) }
+  :root[data-profile-view="detailed"] #sectors .d-list { display:grid; grid-auto-rows:minmax(48px,1fr); gap:0; padding:10px; border:1px solid var(--line); border-right:0; border-radius:18px 0 0 18px }
+  :root[data-profile-view="detailed"] #sectors .d-list > div { display:grid; min-width:0; border:0 }
+  :root[data-profile-view="detailed"] #sectors .d-tab { gap:14px; padding:0 14px; border:0; border-radius:10px; font:600 17px/1.2 var(--display); letter-spacing:-.01em; color:var(--ink); transition:background-color .2s,color .2s }
+  :root[data-profile-view="detailed"] #sectors .d-tab .mono { flex:none; font-size:12.5px; color:var(--muted); white-space:nowrap }
+  :root[data-profile-view="detailed"] #sectors .d-tab .ic { flex:none }
+  :root[data-profile-view="detailed"] #sectors .d-tab:hover { background:color-mix(in srgb,var(--link) 9%,transparent) }
+  :root[data-profile-view="detailed"] #sectors .d-tab[aria-selected="true"] { background:var(--btn-1); color:#fff }
+  :root[data-profile-view="detailed"] #sectors .d-tab[aria-selected="true"] :is(.mono,.ic) { color:#fff }
+  :root[data-profile-view="detailed"] #sectors .d-tab:focus-visible { outline:3px solid var(--link); outline-offset:2px }
+  :root[data-profile-view="detailed"] #sectors .d-panes { display:grid; min-width:0 }
+  :root[data-profile-view="detailed"] #sectors .d-pane { --c:var(--link)!important; box-sizing:border-box; min-width:0; padding:clamp(24px,3vw,44px); border:1px solid var(--line); border-radius:0 18px 18px 0; background:radial-gradient(color-mix(in srgb,var(--link) 12%,transparent) 1px,transparent 1.3px) 0 0/18px 18px,var(--sheet) }
+  :root[data-profile-view="detailed"] #sectors .d-pane:not([hidden]) { display:flex; flex-direction:column; justify-content:center; align-items:flex-start }
+  :root[data-profile-view="detailed"] #sectors .d-ic { background:var(--btn-1) }
+  :root[data-profile-view="detailed"] #sectors .d-tag { color:var(--body) }
+}
+@media screen and (max-width:899px) {
+  :root[data-profile-view="detailed"] #sectors .d-wrap { grid-template-columns:minmax(0,1fr); box-shadow:8px 8px 0 color-mix(in srgb,var(--spark-1) 16%,var(--paper)) }
+  :root[data-profile-view="detailed"] #sectors .d-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:8px; border-right:1px solid var(--line); border-bottom:0; border-radius:18px 18px 0 0 }
+  :root[data-profile-view="detailed"] #sectors .d-tab .ic { display:none }
+  :root[data-profile-view="detailed"] #sectors .d-pane { justify-content:flex-start; border-radius:0 0 18px 18px }
+}
+@media screen and (max-width:600px) {
+  :root[data-profile-view="detailed"] #sectors .d-tab { justify-content:center; padding:0 4px; font-size:14px; text-align:center }
+  :root[data-profile-view="detailed"] #sectors .d-tab .mono { display:none }
+  :root[data-profile-view="detailed"] #sectors .d-pane { padding:20px 18px 24px }
+  :root[data-profile-view="detailed"] #sectors .d-pane h3 { font-size:25px }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root[data-profile-view="detailed"] #sectors :is(.d-tab,.d-pane) { transition:none; animation:none }
+}
