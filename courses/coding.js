@@ -38,9 +38,9 @@ window.CODING_DATA = {
       name: 'GeeksforGeeks',
       short: 'GfG',
       profile: 'https://www.geeksforgeeks.org/profile/ankit77parekh',
-      solved: 255,
+      solved: 284,
       metrics: [
-        { label: 'Solved', value: '255' }
+        { label: 'Solved', value: '284' }
       ],
       items: []
     }
