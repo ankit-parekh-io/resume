@@ -525,7 +525,7 @@
 @media screen and (min-width:961px) {
   .hero .wrap:has(.system-map) {
     grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:3vw;
-    grid-template-areas:"pills cards" "hi cards" "h1 cards" "cta cards";
+    grid-template-areas:"pills cards" "hi cards" "h1 cards" "years cards" "cta cards";
   }
   .hero .system-map { grid-area:cards; margin:0 }
 }

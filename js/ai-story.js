@@ -54,6 +54,8 @@
 
   let story, stage, canvas, ctx, visual, steps, panes, spans, gateButton, gateNote, evalNote;
   let active = -1, enteredAt = 0, approvedAt = 0, held = 0, running = 0, last = 0, visible = false, dirty = true;
+  const opening = document.createElement('div');
+  opening.className = 'wrap aie-opening';
   let W = 0, H = 0, box = null, marks = {}, colors = [], pointer = null;
 
   /* ---------- The dots ---------- */
@@ -238,6 +240,7 @@
   function measure() {
     if (!story || !isOn()) return;
     root.style.setProperty('--aie-top', headerHeight() + 'px');
+    place();
     const base = stage.getBoundingClientRect(), ratio = Math.min(2, devicePixelRatio || 1);
     if (!base.width) return;
     const at = el => { const r = el.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; };
@@ -259,11 +262,20 @@
     track();
     wake();
   }
+  // Phones read the name and buttons first, then the drawing; wide screens show them side by side.
+  function place() {
+    const list = story.querySelector('.aie-steps'), first = steps[0], home = wide() ? list : opening;
+    if (first.parentNode === home) return;
+    home.prepend(first);
+    if (wide()) opening.remove(); else story.prepend(opening);
+  }
   function track() {
     if (!story || !isOn()) return;
     const mark = wide() ? innerHeight * .6 : stage.getBoundingClientRect().bottom + (innerHeight - stage.offsetHeight) * .45;
     let now = 0;
     steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mark) now = i; });
+    // On phones the opening copy sits above the drawing, so step 2 waits until the drawing has docked.
+    if (!wide() && steps[1].getBoundingClientRect().top > headerHeight() + stage.offsetHeight + 40) now = 0;
     const r = steps[now].getBoundingClientRect();
     spans.forEach((s, i) => s.style.setProperty('--p', i < now ? 1 : i > now ? 0 : clamp((mark - r.top) / r.height).toFixed(3)));
     if (now === active) return;
@@ -272,7 +284,7 @@
     active = now; enteredAt = performance.now();
     stage.dataset.step = id;
     [steps, panes, spans].forEach(list => list.forEach((el, i) => el.classList.toggle('is-now', i === now)));
-    spans.forEach((s, i) => s.toggleAttribute('aria-current', i === now));
+    spans.forEach((s, i) => i === now ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
     evalNote.textContent = 'Closed'; evalNote.classList.remove('is-open');
     wake();
   }
@@ -295,7 +307,7 @@
     story.innerHTML = `
       <div class="aie-stage"><canvas aria-hidden="true"></canvas>
         <div class="wrap aie-frame"><div class="aie-visual">${chapters.map(c => `<div class="aie-pane aie-p-${c.id}">${c.visual}</div>`).join('')}<p class="aie-note" aria-hidden="true">Illustration</p></div>
-          <nav class="aie-trace" aria-label="Steps of the run">${chapters.map((c, i) => `<button type="button" data-go="${i}"><i aria-hidden="true"></i><span>${c.name}</span></button>`).join('')}</nav></div>
+          <nav class="aie-trace" aria-label="Steps of the run">${chapters.map((c, i) => `<button type="button" data-go="${i}" aria-label="${c.name}, step ${i + 1} of ${chapters.length}"><i aria-hidden="true"></i><span>${c.name}</span></button>`).join('')}</nav><a class="aie-skip" href="#selected">Skip to the work<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
       </div>
       <div class="wrap aie-steps">${chapters.map(c => `<article class="aie-step aie-s-${c.id}"><div>${c.copy}</div></article>`).join('')}</div>`;
     intro.append(story);
@@ -326,7 +338,7 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible) wake(); }).observe(story);
     else visible = true;
     new MutationObserver(() => { if (isOn()) paint(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
+    if ('ResizeObserver' in window) { const size = new ResizeObserver(measure), top = document.querySelector('header.top'); size.observe(stage); if (top) size.observe(top); }
     document.fonts?.ready.then(measure);
   }
   function sync() {

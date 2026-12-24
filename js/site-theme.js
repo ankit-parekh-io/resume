@@ -27,6 +27,7 @@
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>',
     moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     monitor:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+    palette:'<path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4.5 4H15a2 2 0 0 0-1.4 3.4c.5.5.6 1.1.3 1.7-.3.6-1 .9-1.9.9Z"/><circle cx="7.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="10.5" cy="7" r=".9" fill="currentColor"/><circle cx="15.5" cy="7.5" r=".9" fill="currentColor"/>',
     check:'<path d="m5 12 4 4L19 6"/>'
   };
   const svg = name => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icons[name]+'</svg>';
@@ -141,6 +142,11 @@
     const button = document.querySelector('[data-site-theme]');
     if(!button) return;
     initOrbit(button);
+    // One palette icon stands for everything the menu holds: mode, palette and, at home, the view.
+    button.querySelectorAll('[data-theme-icon]').forEach(icon=>icon.remove());
+    const art=document.createElement('span');
+    art.innerHTML=svg('palette').replace(/(width|height)="16"/g,'$1="19"');
+    button.append(art);
     const dot = document.createElement('span');
     dot.className='theme-picker-dot';
     dot.setAttribute('aria-hidden','true');
@@ -196,12 +202,9 @@
       panel.querySelector('input[name="portfolio-mode"]:checked')?.focus({preventScroll:true});
     }
     syncControls=()=>{
-      const dark=root.dataset.theme==='dark';
-      button.querySelector('[data-theme-icon="sun"]').hidden=dark;
-      button.querySelector('[data-theme-icon="moon"]').hidden=!dark;
       const current=palettes.find(p=>p.id===palette);
       dot.style.background=gradient(current);
-      const label=(profileEnabled?'Appearance settings':'Theme settings')+' ('+current.name+', '+(preference==='system'?'Auto':preference==='dark'?'Dark':'Light')+(profileEnabled?', '+views.find(v=>v.id===view).name:'')+')';
+      const label=(profileEnabled?'Appearance: theme and view':'Theme settings')+' ('+current.name+', '+(preference==='system'?'Auto':preference==='dark'?'Dark':'Light')+(profileEnabled?', '+views.find(v=>v.id===view).name:'')+')';
       button.setAttribute('aria-label',label);
       button.title=label;
       for(const input of panel.querySelectorAll('input'))input.checked=input.value===(input.name==='portfolio-mode'?preference:input.name==='portfolio-view'?view:palette);

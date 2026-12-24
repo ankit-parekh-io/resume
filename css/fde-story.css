@@ -138,6 +138,9 @@
 .fs-zoom-body { opacity:0; transition:opacity .5s ease .55s }
 .fs-zoom.on .fs-zoom-body { opacity:1 }
 .fs-counter { display:flex; align-items:flex-end; gap:14px; margin:clamp(10px,2vh,18px) 0 clamp(10px,2vh,16px) }
+.fs-num { position:relative }
+.fs-num[data-now]::before { content:attr(data-now); content:attr(data-now) / '' }
+.fs-num[data-now] > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .fs-counter .fs-num { font:800 clamp(64px,min(8vw,12vh),112px)/.85 var(--display); letter-spacing:-.07em; color:var(--link); font-variant-numeric:tabular-nums; min-width:3.2ch }
 .fs-counter small { padding-bottom:6px; font:600 11px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }
 .fs-rows { position:relative; display:grid; gap:4px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper) }

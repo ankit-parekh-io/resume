@@ -30,7 +30,7 @@
 
 .aie-stage { position:sticky; top:var(--aie-top,64px); height:calc(100vh - var(--aie-top,64px)); height:calc(100svh - var(--aie-top,64px)); min-height:520px; overflow:hidden }
 .aie-stage canvas { position:absolute; inset:0; width:100%; height:100% }
-.aie-frame { position:relative; height:100%; display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; column-gap:clamp(32px,6vw,88px); padding-block:clamp(20px,4vh,44px) 22px }
+.aie-frame { position:relative; height:100%; display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto auto; column-gap:clamp(32px,6vw,88px); padding-block:clamp(20px,4vh,44px) 22px }
 .aie-visual { grid-column:2; position:relative; min-width:0 }
 .aie-pane { position:absolute; inset:0; visibility:hidden; opacity:0; transition:opacity .35s ease,visibility 0s .35s }
 .aie-pane.is-now { visibility:visible; opacity:1; transition:opacity .6s ease .45s }
@@ -62,9 +62,12 @@
 .aie-trace button:hover, .aie-trace .is-now { color:var(--ink) }
 .aie-trace .is-now { font-weight:600 }
 
+.aie-skip { grid-column:2; justify-self:end; z-index:1; display:inline-flex; align-items:center; gap:7px; min-height:32px; margin-top:6px; font:600 14px/1.2 var(--text); color:var(--link); text-underline-offset:4px }
+
 /* Everything between the opening and the customer count is a drawing */
-.aie-note { position:absolute; right:0; top:0; margin:0; font-size:14px; line-height:1.2; color:var(--muted) }
-.aie-stage:is([data-step="start"],[data-step="live"]) .aie-note { display:none }
+.aie-note { position:absolute; right:0; top:0; margin:0; font-size:14px; line-height:1.2; color:var(--muted); transition:opacity .4s ease .5s,visibility 0s .5s }
+/* It waits for the previous step's own labels to fade, and leaves at once. */
+.aie-stage:is([data-step="start"],[data-step="live"]) .aie-note { visibility:hidden; opacity:0; transition:none }
 /* Read */
 .aie-words { position:absolute; inset:auto 0 22%; display:flex; justify-content:center; gap:clamp(3px,.6vw,8px); margin:0 }
 .aie-words span { padding:7px clamp(4px,.65vw,9px); font:500 clamp(12px,1.55vw,22px)/1.2 var(--display); color:var(--aie-on-hot); background:color-mix(in srgb,var(--aie-hot) calc(var(--a) * 100%),#fff) }
@@ -94,11 +97,13 @@
 .aie-eleven { position:absolute; left:50%; top:47%; translate:-50% -50%; margin:0; font:500 clamp(96px,13vw,190px)/1 var(--display); letter-spacing:-.06em; color:var(--ink) }
 
 @media (max-width:899px) {
-  .aie-stage { height:44svh; min-height:300px; z-index:2; background:var(--paper); border-bottom:1px solid var(--line) }
+  .aie-stage { height:48svh; min-height:336px; z-index:2; background:var(--paper); border-bottom:1px solid var(--line) }
   .aie-frame { grid-template-columns:minmax(0,1fr); padding-block:14px 8px }
-  .aie-visual, .aie-trace { grid-column:1 }
+  .aie-visual, .aie-trace, .aie-skip { grid-column:1 }
+  .aie-skip { margin-top:2px }
   .aie-steps { margin-top:0 }
-  .aie-step, .aie-step:first-child { width:auto; min-height:58svh; align-items:start; padding-block:30px 40px }
+  .aie-step, .aie-step:first-child { width:auto; min-height:54svh; align-items:start; padding-block:30px 40px }
+  .aie-step:first-child:is(.aie-opening *) { min-height:0; padding-block:26px 24px }
   .aie-step h2.aie-hero { font-size:clamp(40px,11.5vw,64px) }
   .aie-step h2 + p { margin-top:16px }
   .aie-trace { gap:4px }
@@ -118,4 +123,4 @@
   .aie-evals { gap:8px; inset-block:22px 0 }
   .aie-note { font-size:12px }
 }
-@media (prefers-reduced-motion:reduce) { .aie-pane, .aie-pane.is-now, .aie-step > div, .aie-evals b { transition:none } }
+@media (prefers-reduced-motion:reduce) { .aie-pane, .aie-pane.is-now, .aie-step > div, .aie-evals b, .aie-note { transition:none } }

@@ -1,0 +1,10 @@
+/* Phones: the contents and Ask buttons are smaller, stay away while the opening screen is
+   showing, and step aside while scrolling down. Scrolling up brings them back. */
+@media (max-width:767px) {
+  .toc-btn { width:40px; height:40px; right:calc(14px + env(safe-area-inset-right,0px)); bottom:calc(66px + env(safe-area-inset-bottom,0px)) }
+  .ask-launch { --ask-size:44px; --ask-bottom:calc(14px + env(safe-area-inset-bottom,0px)); right:calc(12px + env(safe-area-inset-right,0px)) }
+  .toc.open { right:calc(14px + env(safe-area-inset-right,0px)); bottom:calc(114px + env(safe-area-inset-bottom,0px)) }
+  .toc-btn, .ask-launch { transition:opacity .2s,transform .2s,visibility 0s }
+  .fabs-away :is(.toc-btn,.ask-launch):not([aria-expanded="true"]):not(:focus-visible) { visibility:hidden; opacity:0; transform:translateY(12px); transition-delay:0s,0s,.2s }
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce) { .toc-btn, .ask-launch { transition:none!important } }

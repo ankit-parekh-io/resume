@@ -42,6 +42,7 @@
   font-size: clamp(26px, 2.5vw, 34px); font-weight: 800; line-height: 1.18; letter-spacing: -.026em;
 }
 .hero .statement .typed { white-space: pre-line }
+.hero .hero-years { margin:14px 0 0; font-size:clamp(16px,1.3vw,18px); line-height:1.5; color:var(--body) }
 .hero .caret { width: .08em; height: .84em; background: linear-gradient(180deg, var(--spark-1), var(--spark-4)); border-radius: 2px }
 
 /* Buttons */
@@ -109,13 +110,14 @@
   .hero { padding-block: 40px }
   .hero .wrap {
     display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: 56px; align-items: start;
-    grid-template-areas: "pills pills" "hi hi" "h1 h1" "cta cards";
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "pills pills" "hi hi" "h1 h1" "years years" "cta cards";
+    grid-template-rows: auto auto auto auto 1fr;
   }
   .hero .role-pills { grid-area: pills }
   .hero .hi { grid-area: hi }
   .hero .statement { grid-area: h1; margin-bottom: 8px }
-  .hero .cta { grid-area: cta; align-self: start; margin-top: 48px }
+  .hero .hero-years { grid-area: years; margin-top: 6px }
+  .hero .cta { grid-area: cta; align-self: start; margin-top: 36px }
   .hero .expertise-cards { grid-area: cards; margin: 0; align-self: start }
 }
 

@@ -14,8 +14,9 @@ root = Path(__file__).resolve().parents[1]
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 origin = f"http://127.0.0.1:{server.server_port}"
-labels = ["Experience", "Selected work", "About", "Open Source Projects", "Blog",
-          "Skills", "Contact", "Ask my agent"]
+labels = ["Contact", "Ask my agent"]
+menus = {"hv-work": ("Work", ["#work", "#selected", "/open-source-projects/", "#stack"]),
+         "hv-me": ("About me", ["/about/", "/blog/"])}
 
 try:
     with sync_playwright() as p:
@@ -85,6 +86,12 @@ try:
         page = browser.new_page(viewport={"width": 390, "height": 800}, has_touch=True, is_mobile=True)
         page.route("**/*", agent_route)
         page.goto(origin + "/?askAgent=" + origin, wait_until="domcontentloaded")
+        # On phones the floating buttons stay away from the opening screen and return on scrolling up.
+        page.wait_for_function("document.documentElement.classList.contains('fabs-away') && !document.querySelector('#askLaunch').hidden")
+        assert page.locator("#askLaunch").evaluate("(el) => getComputedStyle(el).visibility === 'hidden'")
+        page.evaluate("scrollTo({top: 4000, behavior: 'instant'})")
+        page.wait_for_timeout(300)
+        page.evaluate("scrollBy({top: -200, behavior: 'instant'})")
         launcher = page.get_by_role("button", name="Ask My Agent", exact=True)
         launcher.wait_for(state="visible")
         tooltip = page.locator("#askLaunch .ask-launch-label")
@@ -162,6 +169,26 @@ try:
                     assert not toggle.is_visible() and nav.is_visible()
                 links = nav.locator(":scope > a")
                 assert [x.strip() for x in links.all_inner_texts()] == labels, (theme, width, "labels")
+                for panel_id, (name, hrefs) in menus.items():
+                    panel = page.locator("#" + panel_id)
+                    button = nav.locator(f'[aria-controls="{panel_id}"]')
+                    assert panel.locator("a").evaluate_all("(els) => els.map(el => el.getAttribute('href'))") == hrefs, (theme, width, name)
+                    if width >= 1280:
+                        # Desktop: a menu that opens on click, stays on screen and gives focus back on Escape.
+                        assert button.inner_text().strip() == name and not panel.is_visible(), (theme, width, name)
+                        assert button.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), (theme, width, name, "clipped menu button")
+                        button.click()
+                        assert panel.is_visible() and button.get_attribute("aria-expanded") == "true"
+                    else:
+                        assert not button.is_visible() and panel.is_visible(), (theme, width, name)
+                    for item in panel.locator("a").all():
+                        b = item.bounding_box()
+                        assert b["x"] >= 0 and b["x"] + b["width"] <= width + 1 and b["height"] >= 44, (theme, width, name, b)
+                        assert item.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), (theme, width, name, "clipped link")
+                    if width >= 1280:
+                        page.keyboard.press("Escape")
+                        page.wait_for_function("id => getComputedStyle(document.getElementById(id)).visibility === 'hidden'", arg=panel_id)
+                        assert button.evaluate("(el) => el === document.activeElement") and button.get_attribute("aria-expanded") == "false"
                 assert page.locator("#askNav").evaluate("(el) => parseFloat(getComputedStyle(el).paddingInlineStart) >= 12"), (theme, width, "agent CTA padding")
                 for item in nav.locator(":scope > a, :scope > .res").all():
                     b = item.bounding_box()
@@ -384,7 +411,7 @@ try:
                         }""", section_selectors)
                     if view == "detailed":
                         story = page.locator(".fs-story")
-                        assert story.get_by_role("heading", level=1).inner_text() == "Ankit Parekh"
+                        assert story.get_by_role("heading", level=1).inner_text() == "Hi, I am Ankit Parekh"
                         assert story.locator(".fs-ch").count() == 7, (theme, width, "story chapters")
                         # The stats row renders with the hero, never behind a scroll reveal.
                         stats = story.locator(".profile-impact")
@@ -457,7 +484,7 @@ try:
                 assert stack.locator(".tech-domain").count() == 6
                 assert stack.locator(".tech-domain-grid > li").count() == 42
                 assert stack.locator(".tech-engineering-title").inner_text() == "Engineering Stack"
-                assert page.locator("#stack .s-live").inner_text() == "Available now"
+                assert page.locator("#stack .s-live").inner_text() == "Available immediately"
                 assert page.locator("#stack .ways > li").count() == 5
                 expected_cols = 4 if stack.bounding_box()["width"] >= 490 else 2
                 for skill_grid in stack.locator(".tech-ai-grid, .tech-domain-grid").all():
@@ -773,7 +800,7 @@ try:
                         for link in links.all():
                             bounds = link.bounding_box()
                             assert bounds and bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= width + 1
-                        if width == 1440:
+                        if width == 1440 and route_path != "/":
                             links.first.hover()
                             page.wait_for_function("document.querySelector('header .orbit-nav').style.getPropertyValue('--orbit-opacity') === '1'")
                             first = float(nav.evaluate("(el) => parseFloat(el.style.getPropertyValue('--orbit-x'))"))
@@ -819,12 +846,12 @@ try:
         menu.locator('button[data-language="de"]').click()
         page.wait_for_function("document.documentElement.lang === 'de'")
         assert page.url == origin + "/"
-        assert page.locator('#siteNav a[href="#work"]').text_content().strip() == "Berufserfahrung"
+        assert page.locator('#siteNav a[href="#work"]').evaluate("(el) => [...el.childNodes].find(n => n.nodeType === 3).nodeValue").strip() == "Berufserfahrung"
         page.locator(".recruiter-language").click()
         menu.locator('button[data-language="en"]').click()
         page.wait_for_function("document.documentElement.lang === 'en'")
         assert page.url == origin + "/"
-        assert page.locator('#siteNav a[href="#work"]').text_content().strip() == "Experience"
+        assert page.locator('#siteNav a[href="#work"]').evaluate("(el) => [...el.childNodes].find(n => n.nodeType === 3).nodeValue").strip() == "Experience"
         page.evaluate("Object.defineProperty(window,'Translator',{configurable:true,value:undefined})")
         page.locator(".recruiter-language").click()
         menu.locator('button[data-language="de"]').click()

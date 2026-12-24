@@ -40,7 +40,7 @@
     { id: 'arrival', label: 'Arrival', html: `
       <div class="fs-copy">
         <p class="fs-kicker"><b>01</b>Arrival</p>
-        <div class="fs-name" role="heading" aria-level="1">Ankit Parekh</div>
+        <div class="fs-name" role="heading" aria-level="1">Hi, I am Ankit Parekh</div>
         <h2 class="fs-title fs-hero-title">I go where <em>the problem is.</em></h2>
         <p class="fs-lede">14+ years of experience across enterprise architecture, customer engagement and production AI.</p>
         <p class="fs-meta">${STATUS}</p>
@@ -52,7 +52,7 @@
       </div>
       <div class="fs-visual" aria-hidden="true">
         <div class="fs-ticket">
-          <p class="fs-ticket-head"><span>Field assignment</span><span>Principal Forward-Deployed Engineer</span></p>
+          <p class="fs-ticket-head"><span>Last assignment</span><span>Principal Forward-Deployed Engineer</span></p>
           <div class="fs-ticket-ends">
             <p><small>From</small><strong>Mumbai</strong><span>Open to relocation · Remote</span></p>
             <p><small>To</small><strong>The client</strong><span>Bluemeteor · US-based company</span></p>
@@ -98,7 +98,7 @@
         <div class="fs-zoom" data-s="1">
           <p class="fs-zoom-tag">${icon('i-table', 16)}Multi-minute UI freeze · AG Grid Enterprise</p>
           <div class="fs-zoom-body">
-            <div class="fs-counter"><span class="fs-num" data-from="551" data-to="40" data-start="~551">40</span><small>lookup calls<br>per screen</small></div>
+            <div class="fs-counter"><span class="fs-num" data-from="551" data-to="40" data-start="~551"><span>40</span></span><small>lookup calls<br>per screen</small></div>
             <div class="fs-rows" data-s="2">
               ${Array.from({ length: 12 }, (_, i) => `<i class="${i >= 4 && i <= 7 ? 'in' : ''}" style="--i:${i}"><b></b></i>`).join('')}
               <span class="fs-window"></span>
@@ -158,7 +158,7 @@
           </svg>
           <p class="fs-hub-label">${icon('i-bot', 22)}</p>
           <div class="fs-count-card">
-            <span class="fs-num" data-from="1" data-to="11" data-start="1">11</span>
+            <span class="fs-num" data-from="1" data-to="11" data-start="1"><span>11</span></span>
             <small>customer organizations<br>live in production</small>
           </div>
         </div>
@@ -319,17 +319,18 @@
     if (i === 2) count(ch.querySelector('.fs-num'), step >= 2);
     if (i === 4) count(ch.querySelector('.fs-num'), step >= 2);
   }
+  // The final number stays in the page; the moving digits are drawn in CSS, so they are never read out.
   function count(el, go) {
     if (!el || counted.has(el)) return;
-    if (!go) { el.textContent = el.dataset.start; return; }
+    if (!go) { el.dataset.now = el.dataset.start; return; }
     counted.add(el);
     const from = +el.dataset.from, to = +el.dataset.to;
-    if (mode === 'static') { el.textContent = to; return; }
+    if (mode === 'static') { delete el.dataset.now; return; }
     const start = performance.now(), dur = 1500;
     const tick = now => {
       const k = easeOut(clamp((now - start) / dur));
-      el.textContent = Math.round(from + (to - from) * k);
-      if (k < 1) requestAnimationFrame(tick);
+      if (k < 1) { el.dataset.now = Math.round(from + (to - from) * k); requestAnimationFrame(tick); }
+      else delete el.dataset.now;
     };
     requestAnimationFrame(tick);
   }

@@ -1,0 +1,43 @@
+/* The AP badge wears the colours of the current view, and flips with the theme:
+   a deep tile in light, a bright tile in dark. */
+.site-brand .brand-mark { --bm-1:var(--btn-1); --bm-2:var(--btn-2); --bm-ink:var(--on-btn,#fff); --bm-dot:#67e8f9 }
+:root[data-theme="dark"] .site-brand .brand-mark { --bm-1:#c7c2ff; --bm-2:#a78bfa; --bm-ink:#17123a; --bm-dot:#4f46e5 }
+:root[data-profile-view="detailed"][data-theme="light"] .site-brand .brand-mark { --bm-2:#7d3417; --bm-dot:#f3c9a5 }
+:root[data-profile-view="detailed"][data-theme="dark"] .site-brand .brand-mark { --bm-1:#f3bd98; --bm-2:#e08f62; --bm-ink:#2a1207; --bm-dot:#1f6b58 }
+:root[data-profile-view="cozy"][data-theme="light"] .site-brand .brand-mark { --bm-1:#6833e7; --bm-2:#c02a86; --bm-dot:#ffd166 }
+:root[data-profile-view="cozy"][data-theme="dark"] .site-brand .brand-mark { --bm-1:#b49aff; --bm-2:#fe61a8; --bm-ink:#1c0f2e; --bm-dot:#15131c }
+:root[data-profile-view="minimalist"][data-theme="light"] .site-brand .brand-mark { --bm-2:color-mix(in srgb,var(--btn-1) 72%,#000); --bm-dot:#7fe3f7 }
+:root[data-profile-view="minimalist"][data-theme="dark"] .site-brand .brand-mark { --bm-1:var(--link); --bm-2:var(--spark-2); --bm-ink:#04151c; --bm-dot:#04151c }
+:root[data-palette]:not([data-palette="aurora"])[data-theme] .site-brand .brand-mark { --bm-1:var(--btn-1); --bm-2:var(--btn-2); --bm-ink:var(--on-btn,#fff); --bm-dot:var(--spark-1) }
+:root[data-theme] .site-brand .brand-mark { background:linear-gradient(135deg,var(--bm-1),var(--bm-2)); color:var(--bm-ink) }
+:root[data-theme] .site-brand .brand-mark span { background:var(--bm-dot) }
+
+/* ---------- Header menus (js/header-menus.js) ---------- */
+[data-header] header.top nav::before, [data-header] header.top nav > *::before { display:none!important }
+[data-header] .hv-chev { flex:none; transition:transform .25s }
+[data-header] [aria-expanded="true"] > .hv-chev { transform:rotate(180deg) }
+[data-header] .hv-btn { font:inherit; color:var(--ink); cursor:pointer }
+[data-header] header.top nav .hv-panel a { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:center; column-gap:12px; padding:9px 12px 9px 9px; border-radius:12px; font-weight:600; line-height:1.3; color:var(--ink); text-decoration:none; transition:background-color .2s }
+[data-header] header.top nav .hv-panel a > svg { box-sizing:border-box; display:block!important; grid-row:1 / span 2; width:36px; height:36px; padding:9px; border-radius:10px; color:var(--link); background:color-mix(in srgb,var(--link) 12%,transparent) }
+[data-header] header.top nav .hv-panel a > :not(svg) { grid-column:2 }
+[data-header] header.top nav .hv-panel .hv-note { font:400 13px/1.35 var(--text); color:var(--body) }
+[data-header] header.top nav .hv-panel a:is(:hover,[aria-current]) { background:color-mix(in srgb,var(--link) 10%,transparent) }
+[data-header] header.top nav :is(a,button):focus-visible { outline:2px solid var(--link); outline-offset:2px }
+@media (min-width:1280px) {
+  [data-header] header.top.nav-ready nav .oss-nav-short { display:none }
+  [data-header] .hv-btn { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border:0; border-radius:10px; background:none; font-size:15px }
+  [data-header] .hv-btn:is(:hover,[aria-expanded="true"]), [data-header] .has-current > .hv-btn { color:var(--link); background:color-mix(in srgb,var(--link) 10%,transparent) }
+  [data-header] .hv-panel { position:absolute; top:calc(100% + 12px); visibility:hidden; opacity:0; transform:translateY(-6px); border:1px solid var(--line); border-radius:18px; background:var(--sheet); box-shadow:0 22px 50px -18px color-mix(in srgb,var(--ink) 40%,transparent); transition:opacity .18s,transform .18s,visibility 0s .18s }
+  [data-header] .hv-panel.is-open { visibility:visible; opacity:1; transform:none; transition-delay:0s }
+
+  [data-header] .hv-group { position:relative }
+  [data-header] .hv-panel { left:0; display:grid; gap:2px; width:300px; padding:8px }
+}
+@media (max-width:1279px) {
+  [data-header] .hv-btn { display:none }
+  [data-header] .hv-chev { display:none }
+  [data-header] header.top nav .hv-panel a { min-height:44px }
+  [data-header] .hv-group { display:grid; padding-bottom:6px; margin-bottom:6px; border-bottom:1px solid var(--line) }
+  [data-header] header.top nav > a[href="#contact"] { padding-left:18px; gap:21px; font-weight:600 }
+}
+@media (prefers-reduced-motion:reduce) { [data-header] :is(.hv-panel,.hv-chev) { transition:none } }

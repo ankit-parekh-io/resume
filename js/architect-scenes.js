@@ -18,8 +18,9 @@
     const name = $('.profile-intro-copy .profile-name');
     if (!name) return;
     const words = `Hi, I am ${text(name)}`;
-    const hi = make('div', 'asc-hi', `<span class="asc-sr">${safe(words)}</span><span aria-hidden="true" class="asc-words">${words.split(' ').map((w, i) => `<span style="--n:${i}">${safe(w)}</span>`).join(' ')}</span> <span class="asc-hand" aria-hidden="true"><i>👋</i><i>👍</i></span>`);
+    const hi = make('div', 'asc-hi', `<span aria-hidden="true" class="asc-words">${words.split(' ').map((w, i) => `<span style="--n:${i}">${safe(w)}</span>`).join(' ')}</span> <span class="asc-hand" aria-hidden="true"><i></i><i></i></span>`);
     hi.setAttribute('role', 'heading');
+    hi.setAttribute('aria-label', words);
     hi.setAttribute('aria-level', '1');
     name.after(hi);
     setTimeout(() => hi.classList.add('is-done'), 2400); // the arrival wave plays once
