@@ -40,13 +40,17 @@
 .de-header .recruiter-tools{order:0}
 
 /* Preserve existing navigation labels: reduce spacing, not content. */
-@media(min-width:1280px) and (max-width:1450px){
+@media(min-width:1280px){
   header.top.nav-ready > .wrap{gap:8px;padding-inline:12px}
   header.top.nav-ready > .wrap > nav{gap:7px}
   header.top.nav-ready nav>a:not(.ask-nav),header.top.nav-ready .res-btn{padding-inline:7px;font-size:14px}
   header.top.nav-ready nav>a.ask-nav{font-size:14px}
   header.top.nav-ready .recruiter-search span,header.top.nav-ready .recruiter-search kbd{display:none}
   header.top.nav-ready .recruiter-search{min-width:40px;padding-inline:8px}
+}
+/* "Ask my agent" joins the bar once the assistant answers; leave room for it beside the name. */
+@media(min-width:1280px) and (max-width:1399px){
+  header.top.nav-ready nav .nav-link-icon{display:none}
 }
 
 /* Language selector is independent of page layout and theme. */
