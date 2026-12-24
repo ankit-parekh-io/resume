@@ -8,11 +8,11 @@ window.CODING_DATA = {
       name: 'LeetCode',
       short: 'LeetCode',
       profile: 'https://leetcode.com/u/ankit77parekh/',
-      solved: 787,
+      solved: 1028,
       metrics: [
-        { label: 'Solved', value: '787' }
+        { label: 'Solved', value: '1028' }
       ],
-      difficulty: { easy: 284, medium: 327, hard: 176 },
+      difficulty: { easy: 334, medium: 377, hard: 317 },
       items: []
     },
     {
@@ -20,11 +20,11 @@ window.CODING_DATA = {
       name: 'HackerRank',
       short: 'HackerRank',
       profile: 'https://www.hackerrank.com/profile/ankit77parekh',
-      solved: 202,
+      solved: 253,
       metrics: [
         { label: 'Problem Solving', value: '3★' },
-        { label: 'Solved', value: '202' },
-        { label: 'Points', value: '8557.06' }
+        { label: 'Solved', value: '253' },
+        { label: 'Points', value: '11336.65' }
       ],
       stars: [
         { skill: 'Problem Solving', stars: 3 }
@@ -38,9 +38,9 @@ window.CODING_DATA = {
       name: 'GeeksforGeeks',
       short: 'GfG',
       profile: 'https://www.geeksforgeeks.org/profile/ankit77parekh',
-      solved: 286,
+      solved: 304,
       metrics: [
-        { label: 'Solved', value: '286' }
+        { label: 'Solved', value: '304' }
       ],
       items: []
     }
