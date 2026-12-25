@@ -8,11 +8,11 @@ window.CODING_DATA = {
       name: 'LeetCode',
       short: 'LeetCode',
       profile: 'https://leetcode.com/u/ankit77parekh/',
-      solved: 1409,
+      solved: 1434,
       metrics: [
-        { label: 'Solved', value: '1409' }
+        { label: 'Solved', value: '1434' }
       ],
-      difficulty: { easy: 475, medium: 512, hard: 422 },
+      difficulty: { easy: 500, medium: 512, hard: 422 },
       items: []
     },
     {
@@ -38,9 +38,9 @@ window.CODING_DATA = {
       name: 'GeeksforGeeks',
       short: 'GfG',
       profile: 'https://www.geeksforgeeks.org/profile/ankit77parekh',
-      solved: 603,
+      solved: 620,
       metrics: [
-        { label: 'Solved', value: '603' }
+        { label: 'Solved', value: '620' }
       ],
       items: []
     }
