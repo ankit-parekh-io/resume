@@ -75,7 +75,7 @@ SECTIONS = [
 ]),
 ("SELECTED OPEN-SOURCE PROJECTS", [
 ("role", "ReboundOps  |  Local-first Career & Job-search Platform"),
-("meta", "Angular, TypeScript, Node.js, Playwright  |  github.com/jobs-universe/rebound-ops"),
+("meta", "Angular, TypeScript, Node.js, Playwright  |  https://rebound-ops.org/"),
 ("bullet", "Created an open-source local-first platform for role evaluation, application preparation, tracking and privacy-conscious AI-assisted workflows."),
 ]),
 ("EDUCATION", [
@@ -113,7 +113,20 @@ def word_resume():
         doc.add_paragraph(heading,'FDESection')
         for kind,value in rows:
             style={'role':'FDERole','meta':'FDEMeta','body':'Normal','bullet':'Normal'}[kind]
-            p=doc.add_paragraph(value,style)
+            url = 'https://rebound-ops.org/'
+            if value.endswith(url):
+                from docx.oxml import OxmlElement
+                from docx.oxml.ns import qn
+                from docx.opc.constants import RELATIONSHIP_TYPE as RT
+                p = doc.add_paragraph(value[:-len(url)], style)
+                link = OxmlElement('w:hyperlink')
+                link.set(qn('r:id'), p.part.relate_to(url, RT.HYPERLINK, is_external=True))
+                run = p.add_run(url)
+                run.underline = True
+                link.append(run._r)
+                p._p.append(link)
+            else:
+                p=doc.add_paragraph(value,style)
             if kind=='bullet':
                 p.style='List Bullet'
                 p.paragraph_format.left_indent=Inches(.17)
@@ -146,6 +159,8 @@ def pdf_resume():
         for kind,value in rows:
             key={'role':'FRole','meta':'FMeta','body':'FBody','bullet':'FBullet'}[kind]
             text=('&#8226; ' if kind=='bullet' else '')+escape(value)
+            url = 'https://rebound-ops.org/'
+            text = text.replace(url, f'<link href="{url}"><u>{url}</u></link>')
             flow.append(Paragraph(text,st[key]))
     pdf=SimpleDocTemplate(str(ROOT/'AnkitParekh_Resume.pdf'),pagesize=A4,
         leftMargin=46,rightMargin=46,topMargin=41,bottomMargin=41,

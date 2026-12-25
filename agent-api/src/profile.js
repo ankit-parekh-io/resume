@@ -52,7 +52,7 @@ Evidence label: employer work (private; ask for a walkthrough). User-reported us
 - Built data-dense enterprise forms, tables and workflows with strict validation and state handling.
 
 ## Open-source projects (evidence label: public repo, plus live demo where a demo link is given)
-- ReboundOps: privacy-first, local-first job-search workspace that keeps applicant data local and produces application drafts from facts the user has verified. Local developer preview, not a hosted SaaS. Repo https://github.com/jobs-universe/rebound-ops. Site https://rebound-ops.org/
+- ReboundOps: privacy-first, local-first job-search workspace that keeps applicant data local and produces application drafts from facts the user has verified. Local developer preview, not a hosted SaaS. Repo https://github.com/ops-universe-hq/rebound-ops. Site https://rebound-ops.org/
 - Job Search Assistant: macOS workspace for AI-assisted job discovery, ranking, application preparation, approvals and pipeline tracking in one UI. Apple Silicon source build, no verified packaged installer yet. Repo https://github.com/jobs-universe/job-search-assistant
 - FDE Nexus: Open-source interactive guide to forward-deployed engineering, including customer scenarios, labs and assessments. Repo https://github.com/ankit-parekh-io/fde-nexus
 - ContributorOps: contribution workflow for finding worthwhile issues, preparing reviewable pull requests and documenting what was shipped. Includes a merged pull request to floating-ui: https://github.com/floating-ui/floating-ui/pull/3494. Repo https://github.com/ankit-parekh-io/contributor-ops
