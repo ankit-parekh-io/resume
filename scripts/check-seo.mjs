@@ -79,3 +79,14 @@ for (const [file, content] of [['index.html', home], ['resume generator', resume
 }
 assert.equal((home.match(/class="d-tab"/g) || []).length, (home.match(/class="d-pane"/g) || []).length, 'sector tabs and panels must match');
 console.log('PASS corrected career facts across portfolio, resume generator and assistant source');
+
+const reboundSite = 'https://rebound-ops.org/';
+const reboundSource = 'https://github.com/ops-universe-hq/rebound-ops';
+for (const [file, text] of [['home', home], ['projects', projects], ['resume', resumeSource], ['agent', agentProfile]]) {
+  assert.ok(text.includes(reboundSite), file + ': missing ReboundOps website');
+  for (const [, owner] of text.matchAll(/github\.com\/([^/\s]+)\/rebound-ops\b/gi)) {
+    assert.equal(owner, 'ops-universe-hq', file + ': outdated ReboundOps repository');
+  }
+}
+assert.ok(projects.includes('href="' + reboundSource + '"'), 'missing ReboundOps source link');
+console.log('PASS ReboundOps website and source links');
