@@ -72,7 +72,6 @@ These repositories provide public examples of my engineering approach. They are 
 | Project | Engineering focus |
 | --- | --- |
 | [FDE Nexus](https://github.com/ankit-parekh-io/fde-nexus) | Interactive field guide with customer scenarios, labs and assessment tools. |
-| [Frontend AI Patterns](https://github.com/learning-train/frontend-ai-patterns) | Reusable contracts for streaming AI, citations, tools, approvals, recovery and guardrails. |
 
 ### Applied AI products and developer workflows
 
