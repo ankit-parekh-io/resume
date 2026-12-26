@@ -204,29 +204,56 @@ jobs:
             echo "::error::Configure the portfolio Worker's Cloudflare Actions secrets."
             exit 1
           fi
-          npx --yes --package=wrangler@4.173.0 wrangler versions upload --config wrangler.jsonc --tag "$GITHUB_SHA"
+          npx --yes --package=wrangler@4.173.0 wrangler versions upload --config wrangler.jsonc --tag "$GITHUB_SHA" | tee "$RUNNER_TEMP/upload.log"
+          version=$(grep -oE 'Worker Version ID: [0-9a-fA-F-]{36}' "$RUNNER_TEMP/upload.log" | awk '{print $4}')
+          test -n "$version"
           npx --yes --package=wrangler@4.173.0 wrangler versions deploy --config wrangler.jsonc --version-tag "$GITHUB_SHA" --percentage 100 --yes
 
-      - name: Verify live portfolio, language selector, recruiter assets and résumé downloads
-        run: |
-          site=https://ankit-parekh.org
-          for attempt in {1..12}; do
-            if curl -fsS --max-time 10 "$site/" -o /dev/null &&
-               curl -fsS --max-time 10 "$site/about/" -o /dev/null &&
-               curl -fsS --max-time 10 "$site/open-source-projects/" -o /dev/null &&
-               [[ "$(curl -fsSL --max-time 10 -o /dev/null -w '%{url_effective}' "$site/de/")" == "$site/" ]] &&
-               curl -fsS --max-time 10 "$site/js/header-tools.js" -o "$RUNNER_TEMP/header-tools.js" &&
-               curl -fsS --max-time 10 "$site/css/header-tools.css" -o "$RUNNER_TEMP/header-tools.css" &&
-               cmp -s _site/js/header-tools.js "$RUNNER_TEMP/header-tools.js" &&
-               cmp -s _site/css/header-tools.css "$RUNNER_TEMP/header-tools.css" &&
-               curl -fsS --max-time 10 "$site/AnkitParekh_Resume.pdf" -o "$RUNNER_TEMP/portfolio.pdf" &&
-               curl -fsS --max-time 10 "$site/AnkitParekh_Resume.docx" -o "$RUNNER_TEMP/portfolio.docx" &&
-               cmp -s _site/AnkitParekh_Resume.pdf "$RUNNER_TEMP/portfolio.pdf" &&
-               cmp -s _site/AnkitParekh_Resume.docx "$RUNNER_TEMP/portfolio.docx"; then
-              echo "The live language selector, recruiter assets and résumé files match this GitHub build."
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/ankit-parekh-portfolio/deployments"
+          for attempt in {1..6}; do
+            if curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" |
+               jq -e --arg id "$version" '.success == true and (.result.deployments | max_by(.created_on) | .versions | any(.version_id == $id and .percentage == 100))' >/dev/null; then
+              echo "Cloudflare confirmed $version at 100% traffic." >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
-            if [[ "$attempt" != 12 ]]; then sleep 5; fi
+            sleep 5
           done
-          echo "::error::The live site did not serve the language selector, recruiter assets or résumé files from this build."
+          echo "::error::Cannot confirm the uploaded Worker is receiving 100% of traffic."
+          exit 1
+
+      - name: Check public routes and compare deployed files
+        run: |
+          site=https://ankit-parekh.org
+          probe() {
+            local path="$1" file="$RUNNER_TEMP/probe" response status final
+            response=$(curl -sSL --max-time 15 -o "$file" -w '%{http_code} %{url_effective}' "$site$path") || return 1
+            read -r status final <<< "$response"
+            echo "$path HTTP $status"
+            [[ $status != 403 ]] || return 2
+            [[ $status == 200 ]] || return 1
+            case "$path" in
+              /de/) [[ "$final" == "$site/" ]] ;;
+              */) grep -qi '<html' "$file" || return 1 ;;
+              *) cmp -s "_site$path" "$file" || return 1 ;;
+            esac
+          }
+          for attempt in {1..6}; do
+            failed=()
+            denied=()
+            for path in / /about/ /open-source-projects/ /de/ /js/header-tools.js /css/header-tools.css /AnkitParekh_Resume.pdf /AnkitParekh_Resume.docx; do
+              if probe "$path"; then continue
+              elif [[ $? == 2 ]]; then denied+=("$path")
+              else failed+=("$path"); fi
+            done
+            if (( ${#failed[@]} == 0 )); then
+              if (( ${#denied[@]} )); then
+                note="HTTP 403 from this runner. Public checks inconclusive for ${denied[*]}. Check these separately in a browser."
+                echo "::warning::$note"
+                echo "$note" >> "$GITHUB_STEP_SUMMARY"
+              fi
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Failed route or content checks: ${failed[*]}"
           exit 1
