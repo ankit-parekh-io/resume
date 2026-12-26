@@ -87,7 +87,6 @@ These repositories provide public examples of my engineering approach. They are 
 | Project | Engineering focus |
 | --- | --- |
 | [Zero to FDE](https://github.com/learning-train/forward-deployed-engineering-from-scratch) | Practical Forward-Deployed Engineering curriculum with customer scenarios, field drills and capstone projects. |
-| [Agentic Engineering Playbook](https://github.com/learning-train/Agentic-Engineering-Playbook) | Project-based learning for model gateways, RAG, orchestration, MCP, agentic UI and browser automation. |
 
 [Explore the complete project showcase →](https://ankit-parekh.org/open-source-projects/)
 
