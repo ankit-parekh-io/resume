@@ -82,12 +82,6 @@ These repositories provide public examples of my engineering approach. They are 
 | [ReboundOps](https://rebound-ops.org/) | Privacy-first job-search workspace and fact-grounded application preparation. |
 | [Job Search Assistant](https://github.com/jobs-universe/job-search-assistant) | macOS interface for AI-assisted discovery, ranking, preparation, approvals and tracking. |
 
-### Engineering education and community
-
-| Project | Engineering focus |
-| --- | --- |
-| [Zero to FDE](https://github.com/learning-train/forward-deployed-engineering-from-scratch) | Practical Forward-Deployed Engineering curriculum with customer scenarios, field drills and capstone projects. |
-
 [Explore the complete project showcase →](https://ankit-parekh.org/open-source-projects/)
 
 ## Engineering principles

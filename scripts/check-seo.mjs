@@ -66,7 +66,7 @@ for (const html of [home, projects]) {
   assert.equal((html.match(/data-site-theme type="button"/g)||[]).length, 1);
   assert.ok(html.includes('<span class="brand-mark" aria-hidden="true">AP<span></span></span>'));
 }
-assert.equal((projects.match(/<article class="project"/g) || []).length, 6, 'all 6 projects must remain');
+assert.equal((projects.match(/<article class="project"/g) || []).length, 5, 'all 5 projects must remain');
 console.log('PASS sitemap, robots, social metadata, structured data, internal links and project gallery');
 
 // Keep the public profile and generated resume source aligned with the approved career corrections.
