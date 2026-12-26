@@ -85,7 +85,7 @@ body{margin:0;min-width:320px;background:var(--paper);color:var(--body);font:400
             <a class="btn primary" href="#problem">Explore the story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-arrow"/></svg></a>
             <a class="btn ghost" href="#reboundops">See the projects <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-down"/></svg></a>
           </div>
-          <p class="hero-note mono"><span class="dash" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-down"/></svg> A story in two builds</p>
+          <p class="hero-note mono"><span class="dash" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-down"/></svg> A story in three builds</p>
         </div>
 
         <div class="hero-art" aria-hidden="true">
@@ -273,13 +273,46 @@ body{margin:0;min-width:320px;background:var(--paper);color:var(--body);font:400
       </div>
     </section>
 
-    <!-- ACT 04: Shared values and an invitation to inspect the engineering. -->
+    <!-- ACT 04: FDE Nexus Arena -->
+    <section class="feature section-pad" id="arena-story" aria-labelledby="arena-title">
+      <div class="shell">
+        <span class="feature-number" aria-hidden="true">03</span>
+        <div class="feature-grid">
+          <div class="feature-copy reveal">
+            <div class="chapter-eyebrow mono"><span class="chapter-index">03</span>The practice / FDE Nexus Arena</div>
+            <h2 id="arena-title">Now, give people a place to <span class="highlight">practice.</span></h2>
+            <p class="feature-lead">The application is ready. Then comes the interview. “A customer says their workflow is broken. Where do you start?”</p>
+            <p>I could write down the advice to watch someone do the work before proposing a fix. But a reader needs a chance to make that call. So I turned the <a href="https://fde-nexus.ankit-parekh.dev/">FDE Nexus guide</a> into a campus you can explore.</p>
+            <p>In FDE Nexus Arena, Dex walks you through a short lesson, then hands the question back to you.</p>
+            <ul class="detail-list">
+              <li><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-check"/></svg></span><span><strong>Find your first lesson.</strong> Start at the Academy and follow the path through six campus zones.</span></li>
+              <li><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-check"/></svg></span><span><strong>Test your judgment.</strong> Work through 66 knowledge checks across 37 levels.</span></li>
+              <li><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-check"/></svg></span><span><strong>Come back tomorrow.</strong> Earn stars and pick up where you left off in the same browser.</span></li>
+            </ul>
+            <ul class="stack" aria-label="FDE Nexus Arena technology stack">
+              <li>TypeScript</li><li>Three.js</li><li>Lit</li><li>Vite</li>
+            </ul>
+            <div class="feature-actions">
+              <a class="btn primary" href="https://fde-nexus-arena.ankit-parekh.dev/" target="_blank" rel="noopener noreferrer">Play Arena <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-out"/></svg></a>
+              <a class="btn" href="https://github.com/ankit-parekh-io/fde-nexus-arena" target="_blank" rel="noopener noreferrer">View source <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-out"/></svg></a>
+            </div>
+          </div>
+          <figure class="assistant-scene reveal" data-delay="1">
+            <div class="assistant-art"><img src="../assets/fde-campus.webp" loading="lazy" decoding="async" alt="A path connects the Academy to lesson markers on the 3D campus"></div>
+            <div class="assistant-art" style="margin-top:1rem"><img src="../assets/arena-lesson.webp" loading="lazy" decoding="async" alt="Dex explains the five skills assessed in a forward-deployed engineering interview"></div>
+            <figcaption>From the campus map to a lesson with Dex</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 05: Shared values and an invitation to inspect the engineering. -->
     <section class="principles section-pad" id="principles" aria-labelledby="principles-title">
       <div class="shell">
         <div class="principles-header reveal">
           <div>
-            <div class="chapter-eyebrow mono"><span class="chapter-index">03</span>The thread connecting both projects</div>
-            <h2 class="display-heading" id="principles-title">Two projects. <em>One philosophy.</em></h2>
+            <div class="chapter-eyebrow mono"><span class="chapter-index">04</span>The thread connecting all three projects</div>
+            <h2 class="display-heading" id="principles-title">Three projects. <em>One philosophy.</em></h2>
           </div>
           <p>Different technologies and different interfaces. The same design instincts keep showing up.</p>
         </div>
@@ -287,12 +320,12 @@ body{margin:0;min-width:320px;background:var(--paper);color:var(--body);font:400
           <article class="principle reveal">
             <div class="principle-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-lock"/></svg></div>
             <h3>Own your workspace</h3>
-            <p>Keep your job-search records in a workspace you control. Any external provider interaction should be deliberate.</p>
+            <p>Job-search records stay in your workspace. Arena saves your progress in your browser.</p>
           </article>
           <article class="principle reveal" data-delay="1">
             <div class="principle-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-eye"/></svg></div>
             <h3>See the reasoning</h3>
-            <p>A recommendation or draft is more useful when its inputs, evidence, and limitations are visible.</p>
+            <p>A fit score needs evidence. A lesson needs an explanation. In both cases, you should be able to ask why.</p>
           </article>
           <article class="principle reveal" data-delay="2">
             <div class="principle-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-shield"/></svg></div>
@@ -305,7 +338,7 @@ body{margin:0;min-width:320px;background:var(--paper);color:var(--body);font:400
 
 <section class="oss-showcase section-pad" id="featured" aria-labelledby="featured-title">
       <div class="shell">
-        <p class="oss-chapter mono"><span>04</span> Beyond the first two builds</p>
+        <p class="oss-chapter mono"><span>05</span> Explore the full collection</p>
         <div class="section-head">
           <div><p class="eyebrow">Selected projects</p><h2 id="featured-title">The ideas kept evolving.</h2></div>
           <p>What began with two job-search projects became a wider engineering practice: enterprise agent workspaces, AI evaluation, developer tooling, and ways to teach what I learn. Every project links to verifiable work and its limitations.</p>
@@ -344,9 +377,9 @@ body{margin:0;min-width:320px;background:var(--paper);color:var(--body);font:400
    <div class="project-top"><span class="category">Engineering education</span><span class="status">Playable in browser</span></div>
    <h3>FDE Nexus Arena</h3><p class="project-summary">Explore a 3D campus with Dex, solve field engineering challenges and unlock 37 levels across six zones.</p>
    <div class="tech" aria-label="Technologies and topics"><span>TypeScript</span><span>Three.js</span><span>Lit</span><span>Vite</span></div>
-   <p class="project-proof">Start at the Academy and answer Dex’s questions to earn stars and unlock your next lesson.</p>
+   <p class="project-proof"><strong>Try it.</strong> Start at the Academy and answer Dex’s questions to unlock your next lesson.</p>
    <div class="project-links"><a href="https://fde-nexus-arena.ankit-parekh.dev/" target="_blank" rel="noopener noreferrer">Play Arena <span aria-hidden="true">↗</span></a><a href="https://github.com/ankit-parekh-io/fde-nexus-arena" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a></div>
-   <details class="project-details"><summary>Engineering decisions &amp; limitations</summary><p>The game saves progress in your browser. Switching devices or clearing site data can leave you without your saved progress.</p></details>
+   <details class="project-details"><summary>Engineering decisions &amp; limitations</summary><p><strong>Design decision.</strong> Browser storage lets players resume without an account. Switching devices or clearing site data can leave you without your saved progress.</p></details>
   </div>
  </article>
 <article class="project" id="contributorops" data-categories="tools">
@@ -364,7 +397,7 @@ body{margin:0;min-width:320px;background:var(--paper);color:var(--body);font:400
   </div>
  </article>
 <article class="project" id="rebound-ops" data-categories="tools">
-  <div class="project-media project-diagram"><div class="diagram-title">ReboundOps / workflow</div><div class="diagram-flow" aria-label="Discover, Assess fit, Prepare, Track"><span>Discover</span><span>Assess fit</span><span>Prepare</span><span>Track</span></div><span class="media-caption">Workflow diagram · no product screenshot claimed</span></div>
+  <div class="project-media"><img src="../assets/rebound-fit.webp" loading="lazy" decoding="async" alt="ReboundOps compares a fictional platform engineering role against a sample profile"><span class="media-caption">Job-fit demo · sample data</span></div>
   <div class="project-body">
    <div class="project-top"><span class="category">Developer products</span><span class="status">Published pre-release</span></div>
    <h3>ReboundOps</h3><p class="project-summary">A privacy-first job-search workspace that keeps applicant data local and produces application drafts from facts the user has verified.</p>
@@ -407,7 +440,7 @@ body{margin:0;min-width:320px;background:var(--paper);color:var(--body);font:400
             <div class="group-title"><h3 id="learning-title">Engineering education &amp; community</h3><span class="line" aria-hidden="true"></span><p>Share the methods, not just the results</p></div>
             <div class="grid">
 <article class="project" id="study-ops" data-categories="learning tools">
-  <div class="project-media project-diagram"><div class="diagram-title">Study Ops / practice</div><div class="diagram-flow" aria-label="Filter, Solve, Compare"><span>Filter</span><span>Solve</span><span>Compare</span></div><span class="media-caption">Coding practice workflow</span></div>
+  <div class="project-media"><img src="../assets/study-solution.webp" loading="lazy" decoding="async" alt="Study Ops Two Sum solution with C++, Python and Java tabs"><span class="media-caption">Two Sum · C++ solution</span></div>
   <div class="project-body">
    <div class="project-top"><span class="category">Learning &amp; labs</span><span class="status">Live website</span></div>
    <h3>Study Ops</h3><p class="project-summary">Filter coding problems by topic, difficulty and language, then compare worked solutions.</p>
@@ -433,6 +466,7 @@ body{margin:0;min-width:320px;background:var(--paper);color:var(--body);font:400
         <div class="close-cta reveal" data-delay="1">
           <a class="btn primary" href="https://rebound-ops.org/" target="_blank" rel="noopener noreferrer">ReboundOps <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-out"/></svg></a>
           <a class="btn secondary" href="https://github.com/jobs-universe/job-search-assistant" target="_blank" rel="noopener noreferrer">AI Job Search Assistant <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-out"/></svg></a>
+          <a class="btn secondary" href="https://fde-nexus-arena.ankit-parekh.dev/">FDE Nexus Arena <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-out"/></svg></a>
           <a class="btn secondary" href="#featured">All seven projects <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-down"/></svg></a>
           <a class="btn secondary" href="/">Back to the resume <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#oss-i-arrow"/></svg></a>
         </div>

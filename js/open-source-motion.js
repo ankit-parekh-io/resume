@@ -155,6 +155,7 @@
       { id: 'problem', label: 'The challenge' },
       { id: 'reboundops', label: 'ReboundOps' },
       { id: 'job-search-assistant', label: 'AI Job Search Assistant' },
+      { id: 'arena-story', label: 'FDE Nexus Arena' },
       { id: 'principles', label: 'Design principles' },
       { id: 'featured', label: 'Project gallery' },
       { id: 'close-title', label: 'Explore the source' }
