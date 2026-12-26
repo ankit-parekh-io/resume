@@ -71,7 +71,8 @@ These repositories provide public examples of my engineering approach. They are 
 
 | Project | Engineering focus |
 | --- | --- |
-| [FDE Nexus](https://github.com/ankit-parekh-io/fde-nexus) | Interactive field guide with customer scenarios, labs and assessment tools. |
+| [FDE Nexus](https://fde-nexus.ankit-parekh.dev/) · [Source](https://github.com/ankit-parekh-io/fde-nexus) | Practice forward-deployed engineering with customer scenarios, hands-on labs and mock interviews. |
+| [FDE Nexus Arena](https://fde-nexus-arena.ankit-parekh.dev/) · [Source](https://github.com/ankit-parekh-io/fde-nexus-arena) | Explore a 3D campus with Dex, solve field engineering challenges and unlock 37 levels across six zones. |
 
 ### Applied AI products and developer workflows
 

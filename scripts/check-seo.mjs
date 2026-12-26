@@ -66,7 +66,7 @@ for (const html of [home, projects]) {
   assert.equal((html.match(/data-site-theme type="button"/g)||[]).length, 1);
   assert.ok(html.includes('<span class="brand-mark" aria-hidden="true">AP<span></span></span>'));
 }
-assert.equal((projects.match(/<article class="project"/g) || []).length, 6, 'all 6 projects must remain');
+assert.equal((projects.match(/<article class="project"/g) || []).length, 7, 'all 7 projects must remain');
 console.log('PASS sitemap, robots, social metadata, structured data, internal links and project gallery');
 
 // Keep the public profile and generated resume source aligned with the approved career corrections.
@@ -95,4 +95,9 @@ for (const slug of ['career-ops', 'study-ops', 'contributor-ops']) {
   const site = 'https://' + slug + '.ankit-parekh.dev/';
   for (const page of [home, projects]) assert.ok(page.includes('href="' + site + '"'), site);
   assert.ok(projects.includes('href="https://github.com/ops-universe-hq/' + slug + '"'), slug);
+}
+
+for (const slug of ['fde-nexus', 'fde-nexus-arena']) {
+  for (const page of [home, projects]) assert.ok(page.includes('href="https://' + slug + '.ankit-parekh.dev/"'), slug);
+  assert.ok(projects.includes('href="https://github.com/ankit-parekh-io/' + slug + '"'), slug);
 }
