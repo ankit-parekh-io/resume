@@ -2082,7 +2082,7 @@ document.querySelectorAll('.d-wrap').forEach(w => {
 /* Preserve links to the former hash-based gallery while giving crawlers a real page. */
 (function () {
   'use strict';
-  var ids = new Set(["oss-top","opening-title","problem","problem-title","reboundops","rebound-title","bridge-title","job-search-assistant","assistant-title","arena-story","arena-title","principles","principles-title","featured","featured-title","filter-status","project-grids","flagship-title","contextops","fde-nexus","fde-nexus-arena","contributorops","career-ops","study-ops","rebound-ops","showcase-job-search-assistant","learning-title","close-title"]);
+  var ids = new Set(["oss-top","opening-title","problem","problem-title","reboundops","rebound-title","bridge-title","jobs-ops","jobs-ops-title","arena-story","arena-title","principles","principles-title","featured","featured-title","filter-status","project-grids","flagship-title","contextops","fde-nexus","fde-nexus-arena","contributorops","career-ops","study-ops","rebound-ops","showcase-jobs-ops","learning-title","close-title"]);
   function forwardOldLink() {
     var hash = decodeURIComponent(location.hash.slice(1));
     if (hash === 'open-source-projects' || ids.has(hash)) {
