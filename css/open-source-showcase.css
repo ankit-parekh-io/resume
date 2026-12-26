@@ -147,3 +147,43 @@
   .oss-showcase .project,.oss-showcase .project-media {break-inside:avoid}
   .oss-showcase .grid {grid-template-columns:1fr 1fr}
 }
+
+/* Instant prints, confined to the flagship collection. */
+@scope (.oss-showcase [aria-labelledby="flagship-title"]) {
+  :scope .grid { gap:48px 40px; padding:24px 9px 28px }
+  :scope .project {
+    --angle:-1.15deg;
+    --tape:#d6ccf6;
+    position:relative; overflow:visible; rotate:var(--angle);
+    border-radius:3px; border:1px solid var(--line);
+    box-shadow:0 2px 2px #11162c17,0 9px 16px -9px #15112d40,0 22px 32px -20px #0e123833;
+    transition:rotate .28s ease,translate .28s ease,box-shadow .28s ease;
+  }
+  :scope .project:nth-child(even) {--angle:1.1deg;--tape:#b9e3df}
+  :scope .project:nth-child(3),:scope .project:nth-child(6) {--angle:.8deg;--tape:#f6ddb0}
+  :scope .project:nth-child(4) {--angle:-.85deg;--tape:#d6ccf6}
+  :scope .project:nth-child(5) {--tape:#b9e3df}
+  :scope .project::after {
+    content:"";position:absolute;top:-13px;left:39%;width:22%;height:30px;
+    z-index:4;pointer-events:none;rotate:-5deg;opacity:.83;
+    background:repeating-linear-gradient(90deg,#fff2 0 1px,transparent 1px 4px),var(--tape);
+    clip-path:polygon(0 0,100% 0,98% 22%,100% 45%,98% 72%,100% 100%,0 100%,2% 78%,0 47%,2% 25%);
+  }
+  :scope .project:nth-child(even)::after {rotate:5deg}
+  :scope .project-media {
+    height:auto;display:block;margin:clamp(12px,1.4vw,19px);
+    margin-bottom:0;background:transparent;
+  }
+  :scope .project-media img {height:auto;aspect-ratio:1.85;object-fit:cover;border:1px solid #16153116}
+  :scope .media-caption {
+    position:static;display:block;text-align:center;max-width:none;
+    background:none;color:var(--body);padding:15px 0 17px;
+    font:italic 16px/1.35 Georgia,serif;border-bottom:1px solid var(--line);
+  }
+  :scope .project-body {padding-top:19px}
+  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+    :scope .project:is(:hover,:focus-within) {rotate:0deg;translate:0 -4px;z-index:5;box-shadow:0 22px 42px -16px #14133642}
+  }
+  @media(max-width:900px){:scope .project{rotate:0deg}:scope .grid{gap:38px 20px;padding-inline:0}}
+  @media(prefers-reduced-motion:reduce){:scope .project{transition:none}}
+}
