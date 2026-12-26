@@ -78,7 +78,8 @@ These repositories provide public examples of my engineering approach. They are 
 
 | Project | Engineering focus |
 | --- | --- |
-| [ContributorOps](https://github.com/ankit-parekh-io/contributor-ops) | Contribution discovery, reviewable pull requests and evidence of shipped work. |
+| [Study Ops](https://study-ops.ankit-parekh.dev/) · [Source](https://github.com/ops-universe-hq/study-ops) | Filter coding problems by topic, difficulty and language, then compare worked solutions. |
+| [ContributorOps](https://contributor-ops.ankit-parekh.dev/) · [Source](https://github.com/ops-universe-hq/contributor-ops) | Find open-source issues, plan changes and review the evidence behind a pull request. |
 | [ReboundOps](https://rebound-ops.org/) | Privacy-first job-search workspace and fact-grounded application preparation. |
 | [Job Search Assistant](https://github.com/jobs-universe/job-search-assistant) | macOS interface for AI-assisted discovery, ranking, preparation, approvals and tracking. |
 
