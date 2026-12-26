@@ -148,8 +148,8 @@
   .oss-showcase .grid {grid-template-columns:1fr 1fr}
 }
 
-/* Instant prints, confined to the flagship collection. */
-@scope (.oss-showcase [aria-labelledby="flagship-title"]) {
+/* Instant prints, shared across the flagship and learning collections. */
+@scope (.oss-showcase [data-project-group]) {
   :scope .grid { gap:48px 40px; padding:24px 9px 28px }
   :scope .project {
     --angle:-1.15deg;
