@@ -53,7 +53,7 @@ Evidence label: employer work (private; ask for a walkthrough). User-reported us
 
 ## Open-source projects (evidence label: public repo, plus live demo where a demo link is given)
 - ReboundOps: privacy-first, local-first job-search workspace that keeps applicant data local and produces application drafts from facts the user has verified. Local developer preview, not a hosted SaaS. Repo https://github.com/ops-universe-hq/rebound-ops. Site https://rebound-ops.org/
-- Job Search Assistant: macOS workspace for AI-assisted job discovery, ranking, application preparation, approvals and pipeline tracking in one UI. Apple Silicon source build, no verified packaged installer yet. Repo https://github.com/jobs-universe/job-search-assistant
+- Jobs Ops: Compare roles against your experience, review AI-assisted drafts and track applications in a local macOS workspace. Build from source. Site https://jobs-ops.ankit-parekh.dev/ Repo https://github.com/ops-universe-hq/jobs-ops
 - FDE Nexus: Practice forward-deployed engineering with customer scenarios, hands-on labs and mock interviews. Site https://fde-nexus.ankit-parekh.dev/ Repo https://github.com/ankit-parekh-io/fde-nexus
 - FDE Nexus Arena: Explore a 3D campus with Dex, solve field engineering challenges and unlock 37 levels across six zones. Site https://fde-nexus-arena.ankit-parekh.dev/ Repo https://github.com/ankit-parekh-io/fde-nexus-arena
 - Career Ops: Use a desktop setup wizard to connect an AI assistant and manage your job search on macOS or Windows without opening a terminal. Site https://career-ops.ankit-parekh.dev/ Repo https://github.com/ops-universe-hq/career-ops

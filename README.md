@@ -82,7 +82,7 @@ These repositories provide public examples of my engineering approach. They are 
 | [Study Ops](https://study-ops.ankit-parekh.dev/) · [Source](https://github.com/ops-universe-hq/study-ops) | Filter coding problems by topic, difficulty and language, then compare worked solutions. |
 | [ContributorOps](https://contributor-ops.ankit-parekh.dev/) · [Source](https://github.com/ops-universe-hq/contributor-ops) | Find open-source issues, plan changes and review the evidence behind a pull request. |
 | [ReboundOps](https://rebound-ops.org/) | Privacy-first job-search workspace and fact-grounded application preparation. |
-| [Job Search Assistant](https://github.com/jobs-universe/job-search-assistant) | macOS interface for AI-assisted discovery, ranking, preparation, approvals and tracking. |
+| [Jobs Ops](https://jobs-ops.ankit-parekh.dev/) · [Source](https://github.com/ops-universe-hq/jobs-ops) | Compare roles against your experience, review AI-assisted drafts and track applications in a local macOS workspace. |
 
 [Explore the complete project showcase →](https://ankit-parekh.org/open-source-projects/)
 
