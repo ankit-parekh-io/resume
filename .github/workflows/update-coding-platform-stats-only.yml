@@ -24,7 +24,7 @@ jobs:
       - name: Install browser driver for GFG and HackerEarth
         run: python3 -m pip install playwright==1.65.2
 
-      - name: Refresh eight solved counts and the Topcoder rating
+      - name: Refresh eight solved counts and Exercism published solutions
         run: |
           xvfb-run -a python3 - <<'PY'
           import re, runpy
@@ -235,30 +235,35 @@ jobs:
               js = region(js, f"id: '{key}'", "items:", platform, key)
               print(key, count)
 
-          # Topcoder publishes a rating, which can decrease and is never added to solves.
-          def fetch_rating():
-              return read_profile("https://profiles.topcoder.com/AkkiParekh",
-                                  lambda body: metric(body, "Rating") if "akkiparekh" in body.lower() else None)
+          # Published solutions are separate from solved problems.
+          def parse_exercism(body):
+              if "ankit-parekh-io" in body.lower():
+                  match = re.search(r"\b([\d,]+)\s+solutions?\s+published\b|\bPublished Solutions\s+([\d,]+)", body, re.I)
+                  if match:
+                      return int((match[1] or match[2]).replace(",", ""))
+
+          def fetch_published():
+              return read_profile("https://exercism.org/profiles/ankit-parekh-io", parse_exercism)
 
           try:
-              rating = fetch_rating()
+              published = fetch_published()
           except Exception as exc:
-              print(f"::warning::Topcoder unavailable ({type(exc).__name__}). Keeping existing rating.")
+              print(f"::warning::Exercism unavailable ({type(exc).__name__}). Keeping previous published count.")
           else:
-              def rating_tile(part):
-                  part = number(part, "Topcoder: Rating ", rating)
-                  return number(part, '<span class="cs-big">', rating)
+              def published_tile(part):
+                  part = number(part, "Exercism: Published ", published)
+                  return number(part, '<span class="cs-big">', published)
 
-              def rating_data(part):
-                  part = number(part, "rating: ", rating)
-                  return number(part, "label: 'Rating', value: '", rating)
+              def published_data(part):
+                  part = number(part, "published: ", published)
+                  return number(part, "label: 'Published', value: '", published)
 
-              html = region(html, 'data-cs-open="src:tc" aria-haspopup', '</button>', rating_tile, "Topcoder")
-              html = region(html, 'data-cs-src="tc"', '<p class="cs-actions">',
-                            lambda part: number(part, "<div><b>", rating, "</b><span>Rating"), "Topcoder")
-              js = region(js, "id: 'tc'", "items:", rating_data, "Topcoder")
-              fresh.add("tc")
-              print("Topcoder rating", rating)
+              html = region(html, 'data-cs-open="src:ex" aria-haspopup', '</button>', published_tile, "Exercism")
+              html = region(html, 'data-cs-src="ex"', '<p class="cs-actions">',
+                            lambda part: number(part, "<div><b>", published, "</b><span>Published"), "Exercism")
+              js = region(js, "id: 'ex'", "items:", published_data, "Exercism")
+              fresh.add("ex")
+              print("Exercism published", published)
 
           print(f"Fresh automatic lookups: {len(fresh)}/9")
 

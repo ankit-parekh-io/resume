@@ -528,7 +528,7 @@ ul { list-style: none }
 .cr-mark.hr { color: #14532d; background: #dcfce7 }
 .cr-mark.gfg { color: #14532d; background: #d1fae5 }
 .cr-mark.leet span, .cr-mark.hr span { font: 700 calc(var(--m) * .36) / 1 var(--mono); letter-spacing: -.02em }
-.cr-mark.cf span, .cr-mark.cc span, .cr-mark.he span, .cr-mark.cw span, .cr-mark.cses span, .cr-mark.tc span, .cr-mark.gfg span { font: 700 calc(var(--m) * .3) / 1 var(--mono); letter-spacing: -.04em }
+.cr-mark.cf span, .cr-mark.cc span, .cr-mark.he span, .cr-mark.cw span, .cr-mark.cses span, .cr-mark.ex span, .cr-mark.gfg span { font: 700 calc(var(--m) * .3) / 1 var(--mono); letter-spacing: -.04em }
 .cs-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--card-edge); border-radius: var(--card-radius); background: var(--sheet); overflow: hidden; box-shadow: var(--card-shadow) }
 .cs-kpis button { all: unset; box-sizing: border-box; padding: 18px 20px; cursor: pointer; border-left: 1px solid var(--line); transition: background .2s }
 .cs-kpis button:first-child { border-left: 0 }
@@ -688,12 +688,12 @@ ul { list-style: none }
   #courses .cs-tile[data-cs-open="src:he"] { --accent: #4859b7 }
   #courses .cs-tile[data-cs-open="src:cw"] { --accent: #b63828 }
   #courses .cs-tile[data-cs-open="src:cses"] { --accent: #147887 }
-  #courses .cs-tile[data-cs-open="src:tc"] { --accent: #1789ae }
+  #courses .cs-tile[data-cs-open="src:ex"] { --accent: #1789ae }
   .cs-drawer[data-platform="cc"], .cs-drawer [data-platform="cc"] { --drawer-accent: #ad683d }
   .cs-drawer[data-platform="he"], .cs-drawer [data-platform="he"] { --drawer-accent: #4859b7 }
   .cs-drawer[data-platform="cw"], .cs-drawer [data-platform="cw"] { --drawer-accent: #b63828 }
   .cs-drawer[data-platform="cses"], .cs-drawer [data-platform="cses"] { --drawer-accent: #147887 }
-  .cs-drawer[data-platform="tc"], .cs-drawer [data-platform="tc"] { --drawer-accent: #1789ae }
+  .cs-drawer[data-platform="ex"], .cs-drawer [data-platform="ex"] { --drawer-accent: #1789ae }
   #courses .cs-codec { grid-column: span 2; gap: 11px; padding: 17px 14px 15px }
   #courses .cs-codec .cs-top { gap: 8px; align-items: center; min-height: 42px }
   #courses .cs-codec .cs-name { font-size: 15px; overflow-wrap: anywhere }
@@ -1477,7 +1477,7 @@ a.cs-row:hover .cs-t { color: var(--link) }
       <button type="button" class="cs-tile cs-codec" data-cs-open="src:he" aria-haspopup="dialog" aria-label="HackerEarth: Solved 0. Open the profile summary"><span class="cs-top"><span class="cr-mark he" style="--m:42px" aria-hidden="true"><span>HE</span></span><span class="cs-meta"><span class="cs-name">HackerEarth</span><span class="cs-sub">View Profile</span></span></span><span class="cs-big">0<small>solved</small></span></button>
       <button type="button" class="cs-tile cs-codec" data-cs-open="src:cw" aria-haspopup="dialog" aria-label="Codewars: Solved 4. Open the profile summary"><span class="cs-top"><span class="cr-mark cw" style="--m:42px" aria-hidden="true"><span>CW</span></span><span class="cs-meta"><span class="cs-name">Codewars</span><span class="cs-sub">View Profile</span></span></span><span class="cs-big">4<small>solved</small></span></button>
       <button type="button" class="cs-tile cs-codec" data-cs-open="src:cses" aria-haspopup="dialog" aria-label="CSES: Solved 0. Open the profile summary"><span class="cs-top"><span class="cr-mark cses" style="--m:42px" aria-hidden="true"><span>CS</span></span><span class="cs-meta"><span class="cs-name">CSES</span><span class="cs-sub">View Profile</span></span></span><span class="cs-big">0<small>solved</small></span></button>
-      <button type="button" class="cs-tile cs-codec" data-cs-open="src:tc" aria-haspopup="dialog" aria-label="Topcoder: Rating 0. Open the profile summary"><span class="cs-top"><span class="cr-mark tc" style="--m:42px" aria-hidden="true"><span>TC</span></span><span class="cs-meta"><span class="cs-name">Topcoder</span><span class="cs-sub">View Profile</span></span></span><span class="cs-big">0<small>rating</small></span></button>
+      <button type="button" class="cs-tile cs-codec" data-cs-open="src:ex" aria-haspopup="dialog" aria-label="Exercism: Published 87. Open the profile summary"><span class="cs-top"><span class="cr-mark ex" style="--m:42px" aria-hidden="true"><span>EX</span></span><span class="cs-meta"><span class="cs-name">Exercism</span><span class="cs-sub">View Profile</span></span></span><span class="cs-big">87<small>published</small></span></button>
       </div>
     </section>
   </div>
@@ -1496,7 +1496,7 @@ a.cs-row:hover .cs-t { color: var(--link) }
   <div class="cs-src" data-cs-src="he" data-group="code" data-name="HackerEarth" data-short="HE" data-summary="Practice stats"><h3><span class="cr-mark he" style="--m:22px" aria-hidden="true"><span>HE</span></span>HackerEarth</h3><div class="cs-extra"><div class="cs-metrics"><div><b>0</b><span>Solved</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://www.hackerearth.com/@ankit77parekh/" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View HackerEarth profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
   <div class="cs-src" data-cs-src="cw" data-group="code" data-name="Codewars" data-short="CW" data-summary="Practice stats"><h3><span class="cr-mark cw" style="--m:22px" aria-hidden="true"><span>CW</span></span>Codewars</h3><div class="cs-extra"><div class="cs-metrics"><div><b>4</b><span>Solved</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://www.codewars.com/users/ankit-parekh-io" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View Codewars profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
   <div class="cs-src" data-cs-src="cses" data-group="code" data-name="CSES" data-short="CS" data-summary="Practice stats"><h3><span class="cr-mark cses" style="--m:22px" aria-hidden="true"><span>CS</span></span>CSES</h3><div class="cs-extra"><div class="cs-metrics"><div><b>0</b><span>Solved</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://cses.fi/user/534472" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View CSES profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
-  <div class="cs-src" data-cs-src="tc" data-group="code" data-name="Topcoder" data-short="TC" data-summary="Competition stats"><h3><span class="cr-mark tc" style="--m:22px" aria-hidden="true"><span>TC</span></span>Topcoder</h3><div class="cs-extra"><div class="cs-metrics"><div><b>0</b><span>Rating</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://profiles.topcoder.com/AkkiParekh" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View Topcoder profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
+  <div class="cs-src" data-cs-src="ex" data-group="code" data-name="Exercism" data-short="EX" data-summary="Published solutions"><h3><span class="cr-mark ex" style="--m:22px" aria-hidden="true"><span>EX</span></span>Exercism</h3><div class="cs-extra"><div class="cs-metrics"><div><b>87</b><span>Published</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://exercism.org/profiles/ankit-parekh-io" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View Exercism profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
   </div>
   <dialog class="cs-drawer" id="csDrawer" aria-labelledby="csTitle"></dialog>
 </div></section>

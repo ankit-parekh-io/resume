@@ -100,13 +100,13 @@ window.CODING_DATA = {
       items: []
     },
     {
-      id: 'tc',
-      name: 'Topcoder',
-      short: 'TC',
-      profile: 'https://profiles.topcoder.com/AkkiParekh',
-      rating: 0,
+      id: 'ex',
+      name: 'Exercism',
+      short: 'EX',
+      profile: 'https://exercism.org/profiles/ankit-parekh-io',
+      published: 87,
       metrics: [
-        { label: 'Rating', value: '0' }
+        { label: 'Published', value: '87' }
       ],
       items: []
     }
