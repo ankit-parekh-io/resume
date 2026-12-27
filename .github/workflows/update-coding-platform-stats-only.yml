@@ -97,14 +97,14 @@ jobs:
                           return len(seen)
                   raise ValueError("Incomplete submissions pagination")
 
-          def read_profile(url, parse):
+          def read_profile(url, parse, *, headless=True):
               import time
               with sync_playwright() as p:
-                  browser = p.chromium.launch(headless=False, executable_path=which("google-chrome"))
+                  browser = p.chromium.launch(headless=headless, executable_path=which("google-chrome"))
                   page = browser.new_page(locale="en-US")
                   for attempt in range(2):
                       try:
-                          response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                          response = page.goto(url, wait_until="commit" if headless else "domcontentloaded", timeout=30000)
                           status = response.status if response else 0
                           if status in (401, 403, 429):
                               print(f"Restricted profile: HTTP {status}")
@@ -159,7 +159,7 @@ jobs:
 
           def fetch_he():
               return read_profile("https://www.hackerearth.com/@ankit77parekh/",
-                                  lambda body: metric(body, "Problems Solved"))
+                                  lambda body: metric(body, "Problems Solved"), headless=False)
 
           def fetch_cc():
               from urllib.request import Request, urlopen
