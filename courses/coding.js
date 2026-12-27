@@ -87,6 +87,17 @@ window.CODING_DATA = {
         { label: 'Solved', value: '0' }
       ],
       items: []
+    },
+    {
+      id: 'cses',
+      name: 'CSES',
+      short: 'CS',
+      profile: 'https://cses.fi/user/534472',
+      solved: 0,
+      metrics: [
+        { label: 'Solved', value: '0' }
+      ],
+      items: []
     }
   ]
 };

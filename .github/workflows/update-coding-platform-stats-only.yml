@@ -24,7 +24,7 @@ jobs:
       - name: Install browser driver for GFG and HackerEarth
         run: python3 -m pip install playwright==1.65.2
 
-      - name: Refresh all seven solved counts
+      - name: Refresh all eight solved counts
         run: |
           python3 - <<'PY'
           import re, runpy
@@ -97,6 +97,18 @@ jobs:
                           return len(seen)
                   raise ValueError("Incomplete submissions pagination")
 
+          def fetch_cses():
+              from urllib.request import Request, urlopen
+              import html as markup
+              req = Request("https://cses.fi/problemset/user/534472/",
+                            headers={"User-Agent": s["USER_AGENT"]})
+              with urlopen(req, timeout=25) as response:
+                  page = markup.unescape(re.sub("<[^>]+>", " ", response.read().decode()))
+              match = re.search(r"Solved tasks:\s*(\d+)\s*/\s*(\d+)", page)
+              if not match or int(match[1]) > int(match[2]) or not int(match[2]):
+                  raise ValueError("Invalid CSES task count")
+              return int(match[1])
+
           def fetch_cw():
               data = s["fetch_json"]("https://www.codewars.com/api/v1/users/ankit-parekh-io")
               if data["username"].lower() != "ankit-parekh-io":
@@ -129,16 +141,16 @@ jobs:
           js = s["CODING_DATA"].read_text()
           names = {"leet": "LeetCode", "hr": "HackerRank", "gfg": "GeeksforGeeks",
                    "cf": "Codeforces", "cc": "CodeChef",
-                   "he": "HackerEarth", "cw": "Codewars"}
+                   "he": "HackerEarth", "cw": "Codewars", "cses": "CSES"}
           counts = {}
           lc = None
           for key, fetch in zip(names, (s["fetch_leetcode"], s["fetch_hackerrank"],
-                                        fetch_gfg, fetch_cf, fetch_cc, fetch_he, fetch_cw), strict=True):
+                                        fetch_gfg, fetch_cf, fetch_cc, fetch_he, fetch_cw, fetch_cses), strict=True):
               previous = int(re.search(rf"id: '{key}'.*?solved: (\d+)", js, re.S)[1])
               try:
                   result = fetch()
                   value = result["total"] if key == "leet" else result["solved"] if key == "hr" else result
-                  if type(value) is not int or value < max(0 if key in ("cf", "he", "cw") else 1, previous):
+                  if type(value) is not int or value < max(0 if key in ("cf", "he", "cw", "cses") else 1, previous):
                       raise ValueError("Invalid or reduced count")
                   if key == "leet":
                       lc = result

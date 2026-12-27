@@ -528,7 +528,7 @@ ul { list-style: none }
 .cr-mark.hr { color: #14532d; background: #dcfce7 }
 .cr-mark.gfg { color: #14532d; background: #d1fae5 }
 .cr-mark.leet span, .cr-mark.hr span { font: 700 calc(var(--m) * .36) / 1 var(--mono); letter-spacing: -.02em }
-.cr-mark.cf span, .cr-mark.cc span, .cr-mark.he span, .cr-mark.cw span, .cr-mark.gfg span { font: 700 calc(var(--m) * .3) / 1 var(--mono); letter-spacing: -.04em }
+.cr-mark.cf span, .cr-mark.cc span, .cr-mark.he span, .cr-mark.cw span, .cr-mark.cses span, .cr-mark.gfg span { font: 700 calc(var(--m) * .3) / 1 var(--mono); letter-spacing: -.04em }
 .cs-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--card-edge); border-radius: var(--card-radius); background: var(--sheet); overflow: hidden; box-shadow: var(--card-shadow) }
 .cs-kpis button { all: unset; box-sizing: border-box; padding: 18px 20px; cursor: pointer; border-left: 1px solid var(--line); transition: background .2s }
 .cs-kpis button:first-child { border-left: 0 }
@@ -687,10 +687,12 @@ ul { list-style: none }
   #courses .cs-tile[data-cs-open="src:cc"] { --accent: #ad683d }
   #courses .cs-tile[data-cs-open="src:he"] { --accent: #4859b7 }
   #courses .cs-tile[data-cs-open="src:cw"] { --accent: #b63828 }
+  #courses .cs-tile[data-cs-open="src:cses"] { --accent: #147887 }
   .cs-drawer[data-platform="cc"], .cs-drawer [data-platform="cc"] { --drawer-accent: #ad683d }
   .cs-drawer[data-platform="he"], .cs-drawer [data-platform="he"] { --drawer-accent: #4859b7 }
   .cs-drawer[data-platform="cw"], .cs-drawer [data-platform="cw"] { --drawer-accent: #b63828 }
-  #courses .cs-codec:nth-child(n+4) { grid-column: span 3 }
+  .cs-drawer[data-platform="cses"], .cs-drawer [data-platform="cses"] { --drawer-accent: #147887 }
+  #courses .cs-codec:nth-child(n+7) { grid-column: span 3 }
   #courses .cs-codec { grid-column: span 2; gap: 11px; padding: 17px 14px 15px }
   #courses .cs-codec .cs-top { gap: 8px; align-items: center; min-height: 42px }
   #courses .cs-codec .cs-name { font-size: 15px; overflow-wrap: anywhere }
@@ -721,7 +723,7 @@ ul { list-style: none }
   #courses .cs-tile:focus-visible, #courses .cs-kpis button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
   @container courses (max-width: 640px) {
     #courses .cs-rowc:nth-child(n), #courses .cs-codec { grid-column: span 3 }
-    #courses .cs-rowc:last-child, #courses .cs-codec:last-child { grid-column: 1 / -1 }
+    #courses .cs-rowc:last-child { grid-column: 1 / -1 }
     #courses .cs-rowc:nth-child(n) { padding: 16px 13px 14px }
     #courses .cs-rowc:nth-child(-n+2) .cs-num b { font-size: 36px }
   }
@@ -1464,7 +1466,7 @@ a.cs-row:hover .cs-t { color: var(--link) }
       <button type="button" class="cs-tile cs-rowc" data-cs-open="src:gg" aria-haspopup="dialog" aria-label="Google Skills: 3 completed courses. Open the list"><span class="cr-mark gg" style="--m:36px" aria-hidden="true"><span>G</span></span><span class="cs-meta"><span class="cs-name">Google Skills</span><span class="cs-sub">3 courses</span><span class="cs-mix" aria-hidden="true"><i class="completed" style="width:100.0%"></i></span></span><span class="cs-num"><b>3</b><span>done</span></span><svg class="cs-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
     </section>
-    <section class="cs-shelf" aria-labelledby="csCode"><h3 id="csCode">Problem solving <small>7 profiles</small></h3>
+    <section class="cs-shelf" aria-labelledby="csCode"><h3 id="csCode">Problem solving <small>8 profiles</small></h3>
       <div class="cs-stack">
       <button type="button" class="cs-tile cs-codec" data-cs-open="src:leet" aria-haspopup="dialog" aria-label="LeetCode: Solved 1901. Open the profile summary"><span class="cs-top"><span class="cr-mark leet" style="--m:42px" aria-hidden="true"><span>L</span></span><span class="cs-meta"><span class="cs-name">LeetCode</span><span class="cs-sub">Practice profile</span></span></span><span class="cs-big">1901<small>solved</small></span><span class="cs-mix" aria-hidden="true"><i class="easy" style="width:44.9%"></i><i class="med" style="width:27.4%"></i><i class="hard" style="width:27.7%"></i></span><span class="cs-legend"><span class="easy">Easy 854</span><span class="med">Medium 520</span><span class="hard">Hard 527</span></span><span class="cs-minis"></span></button>
       <button type="button" class="cs-tile cs-codec" data-cs-open="src:hr" aria-haspopup="dialog" aria-label="HackerRank: Problem Solving 3★. Open the profile summary"><span class="cs-top"><span class="cr-mark hr" style="--m:42px" aria-hidden="true"><span>HR</span></span><span class="cs-meta"><span class="cs-name">HackerRank</span><span class="cs-sub">1 badge</span></span></span><span class="cs-big">3★<small>problem solving</small></span><span class="cs-minis"><span>Problem Solving <span class="cs-stars" aria-label="3 of 5 stars">★★★</span></span></span><span class="cs-minis"><span>Solved <b>286</b></span><span>Points <b>14986.29</b></span></span></button>
@@ -1473,6 +1475,7 @@ a.cs-row:hover .cs-t { color: var(--link) }
       <button type="button" class="cs-tile cs-codec" data-cs-open="src:cc" aria-haspopup="dialog" aria-label="CodeChef: Solved 373. Open the profile summary"><span class="cs-top"><span class="cr-mark cc" style="--m:42px" aria-hidden="true"><span>CC</span></span><span class="cs-meta"><span class="cs-name">CodeChef</span><span class="cs-sub">Practice profile</span></span></span><span class="cs-big">373<small>solved</small></span></button>
       <button type="button" class="cs-tile cs-codec" data-cs-open="src:he" aria-haspopup="dialog" aria-label="HackerEarth: Solved 0. Open the profile summary"><span class="cs-top"><span class="cr-mark he" style="--m:42px" aria-hidden="true"><span>HE</span></span><span class="cs-meta"><span class="cs-name">HackerEarth</span><span class="cs-sub">Practice profile</span></span></span><span class="cs-big">0<small>solved</small></span></button>
       <button type="button" class="cs-tile cs-codec" data-cs-open="src:cw" aria-haspopup="dialog" aria-label="Codewars: Solved 0. Open the profile summary"><span class="cs-top"><span class="cr-mark cw" style="--m:42px" aria-hidden="true"><span>CW</span></span><span class="cs-meta"><span class="cs-name">Codewars</span><span class="cs-sub">Practice profile</span></span></span><span class="cs-big">0<small>solved</small></span></button>
+      <button type="button" class="cs-tile cs-codec" data-cs-open="src:cses" aria-haspopup="dialog" aria-label="CSES: Solved 0. Open the profile summary"><span class="cs-top"><span class="cr-mark cses" style="--m:42px" aria-hidden="true"><span>CS</span></span><span class="cs-meta"><span class="cs-name">CSES</span><span class="cs-sub">Practice profile</span></span></span><span class="cs-big">0<small>solved</small></span></button>
       </div>
     </section>
   </div>
@@ -1490,6 +1493,7 @@ a.cs-row:hover .cs-t { color: var(--link) }
   <div class="cs-src" data-cs-src="cc" data-group="code" data-name="CodeChef" data-short="CC" data-summary="Practice stats"><h3><span class="cr-mark cc" style="--m:22px" aria-hidden="true"><span>CC</span></span>CodeChef</h3><div class="cs-extra"><div class="cs-metrics"><div><b>373</b><span>Solved</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://www.codechef.com/users/ankit_parekh" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View CodeChef profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
   <div class="cs-src" data-cs-src="he" data-group="code" data-name="HackerEarth" data-short="HE" data-summary="Practice stats"><h3><span class="cr-mark he" style="--m:22px" aria-hidden="true"><span>HE</span></span>HackerEarth</h3><div class="cs-extra"><div class="cs-metrics"><div><b>0</b><span>Solved</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://www.hackerearth.com/@ankit77parekh/" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View HackerEarth profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
   <div class="cs-src" data-cs-src="cw" data-group="code" data-name="Codewars" data-short="CW" data-summary="Practice stats"><h3><span class="cr-mark cw" style="--m:22px" aria-hidden="true"><span>CW</span></span>Codewars</h3><div class="cs-extra"><div class="cs-metrics"><div><b>0</b><span>Solved</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://www.codewars.com/users/ankit-parekh-io" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View Codewars profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
+  <div class="cs-src" data-cs-src="cses" data-group="code" data-name="CSES" data-short="CS" data-summary="Practice stats"><h3><span class="cr-mark cses" style="--m:22px" aria-hidden="true"><span>CS</span></span>CSES</h3><div class="cs-extra"><div class="cs-metrics"><div><b>0</b><span>Solved</span></div></div><p class="cs-actions"><a class="cs-profile" href="https://cses.fi/user/534472" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">View CSES profile <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-out"></use></svg></a></p></div><ul></ul></div>
   </div>
   <dialog class="cs-drawer" id="csDrawer" aria-labelledby="csTitle"></dialog>
 </div></section>
