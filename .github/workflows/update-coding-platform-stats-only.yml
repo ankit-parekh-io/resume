@@ -116,12 +116,16 @@ jobs:
                               if re.search(r"please (?:log|sign) in|you must (?:log|sign) in", body, re.I) and len(body)<400:
                                   print("Profile requires sign-in")
                                   break
+                              if parse is parse_cses and re.search(r"please\s+(?:log\s*in|sign\s*in)", body, re.I):
+                                  raise PermissionError("CSES requires sign-in")
                               value = parse(body)
                               if value is not None and value == previous:
                                   return value
                               previous = value
                               page.wait_for_timeout(1200)
                           print(f"Profile metric missing: HTTP {status}, {len(body)} characters")
+                      except PermissionError:
+                          raise
                       except Exception as exc:
                           print(f"Profile load failed: {type(exc).__name__}")
                       if not attempt:
@@ -133,18 +137,9 @@ jobs:
               if match and 0 <= int(match[1]) <= int(match[2]) and int(match[2]) > 0:
                   return int(match[1])
 
-          def parse_cses_account(body):
-              # Submission totals cannot measure solves, except when exactly zero.
-              if re.search(r"\bUser\s+AnkitParekh\b", body, re.I) and re.search(
-                      r"(?im)^\s*Submission count:\s*0\s*$", body):
-                  return 0
-
           def fetch_cses():
-              try:
-                  return read_profile("https://cses.fi/problemset/user/534472/", parse_cses, headless=False)
-              except ValueError:
-                  print("Checking the CSES account for explicit zero submissions")
-                  return read_profile("https://cses.fi/user/534472", parse_cses_account, headless=False)
+              # The public account page reports attempts, not distinct accepted tasks.
+              return read_profile("https://cses.fi/problemset/user/534472/", parse_cses, headless=False)
 
           def fetch_cw():
               data = s["fetch_json"]("https://www.codewars.com/api/v1/users/ankit-parekh-io")
@@ -192,7 +187,8 @@ jobs:
                       lc = result
                   counts[key] = value
               except Exception as exc:
-                  print(f"::warning::{names[key]} unavailable ({type(exc).__name__}). Keeping {previous}.")
+                  reason = "sign-in required" if key == "cses" and isinstance(exc, PermissionError) else type(exc).__name__
+                  print(f"::warning::{names[key]} unavailable ({reason}). Keeping {previous}.")
                   counts[key] = previous
                   continue
               fresh.add(key)
