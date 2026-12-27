@@ -2,12 +2,6 @@ name: Update Coding Platform stats only
 
 on:
   workflow_dispatch:
-    inputs:
-      gfg_total_solved:
-        description: "Current GeeksforGeeks solved total (public unauthenticated stats are unavailable for this account)"
-        required: true
-        type: number
-
 permissions:
   contents: write
   actions: write
@@ -27,18 +21,49 @@ jobs:
         with:
           ref: main
 
-      - name: Refresh LeetCode and HackerRank; enter the GFG total
-        env:
-          GFG_TOTAL_SOLVED: ${{ inputs.gfg_total_solved }}
+      - name: Install browser driver for the GFG profile
+        run: python3 -m pip install playwright==1.65.2
+
+      - name: Refresh all three solved counts
         run: |
           python3 - <<'PY'
-          import os, re, runpy
+          import re, runpy
           s = runpy.run_path("scripts/refresh-coding-stats.py")
           lc = s["fetch_leetcode"]()
           hr = s["fetch_hackerrank"]()["solved"]
-          gfg = int(os.environ["GFG_TOTAL_SOLVED"])
-          if gfg < 1:
-              raise ValueError("Enter a positive GFG solved count")
+          from playwright.sync_api import sync_playwright
+          from shutil import which
+
+          def fetch_gfg():
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(executable_path=which("google-chrome"))
+                  page = browser.new_page()
+                  page.goto("https://www.geeksforgeeks.org/profile/ankit77parekh",
+                            wait_until="domcontentloaded")
+                  page.get_by_text("Coding Score", exact=True).first.click(timeout=20000)
+                  pattern = re.compile(r"(?m)^\s*([1-9][\d,]*)\s+Problems Solved\s*$", re.I)
+                  page.get_by_text("Problems Solved", exact=True).first.wait_for()
+                  for attempt in range(20):
+                      values = pattern.findall(page.locator("body").inner_text())
+                      if values and len(set(values)) == 1:
+                          return int(values[0].replace(",", ""))
+                      page.wait_for_timeout(500)
+                  raise ValueError("No consistent public GFG solved total")
+
+          try:
+              gfg = fetch_gfg()
+          except Exception as exc:
+              print("GFG profile unavailable, checking public submissions", type(exc).__name__)
+              from urllib.parse import urlencode
+              from urllib.request import urlopen
+              import json
+              body = urlencode({"user_handle": "ankit77parekh"}).encode()
+              with urlopen("https://practiceapi.geeksforgeeks.org/api/v1/user/problems/submissions/", body, timeout=25) as response:
+                  groups = json.load(response)["result"]
+              gfg = sum(len(groups[level]) for level in ("school", "basic", "easy", "medium", "hard"))
+          previous = int(re.search(r"id: 'gfg'.*?solved: (\d+)", s["CODING_DATA"].read_text(), re.S)[1])
+          if gfg < previous:
+              raise ValueError("GFG returned a lower count. Check for incomplete data.")
 
           def number(source, prefix, value, suffix=""):
               return s["replace_once"](source, f"({prefix})[0-9]+(?={suffix})",
