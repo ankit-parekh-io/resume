@@ -14,7 +14,7 @@ jobs:
   refresh-and-deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Check out the portfolio
         uses: actions/checkout@v7.0.1
@@ -97,17 +97,41 @@ jobs:
                           return len(seen)
                   raise ValueError("Incomplete submissions pagination")
 
+          def read_profile(url, parse):
+              import time
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(executable_path=which("google-chrome"))
+                  page = browser.new_page(locale="en-US")
+                  for attempt in range(2):
+                      try:
+                          response = page.goto(url, wait_until="commit", timeout=20000)
+                          status = response.status if response else 0
+                          if status in (401, 403, 429):
+                              print(f"Restricted profile: HTTP {status}")
+                              break
+                          deadline = time.monotonic() + 35
+                          previous = None
+                          while time.monotonic() < deadline:
+                              body = page.locator("body").inner_text(timeout=10000)
+                              value = parse(body)
+                              if value is not None and value == previous:
+                                  return value
+                              previous = value
+                              page.wait_for_timeout(1200)
+                          print(f"Profile metric missing: HTTP {status}, {len(body)} characters")
+                      except Exception as exc:
+                          print(f"Profile load failed: {type(exc).__name__}")
+                      if not attempt:
+                          time.sleep(3)
+              raise ValueError("No stable public metric")
+
+          def parse_cses(body):
+              match = re.search(r"Solved\s+tasks\s*:\s*(\d+)\s*/\s*(\d+)", body, re.I)
+              if match and 0 <= int(match[1]) <= int(match[2]) and int(match[2]) > 0:
+                  return int(match[1])
+
           def fetch_cses():
-              from urllib.request import Request, urlopen
-              import html as markup
-              req = Request("https://cses.fi/problemset/user/534472/",
-                            headers={"User-Agent": s["USER_AGENT"]})
-              with urlopen(req, timeout=25) as response:
-                  page = markup.unescape(re.sub("<[^>]+>", " ", response.read().decode()))
-              match = re.search(r"Solved tasks:\s*(\d+)\s*/\s*(\d+)", page)
-              if not match or int(match[1]) > int(match[2]) or not int(match[2]):
-                  raise ValueError("Invalid CSES task count")
-              return int(match[1])
+              return read_profile("https://cses.fi/problemset/user/534472/", parse_cses)
 
           def fetch_cw():
               data = s["fetch_json"]("https://www.codewars.com/api/v1/users/ankit-parekh-io")
@@ -115,16 +139,14 @@ jobs:
                   raise ValueError("Unexpected Codewars profile")
               return data["codeChallenges"]["totalCompleted"]
 
+          def metric(body, label):
+              values = re.findall(r"(?im)^[ \t]*([\d,]+)\s+" + re.escape(label) + r"[ \t]*$", body)
+              if len(values) == 1:
+                  return int(values[0].replace(",", ""))
+
           def fetch_he():
-              with sync_playwright() as p:
-                  browser = p.chromium.launch(executable_path=which("google-chrome"))
-                  page = browser.new_page(locale="en-US")
-                  page.goto("https://www.hackerearth.com/@ankit77parekh/", wait_until="domcontentloaded")
-                  page.get_by_text("Problems Solved", exact=True).first.wait_for(timeout=25000)
-                  matches = re.findall(r"(?m)^\s*([\d,]+)\s+Problems Solved\s*$", page.locator("body").inner_text())
-                  if len(matches) != 1:
-                      raise ValueError("Missing or ambiguous HackerEarth solved count")
-                  return int(matches[0].replace(",", ""))
+              return read_profile("https://www.hackerearth.com/@ankit77parekh/",
+                                  lambda body: metric(body, "Problems Solved"))
 
           def fetch_cc():
               from urllib.request import Request, urlopen
@@ -200,16 +222,8 @@ jobs:
 
           # Topcoder publishes a rating, which can decrease and is never added to solves.
           def fetch_rating():
-              with sync_playwright() as p:
-                  browser = p.chromium.launch(executable_path=which("google-chrome"))
-                  page = browser.new_page(locale="en-US")
-                  page.goto("https://profiles.topcoder.com/AkkiParekh", wait_until="domcontentloaded")
-                  page.get_by_text("Rating", exact=True).first.wait_for(timeout=20000)
-                  body = page.locator("body").inner_text()
-                  matches = re.findall(r"(?m)^\s*([\d,]+)\s+Rating\s*$", body)
-                  if "AkkiParekh" not in body or len(matches) != 1:
-                      raise ValueError("Missing profile or rating")
-                  return int(matches[0].replace(",", ""))
+              return read_profile("https://profiles.topcoder.com/AkkiParekh",
+                                  lambda body: metric(body, "Rating") if "akkiparekh" in body.lower() else None)
 
           try:
               rating = fetch_rating()

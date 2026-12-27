@@ -49,9 +49,9 @@ window.CODING_DATA = {
       name: 'Codeforces',
       short: 'CF',
       profile: 'https://codeforces.com/profile/ankitparekh',
-      solved: 18,
+      solved: 20,
       metrics: [
-        { label: 'Solved', value: '18' }
+        { label: 'Solved', value: '20' }
       ],
       items: []
     },
