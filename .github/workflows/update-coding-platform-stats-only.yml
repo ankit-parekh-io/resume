@@ -24,13 +24,11 @@ jobs:
       - name: Install browser driver for the GFG profile
         run: python3 -m pip install playwright==1.65.2
 
-      - name: Refresh all three solved counts
+      - name: Refresh all five solved counts
         run: |
           python3 - <<'PY'
           import re, runpy
           s = runpy.run_path("scripts/refresh-coding-stats.py")
-          lc = s["fetch_leetcode"]()
-          hr = s["fetch_hackerrank"]()["solved"]
           from playwright.sync_api import sync_playwright
           from shutil import which
 
@@ -49,24 +47,106 @@ jobs:
                       page.wait_for_timeout(500)
                   raise ValueError("No consistent public GFG solved total")
 
-          gfg = fetch_gfg()
-          previous = int(re.search(r"id: 'gfg'.*?solved: (\d+)", s["CODING_DATA"].read_text(), re.S)[1])
-          if gfg < previous:
-              raise ValueError("GFG returned a lower count. Check for incomplete data.")
+          def fetch_cf_api():
+              import time
+              seen = set()
+              for start in range(1, 100001, 1000):
+                  if start > 1:
+                      time.sleep(2.2)
+                  data = s["fetch_json"](
+                      "https://codeforces.com/api/user.status?handle=ankit77parekh"
+                      f"&from={start}&count=1000"
+                  )
+                  if data.get("status") != "OK" or not isinstance(data.get("result"), list):
+                      raise ValueError("Incomplete submission history")
+                  rows = data["result"]
+                  for row in rows:
+                      if row.get("verdict") == "OK":
+                          problem = row["problem"]
+                          seen.add((problem["contestId"], problem["index"]))
+                  if len(rows) < 1000:
+                      return len(seen)
+              raise ValueError("Incomplete submission history")
+
+          def fetch_cf():
+              try:
+                  total = fetch_cf_api()
+                  if total:
+                      return total
+              except Exception:
+                  print("Codeforces API unavailable. Checking public submissions.")
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(executable_path=which("google-chrome"))
+                  page = browser.new_page()
+                  base = "https://codeforces.com/submissions/ankit77parekh"
+                  seen = set()
+                  last = 1
+                  for n in range(1, 101):
+                      if n > 1:
+                          page.wait_for_timeout(2200)
+                      page.goto(base if n == 1 else f"{base}/page/{n}", wait_until="domcontentloaded")
+                      page.locator(".status-verdict-cell").first.wait_for(timeout=10000)
+                      links = page.locator("a[href*='/submissions/ankit77parekh/page/']").evaluate_all(
+                          "links => links.map(link => link.pathname.split('/').pop())")
+                      last = max([last] + [int(v) for v in links if v.isdigit()])
+                      rows = page.locator("tr:has(.verdict-accepted)")
+                      paths = rows.locator("a[href*='/problem/']").evaluate_all(
+                          "links => links.map(link => link.pathname)")
+                      if len(paths) != rows.count():
+                          raise ValueError("Incomplete accepted problem list")
+                      seen.update(paths)
+                      if n == last:
+                          return len(seen)
+                  raise ValueError("Incomplete submissions pagination")
+
+          def fetch_cc():
+              from urllib.request import Request, urlopen
+              import html as markup
+              req = Request("https://www.codechef.com/users/ankit_parekh",
+                            headers={"User-Agent": s["USER_AGENT"]})
+              with urlopen(req, timeout=25) as response:
+                  page = markup.unescape(re.sub("<[^>]+>", " ", response.read().decode()))
+              values = re.findall(r"Total\s+Problems\s+Solved\s*:\s*([\d,]+)", page, re.I)
+              if len(set(values)) != 1:
+                  raise ValueError("Missing or ambiguous CodeChef total")
+              return int(values[0].replace(",", ""))
+
+          js = s["CODING_DATA"].read_text()
+          names = {"leet": "LeetCode", "hr": "HackerRank", "gfg": "GeeksforGeeks",
+                   "cf": "Codeforces", "cc": "CodeChef"}
+          counts = {}
+          lc = None
+          for key, fetch in zip(names, (s["fetch_leetcode"], s["fetch_hackerrank"],
+                                        fetch_gfg, fetch_cf, fetch_cc), strict=True):
+              previous = int(re.search(rf"id: '{key}'.*?solved: (\d+)", js, re.S)[1])
+              try:
+                  result = fetch()
+                  value = result["total"] if key == "leet" else result["solved"] if key == "hr" else result
+                  if type(value) is not int or value < max(1, previous):
+                      raise ValueError("Invalid or reduced count")
+                  if key == "leet":
+                      lc = result
+                  counts[key] = value
+              except Exception as exc:
+                  print(f"::warning::{names[key]} unavailable ({type(exc).__name__}). Keeping {previous}.")
+                  counts[key] = previous
+                  continue
+              print(names[key], value)
 
           def number(source, prefix, value, suffix=""):
               return s["replace_once"](source, f"({prefix})[0-9]+(?={suffix})",
                                        rf"\g<1>{value}", prefix)
 
           html = s["INDEX"].read_text()
-          js = s["CODING_DATA"].read_text()
-          for key, count in [("leet", lc["total"]), ("hr", hr), ("gfg", gfg)]:
+          for key, count in counts.items():
+              if key == "leet" and lc is None:
+                  continue
               def tile(part):
                   if key == "leet":
                       return s["update_leetcode_tile"](part, lc)
                   if key == "hr":
                       return number(part, "Solved <b>", count)
-                  part = number(part, "GeeksforGeeks: Solved ", count)
+                  part = number(part, f"{names[key]}: Solved ", count)
                   return number(part, '<span class="cs-big">', count)
 
               def details(part):
@@ -90,7 +170,7 @@ jobs:
               js = region(js, f"id: '{key}'", "items:", platform, key)
               print(key, count)
 
-          html = number(html, "<b>", lc["total"] + hr + gfg, "</b><span>Problems solved</span>")
+          html = number(html, "<b>", sum(counts.values()), "</b><span>Problems solved</span>")
           s["INDEX"].write_text(html)
           s["CODING_DATA"].write_text(js)
           PY
@@ -114,4 +194,10 @@ jobs:
         if: steps.commit_stats.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy-portfolio.yml --ref main
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-portfolio.yml" --jq .state)
+          if [ "$state" = active ]; then
+            gh workflow run deploy-portfolio.yml --ref main
+          else
+            echo "::warning::Deployment is disabled. Updated counts are committed but not live."
+          fi
