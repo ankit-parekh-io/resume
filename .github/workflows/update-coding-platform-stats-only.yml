@@ -2,15 +2,6 @@ name: Update Coding Platform stats only
 
 on:
   workflow_dispatch:
-    inputs:
-      he_solved:
-        description: "Optional HackerEarth solved count from the local browser helper"
-        type: string
-        required: false
-      cses_solved:
-        description: "Optional CSES solved count from the local browser helper"
-        type: string
-        required: false
 permissions:
   contents: write
   actions: write
@@ -23,7 +14,7 @@ jobs:
   refresh-and-deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Check out the portfolio
         uses: actions/checkout@v7.0.1
@@ -34,12 +25,9 @@ jobs:
         run: python3 -m pip install playwright==1.65.2
 
       - name: Refresh eight solved counts and the Topcoder rating
-        env:
-          HE_SOLVED: ${{ inputs.he_solved }}
-          CSES_SOLVED: ${{ inputs.cses_solved }}
         run: |
-          python3 - <<'PY'
-          import os, re, runpy
+          xvfb-run -a python3 - <<'PY'
+          import re, runpy
           s = runpy.run_path("scripts/refresh-coding-stats.py")
           from playwright.sync_api import sync_playwright
           from shutil import which
@@ -112,11 +100,11 @@ jobs:
           def read_profile(url, parse):
               import time
               with sync_playwright() as p:
-                  browser = p.chromium.launch(executable_path=which("google-chrome"))
+                  browser = p.chromium.launch(headless=False, executable_path=which("google-chrome"))
                   page = browser.new_page(locale="en-US")
                   for attempt in range(2):
                       try:
-                          response = page.goto(url, wait_until="commit", timeout=20000)
+                          response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
                           status = response.status if response else 0
                           if status in (401, 403, 429):
                               print(f"Restricted profile: HTTP {status}")
@@ -125,6 +113,9 @@ jobs:
                           previous = None
                           while time.monotonic() < deadline:
                               body = page.locator("body").inner_text(timeout=10000)
+                              if re.search(r"please (?:log|sign) in|you must (?:log|sign) in", body, re.I) and len(body)<400:
+                                  print("Profile requires sign-in")
+                                  break
                               value = parse(body)
                               if value is not None and value == previous:
                                   return value
@@ -142,8 +133,18 @@ jobs:
               if match and 0 <= int(match[1]) <= int(match[2]) and int(match[2]) > 0:
                   return int(match[1])
 
+          def parse_cses_account(body):
+              # Submission totals cannot measure solves, except when exactly zero.
+              if re.search(r"\bUser\s+AnkitParekh\b", body, re.I) and re.search(
+                      r"(?im)^\s*Submission count:\s*0\s*$", body):
+                  return 0
+
           def fetch_cses():
-              return read_profile("https://cses.fi/problemset/user/534472/", parse_cses)
+              try:
+                  return read_profile("https://cses.fi/problemset/user/534472/", parse_cses)
+              except ValueError:
+                  print("Checking the CSES account for explicit zero submissions")
+                  return read_profile("https://cses.fi/user/534472", parse_cses_account)
 
           def fetch_cw():
               data = s["fetch_json"]("https://www.codewars.com/api/v1/users/ankit-parekh-io")
@@ -176,20 +177,14 @@ jobs:
           names = {"leet": "LeetCode", "hr": "HackerRank", "gfg": "GeeksforGeeks",
                    "cf": "Codeforces", "cc": "CodeChef",
                    "he": "HackerEarth", "cw": "Codewars", "cses": "CSES"}
+          fresh = set()
           counts = {}
           lc = None
           for key, fetch in zip(names, (s["fetch_leetcode"], s["fetch_hackerrank"],
                                         fetch_gfg, fetch_cf, fetch_cc, fetch_he, fetch_cw, fetch_cses), strict=True):
               previous = int(re.search(rf"id: '{key}'.*?solved: (\d+)", js, re.S)[1])
               try:
-                  supplied = os.getenv(key.upper() + "_SOLVED", "") if key in ("he", "cses") else ""
-                  if supplied:
-                      if not re.fullmatch(r"[0-9]{1,7}", supplied):
-                          raise ValueError("Invalid profile count")
-                      result = int(supplied)
-                      print(f"{names[key]} source: dispatch input")
-                  else:
-                      result = fetch()
+                  result = fetch()
                   value = result["total"] if key == "leet" else result["solved"] if key == "hr" else result
                   if type(value) is not int or value < max(0 if key in ("cf", "he", "cw", "cses") else 1, previous):
                       raise ValueError("Invalid or reduced count")
@@ -200,6 +195,7 @@ jobs:
                   print(f"::warning::{names[key]} unavailable ({type(exc).__name__}). Keeping {previous}.")
                   counts[key] = previous
                   continue
+              fresh.add(key)
               print(names[key], value)
 
           def number(source, prefix, value, suffix=""):
@@ -261,7 +257,10 @@ jobs:
               html = region(html, 'data-cs-src="tc"', '<p class="cs-actions">',
                             lambda part: number(part, "<div><b>", rating, "</b><span>Rating"), "Topcoder")
               js = region(js, "id: 'tc'", "items:", rating_data, "Topcoder")
+              fresh.add("tc")
               print("Topcoder rating", rating)
+
+          print(f"Fresh automatic lookups: {len(fresh)}/9")
 
           html = number(html, "<b>", sum(counts.values()), "</b><span>Problems solved</span>")
           s["INDEX"].write_text(html)
