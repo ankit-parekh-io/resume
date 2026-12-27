@@ -93,9 +93,9 @@ window.CODING_DATA = {
       name: 'CSES',
       short: 'CS',
       profile: 'https://cses.fi/user/534472',
-      solved: 0,
+      solved: 8,
       metrics: [
-        { label: 'Solved', value: '0' }
+        { label: 'Solved', value: '8' }
       ],
       items: []
     },
