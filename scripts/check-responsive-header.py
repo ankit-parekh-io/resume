@@ -263,7 +263,7 @@ try:
                     assert panel.get_attribute("aria-labelledby") == tabs.nth(selected).get_attribute("id")
                 page.keyboard.press("Tab")
                 assert page.get_by_role("tabpanel").evaluate("(el) => el === document.activeElement")
-                for badge in page.locator(".cs-shelves .cr-mark.lc, .cs-shelves .cr-mark.hf, .cs-shelves .cr-mark.gg, .cs-shelves .cr-mark.leet, .cs-shelves .cr-mark.hr, .cs-shelves .cr-mark.gfg").all():
+                for badge in page.locator(".cs-shelves .cr-mark.lc, .cs-shelves .cr-mark.hf, .cs-shelves .cr-mark.gg, .cs-shelves .cr-mark.leet, .cs-shelves .cr-mark.hr, .cs-shelves .cr-mark.gfg, .cs-shelves .cr-mark.cf, .cs-shelves .cr-mark.cc").all():
                     assert badge.evaluate("""el => {
                         const luminance = color => {
                             // color-mix() computes to color(srgb r g b) with 0-1 channels; rgb() uses 0-255.
@@ -891,7 +891,9 @@ try:
                 page.wait_for_timeout(1300)
                 assert tile.locator("cs-counter").count() == 0
                 assert tile.get_attribute("aria-label")
-            assert page.locator("#courses .cs-codec .cs-big small").count() == 3
+            assert page.locator("#courses .cs-codec .cs-big small").count() == 5
+            for platform in ("leet", "hr", "gfg", "cf", "cc"):
+                assert page.locator(f'#courses .cs-codec[data-cs-open="src:{platform}"]').count() == 1
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             first.evaluate("(el) => el.scrollIntoView({block:'center',behavior:'instant'})")
             page.wait_for_timeout(250)
