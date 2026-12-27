@@ -1,0 +1,103 @@
+name: Update Coding Platform stats only
+
+on:
+  workflow_dispatch:
+    inputs:
+      gfg_total_solved:
+        description: "Current GeeksforGeeks solved total (public unauthenticated stats are unavailable for this account)"
+        required: true
+        type: number
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh-coding-profile-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the portfolio
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+
+      - name: Refresh LeetCode and HackerRank; enter the GFG total
+        env:
+          GFG_TOTAL_SOLVED: ${{ inputs.gfg_total_solved }}
+        run: |
+          python3 - <<'PY'
+          import os, re, runpy
+          s = runpy.run_path("scripts/refresh-coding-stats.py")
+          lc = s["fetch_leetcode"]()
+          hr = s["fetch_hackerrank"]()["solved"]
+          gfg = int(os.environ["GFG_TOTAL_SOLVED"])
+          if gfg < 1:
+              raise ValueError("Enter a positive GFG solved count")
+
+          def number(source, prefix, value, suffix=""):
+              return s["replace_once"](source, f"({prefix})[0-9]+(?={suffix})",
+                                       rf"\g<1>{value}", prefix)
+
+          html = s["INDEX"].read_text()
+          js = s["CODING_DATA"].read_text()
+          for key, count in [("leet", lc["total"]), ("hr", hr), ("gfg", gfg)]:
+              def tile(part):
+                  if key == "leet":
+                      return s["update_leetcode_tile"](part, lc)
+                  if key == "hr":
+                      return number(part, "Solved <b>", count)
+                  part = number(part, "GeeksforGeeks: Solved ", count)
+                  return number(part, '<span class="cs-big">', count)
+
+              def details(part):
+                  if key == "leet":
+                      return s["update_leetcode_modal"](part, lc)
+                  return number(part, "<div><b>", count, "</b><span>Solved</span>")
+
+              def platform(part):
+                  part = number(part, "solved: ", count)
+                  part = number(part, "label: 'Solved', value: '", count)
+                  if key == "leet":
+                      for level in ("easy", "medium", "hard"):
+                          part = number(part, level + ": ", lc[level])
+                  return part
+
+              region = s["update_region"]
+              html = region(html, f'<button type="button" class="cs-tile cs-codec" data-cs-open="src:{key}"',
+                            "</button>", tile, key)
+              html = region(html, f'<div class="cs-src" data-cs-src="{key}"',
+                            '<p class="cs-actions">', details, key)
+              js = region(js, f"id: '{key}'", "items:", platform, key)
+              print(key, count)
+
+          html = number(html, "<b>", lc["total"] + hr + gfg, "</b><span>Problems solved</span>")
+          s["INDEX"].write_text(html)
+          s["CODING_DATA"].write_text(js)
+          PY
+
+      - name: Commit refreshed profile numbers
+        id: commit_stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html courses/coding.js
+          if git diff --cached --quiet; then
+            echo "Coding stats are already current; no source change to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update coding platform solved counts"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Start the portfolio deployment
+        if: steps.commit_stats.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-portfolio.yml --ref main
