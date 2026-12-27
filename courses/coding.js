@@ -8,11 +8,11 @@ window.CODING_DATA = {
       name: 'LeetCode',
       short: 'LeetCode',
       profile: 'https://leetcode.com/u/ankit77parekh/',
-      solved: 1901,
+      solved: 2091,
       metrics: [
-        { label: 'Solved', value: '1901' }
+        { label: 'Solved', value: '2091' }
       ],
-      difficulty: { easy: 854, medium: 520, hard: 527 },
+      difficulty: { easy: 854, medium: 625, hard: 612 },
       items: []
     },
     {
@@ -49,9 +49,9 @@ window.CODING_DATA = {
       name: 'Codeforces',
       short: 'CF',
       profile: 'https://codeforces.com/profile/ankitparekh',
-      solved: 0,
+      solved: 18,
       metrics: [
-        { label: 'Solved', value: '0' }
+        { label: 'Solved', value: '18' }
       ],
       items: []
     },
