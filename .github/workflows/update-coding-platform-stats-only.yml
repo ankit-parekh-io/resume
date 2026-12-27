@@ -141,10 +141,10 @@ jobs:
 
           def fetch_cses():
               try:
-                  return read_profile("https://cses.fi/problemset/user/534472/", parse_cses)
+                  return read_profile("https://cses.fi/problemset/user/534472/", parse_cses, headless=False)
               except ValueError:
                   print("Checking the CSES account for explicit zero submissions")
-                  return read_profile("https://cses.fi/user/534472", parse_cses_account)
+                  return read_profile("https://cses.fi/user/534472", parse_cses_account, headless=False)
 
           def fetch_cw():
               data = s["fetch_json"]("https://www.codewars.com/api/v1/users/ankit-parekh-io")
