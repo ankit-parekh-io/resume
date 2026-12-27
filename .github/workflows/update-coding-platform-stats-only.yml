@@ -40,8 +40,8 @@ jobs:
                   page = browser.new_page(locale="en-US")
                   page.goto("https://www.geeksforgeeks.org/profile/ankit77parekh?tab=activity",
                             wait_until="domcontentloaded")
-                  pattern = re.compile(r"(?m)^\s*([1-9][\d,]*)\s+Problems Solved\s*$", re.I)
-                  page.get_by_text("Problems Solved", exact=True).first.wait_for()
+                  pattern = re.compile(r"Problems Overview\s+([1-9][\d,]*)\s+Problems Solved\b", re.I)
+                  page.get_by_text("Problems Overview", exact=True).first.wait_for(timeout=45000)
                   for attempt in range(20):
                       values = pattern.findall(page.locator("body").inner_text())
                       if values and len(set(values)) == 1:
