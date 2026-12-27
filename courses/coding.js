@@ -43,6 +43,28 @@ window.CODING_DATA = {
         { label: 'Solved', value: '778' }
       ],
       items: []
+    },
+    {
+      id: 'cf',
+      name: 'Codeforces',
+      short: 'CF',
+      profile: 'https://codeforces.com/submissions/ankit77parekh',
+      solved: 117,
+      metrics: [
+        { label: 'Solved', value: '117' }
+      ],
+      items: []
+    },
+    {
+      id: 'cc',
+      name: 'CodeChef',
+      short: 'CC',
+      profile: 'https://www.codechef.com/users/ankit_parekh',
+      solved: 373,
+      metrics: [
+        { label: 'Solved', value: '373' }
+      ],
+      items: []
     }
   ]
 };
