@@ -2,6 +2,15 @@ name: Update Coding Platform stats only
 
 on:
   workflow_dispatch:
+    inputs:
+      he_solved:
+        description: "Optional HackerEarth solved count from the local browser helper"
+        type: string
+        required: false
+      cses_solved:
+        description: "Optional CSES solved count from the local browser helper"
+        type: string
+        required: false
 permissions:
   contents: write
   actions: write
@@ -25,9 +34,12 @@ jobs:
         run: python3 -m pip install playwright==1.65.2
 
       - name: Refresh eight solved counts and the Topcoder rating
+        env:
+          HE_SOLVED: ${{ inputs.he_solved }}
+          CSES_SOLVED: ${{ inputs.cses_solved }}
         run: |
           python3 - <<'PY'
-          import re, runpy
+          import os, re, runpy
           s = runpy.run_path("scripts/refresh-coding-stats.py")
           from playwright.sync_api import sync_playwright
           from shutil import which
@@ -170,7 +182,14 @@ jobs:
                                         fetch_gfg, fetch_cf, fetch_cc, fetch_he, fetch_cw, fetch_cses), strict=True):
               previous = int(re.search(rf"id: '{key}'.*?solved: (\d+)", js, re.S)[1])
               try:
-                  result = fetch()
+                  supplied = os.getenv(key.upper() + "_SOLVED", "") if key in ("he", "cses") else ""
+                  if supplied:
+                      if not re.fullmatch(r"[0-9]{1,7}", supplied):
+                          raise ValueError("Invalid profile count")
+                      result = int(supplied)
+                      print(f"{names[key]} source: dispatch input")
+                  else:
+                      result = fetch()
                   value = result["total"] if key == "leet" else result["solved"] if key == "hr" else result
                   if type(value) is not int or value < max(0 if key in ("cf", "he", "cw", "cses") else 1, previous):
                       raise ValueError("Invalid or reduced count")
