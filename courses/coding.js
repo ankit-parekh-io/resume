@@ -65,6 +65,28 @@ window.CODING_DATA = {
         { label: 'Solved', value: '373' }
       ],
       items: []
+    },
+    {
+      id: 'he',
+      name: 'HackerEarth',
+      short: 'HE',
+      profile: 'https://www.hackerearth.com/@ankit77parekh/',
+      solved: 0,
+      metrics: [
+        { label: 'Solved', value: '0' }
+      ],
+      items: []
+    },
+    {
+      id: 'cw',
+      name: 'Codewars',
+      short: 'CW',
+      profile: 'https://www.codewars.com/users/ankit-parekh-io',
+      solved: 0,
+      metrics: [
+        { label: 'Solved', value: '0' }
+      ],
+      items: []
     }
   ]
 };

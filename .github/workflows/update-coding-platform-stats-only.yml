@@ -21,10 +21,10 @@ jobs:
         with:
           ref: main
 
-      - name: Install browser driver for the GFG profile
+      - name: Install browser driver for GFG and HackerEarth
         run: python3 -m pip install playwright==1.65.2
 
-      - name: Refresh all five solved counts
+      - name: Refresh all seven solved counts
         run: |
           python3 - <<'PY'
           import re, runpy
@@ -97,6 +97,23 @@ jobs:
                           return len(seen)
                   raise ValueError("Incomplete submissions pagination")
 
+          def fetch_cw():
+              data = s["fetch_json"]("https://www.codewars.com/api/v1/users/ankit-parekh-io")
+              if data["username"].lower() != "ankit-parekh-io":
+                  raise ValueError("Unexpected Codewars profile")
+              return data["codeChallenges"]["totalCompleted"]
+
+          def fetch_he():
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(executable_path=which("google-chrome"))
+                  page = browser.new_page(locale="en-US")
+                  page.goto("https://www.hackerearth.com/@ankit77parekh/", wait_until="domcontentloaded")
+                  page.get_by_text("Problems Solved", exact=True).first.wait_for(timeout=25000)
+                  matches = re.findall(r"(?m)^\s*([\d,]+)\s+Problems Solved\s*$", page.locator("body").inner_text())
+                  if len(matches) != 1:
+                      raise ValueError("Missing or ambiguous HackerEarth solved count")
+                  return int(matches[0].replace(",", ""))
+
           def fetch_cc():
               from urllib.request import Request, urlopen
               import html as markup
@@ -111,16 +128,17 @@ jobs:
 
           js = s["CODING_DATA"].read_text()
           names = {"leet": "LeetCode", "hr": "HackerRank", "gfg": "GeeksforGeeks",
-                   "cf": "Codeforces", "cc": "CodeChef"}
+                   "cf": "Codeforces", "cc": "CodeChef",
+                   "he": "HackerEarth", "cw": "Codewars"}
           counts = {}
           lc = None
           for key, fetch in zip(names, (s["fetch_leetcode"], s["fetch_hackerrank"],
-                                        fetch_gfg, fetch_cf, fetch_cc), strict=True):
+                                        fetch_gfg, fetch_cf, fetch_cc, fetch_he, fetch_cw), strict=True):
               previous = int(re.search(rf"id: '{key}'.*?solved: (\d+)", js, re.S)[1])
               try:
                   result = fetch()
                   value = result["total"] if key == "leet" else result["solved"] if key == "hr" else result
-                  if type(value) is not int or value < max(0 if key == "cf" else 1, previous):
+                  if type(value) is not int or value < max(0 if key in ("cf", "he", "cw") else 1, previous):
                       raise ValueError("Invalid or reduced count")
                   if key == "leet":
                       lc = result
