@@ -98,6 +98,17 @@ window.CODING_DATA = {
         { label: 'Solved', value: '0' }
       ],
       items: []
+    },
+    {
+      id: 'tc',
+      name: 'Topcoder',
+      short: 'TC',
+      profile: 'https://profiles.topcoder.com/AkkiParekh',
+      rating: 0,
+      metrics: [
+        { label: 'Rating', value: '0' }
+      ],
+      items: []
     }
   ]
 };

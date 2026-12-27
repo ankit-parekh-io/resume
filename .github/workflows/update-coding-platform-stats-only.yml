@@ -24,7 +24,7 @@ jobs:
       - name: Install browser driver for GFG and HackerEarth
         run: python3 -m pip install playwright==1.65.2
 
-      - name: Refresh all eight solved counts
+      - name: Refresh eight solved counts and the Topcoder rating
         run: |
           python3 - <<'PY'
           import re, runpy
@@ -197,6 +197,38 @@ jobs:
                             '<p class="cs-actions">', details, key)
               js = region(js, f"id: '{key}'", "items:", platform, key)
               print(key, count)
+
+          # Topcoder publishes a rating, which can decrease and is never added to solves.
+          def fetch_rating():
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(executable_path=which("google-chrome"))
+                  page = browser.new_page(locale="en-US")
+                  page.goto("https://profiles.topcoder.com/AkkiParekh", wait_until="domcontentloaded")
+                  page.get_by_text("Rating", exact=True).first.wait_for(timeout=20000)
+                  body = page.locator("body").inner_text()
+                  matches = re.findall(r"(?m)^\s*([\d,]+)\s+Rating\s*$", body)
+                  if "AkkiParekh" not in body or len(matches) != 1:
+                      raise ValueError("Missing profile or rating")
+                  return int(matches[0].replace(",", ""))
+
+          try:
+              rating = fetch_rating()
+          except Exception as exc:
+              print(f"::warning::Topcoder unavailable ({type(exc).__name__}). Keeping existing rating.")
+          else:
+              def rating_tile(part):
+                  part = number(part, "Topcoder: Rating ", rating)
+                  return number(part, '<span class="cs-big">', rating)
+
+              def rating_data(part):
+                  part = number(part, "rating: ", rating)
+                  return number(part, "label: 'Rating', value: '", rating)
+
+              html = region(html, 'data-cs-open="src:tc" aria-haspopup', '</button>', rating_tile, "Topcoder")
+              html = region(html, 'data-cs-src="tc"', '<p class="cs-actions">',
+                            lambda part: number(part, "<div><b>", rating, "</b><span>Rating"), "Topcoder")
+              js = region(js, "id: 'tc'", "items:", rating_data, "Topcoder")
+              print("Topcoder rating", rating)
 
           html = number(html, "<b>", sum(counts.values()), "</b><span>Problems solved</span>")
           s["INDEX"].write_text(html)
