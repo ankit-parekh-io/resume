@@ -71,9 +71,9 @@ window.CODING_DATA = {
       name: 'HackerEarth',
       short: 'HE',
       profile: 'https://www.hackerearth.com/@ankit77parekh/',
-      solved: 140,
+      solved: 155,
       metrics: [
-        { label: 'Solved', value: '140' }
+        { label: 'Solved', value: '155' }
       ],
       items: []
     },
