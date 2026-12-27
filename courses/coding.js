@@ -48,10 +48,10 @@ window.CODING_DATA = {
       id: 'cf',
       name: 'Codeforces',
       short: 'CF',
-      profile: 'https://codeforces.com/submissions/ankit77parekh',
-      solved: 117,
+      profile: 'https://codeforces.com/profile/ankitparekh',
+      solved: 0,
       metrics: [
-        { label: 'Solved', value: '117' }
+        { label: 'Solved', value: '0' }
       ],
       items: []
     },
