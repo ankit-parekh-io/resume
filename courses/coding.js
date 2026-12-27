@@ -8,11 +8,11 @@ window.CODING_DATA = {
       name: 'LeetCode',
       short: 'LeetCode',
       profile: 'https://leetcode.com/u/ankit77parekh/',
-      solved: 2192,
+      solved: 2215,
       metrics: [
-        { label: 'Solved', value: '2192' }
+        { label: 'Solved', value: '2215' }
       ],
-      difficulty: { easy: 854, medium: 686, hard: 652 },
+      difficulty: { easy: 854, medium: 698, hard: 663 },
       items: []
     },
     {
@@ -71,9 +71,9 @@ window.CODING_DATA = {
       name: 'HackerEarth',
       short: 'HE',
       profile: 'https://www.hackerearth.com/@ankit77parekh/',
-      solved: 0,
+      solved: 19,
       metrics: [
-        { label: 'Solved', value: '0' }
+        { label: 'Solved', value: '19' }
       ],
       items: []
     },
@@ -82,9 +82,9 @@ window.CODING_DATA = {
       name: 'Codewars',
       short: 'CW',
       profile: 'https://www.codewars.com/users/ankit-parekh-io',
-      solved: 4,
+      solved: 21,
       metrics: [
-        { label: 'Solved', value: '4' }
+        { label: 'Solved', value: '21' }
       ],
       items: []
     },
@@ -104,9 +104,9 @@ window.CODING_DATA = {
       name: 'Exercism',
       short: 'EX',
       profile: 'https://exercism.org/profiles/ankit-parekh-io',
-      published: 87,
+      published: 91,
       metrics: [
-        { label: 'Published', value: '87' }
+        { label: 'Published', value: '91' }
       ],
       items: []
     }
