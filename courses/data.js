@@ -1,5 +1,5 @@
 window.COURSE_DATA = {
-  "total": 75,
+  "total": 82,
   "upNext": {
     "academy": "cl",
     "title": "AI Fluency for nonprofits"
@@ -65,76 +65,193 @@ window.COURSE_DATA = {
       "completedOn": "2026-11-27"
     },
     {
-      "id": 1,
+      "id": 76,
       "academy": "oa",
-      "title": "Optimize AI Application Performance",
-      "href": "https://academy.openai.com/",
-      "kind": "completed",
-      "label": "Completed"
+      "title": "Build With AI - OpenAI API Pathway Completion",
+      "href": "https://oaiacademy.credential.net/767cab9a-8096-46fc-a878-cb7fe983c173",
+      "kind": "certificate",
+      "label": "Certificate",
+      "completedOn": "2026-12-28"
     },
     {
-      "id": 2,
+      "id": 77,
       "academy": "oa",
-      "title": "Get Started with Codex",
-      "href": "https://academy.openai.com/",
-      "kind": "completed",
-      "label": "Completed"
+      "title": "Apply AI at Work Pathway Completion",
+      "href": "https://oaiacademy.credential.net/7cd3d257-6b79-40c6-a182-54d4b081cc68",
+      "kind": "certificate",
+      "label": "Certificate",
+      "completedOn": "2026-12-28"
     },
     {
-      "id": 3,
+      "id": 78,
       "academy": "oa",
-      "title": "Extend Codex Workflows",
-      "href": "https://academy.openai.com/",
-      "kind": "completed",
-      "label": "Completed"
-    },
-    {
-      "id": 4,
-      "academy": "oa",
-      "title": "Scale Codex Across Governed Teams and Systems",
-      "href": "https://academy.openai.com/",
-      "kind": "completed",
-      "label": "Completed"
-    },
-    {
-      "id": 5,
-      "academy": "oa",
-      "title": "Applied AI Foundations",
-      "href": "https://academy.openai.com/",
-      "kind": "completed",
-      "label": "Completed"
+      "title": "Build with AI - Codex Pathway Completion",
+      "href": "https://oaiacademy.credential.net/f3f7c242-b065-4264-b9bb-f17d9e53e278",
+      "kind": "certificate",
+      "label": "Certificate",
+      "completedOn": "2026-12-28"
     },
     {
       "id": 6,
       "academy": "oa",
       "title": "Agents and Workflows",
-      "href": "https://academy.openai.com/",
-      "kind": "completed",
-      "label": "Completed"
+      "href": "https://oaiacademy.credential.net/72041cfd-4a7f-40d7-bda3-7e1dd8e92aaf",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
     },
     {
-      "id": 7,
+      "id": 1,
       "academy": "oa",
-      "title": "AI Leadership",
-      "href": "https://academy.openai.com/",
-      "kind": "completed",
-      "label": "Completed"
+      "title": "Optimize AI Application Performance",
+      "href": "https://oaiacademy.credential.net/a7f07b4d-f059-4d8c-abb9-d7cc3f06a7b7",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
     },
     {
-      "id": 8,
+      "id": 5,
       "academy": "oa",
-      "title": "AI for Educators",
-      "href": "https://academy.openai.com/",
-      "kind": "completed",
-      "label": "Completed"
+      "title": "Applied AI Foundations",
+      "href": "https://oaiacademy.credential.net/3953e12c-32f7-4de7-b55b-637281ff9696",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 3,
+      "academy": "oa",
+      "title": "Extend Codex Workflows",
+      "href": "https://oaiacademy.credential.net/9d9d1cf6-9333-4ef2-b5da-298b6df04c6b",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 2,
+      "academy": "oa",
+      "title": "Get Started with Codex",
+      "href": "https://oaiacademy.credential.net/ef2715ea-f4c8-4acb-b78a-323b875ab117",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
     },
     {
       "id": 9,
       "academy": "oa",
       "title": "AI for College Students",
-      "href": "https://academy.openai.com/",
+      "href": "https://oaiacademy.credential.net/a5adb3f7-482c-469b-9ba0-57a498c96130",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 8,
+      "academy": "oa",
+      "title": "AI for Educators",
+      "href": "https://oaiacademy.credential.net/20c2cf44-d7f4-4c59-937f-97b8c07c7d29",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 4,
+      "academy": "oa",
+      "title": "Scale Codex Across Teams and Systems",
+      "href": "https://oaiacademy.credential.net/e5a59a18-cde7-4032-8bb8-5d33a2960e02",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 7,
+      "academy": "oa",
+      "title": "AI Leadership",
+      "href": "https://oaiacademy.credential.net/4d577761-4be2-498c-b4ae-dd8a6a9179a0",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 29,
+      "academy": "oa",
+      "title": "Evaluate AI Applications",
+      "href": "https://oaiacademy.credential.net/453e314c-77dc-4252-aaf5-5dde7f630845?key=2d010755d75f7d98374322dab4252d63176692ea442de03c74cda43e9e539350",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-11-04"
+    },
+    {
+      "id": 31,
+      "academy": "oa",
+      "title": "Build with Retrieval-Augmented Generation",
+      "href": "https://oaiacademy.credential.net/6c471ecb-159a-4b84-841e-801a21efd016?key=1fcfde155a8ad01df043fd89dc6da8589094f17f3b47ed207cf7bad4ef1b4a10",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-11-04"
+    },
+    {
+      "id": 32,
+      "academy": "oa",
+      "title": "Design and Build Agentic Systems",
+      "href": "https://oaiacademy.credential.net/d950467d-5e54-4f11-ad29-403162d60e40?key=3fec1e06cb5f38c12fc61b0f92b5d25404a674cf14b4844743823ec4186b0028",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-11-04"
+    },
+    {
+      "id": 33,
+      "academy": "oa",
+      "title": "AI Foundations",
+      "href": "https://oaiacademy.credential.net/edf4f664-f4ae-4229-bbb1-80e1b5716118?key=c56a6a7b5375a2a8b0c9a6e0ac1a4659ec0a651d3f7237876ea1e48ff8eb5603",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-11-04"
+    },
+    {
+      "id": 42,
+      "academy": "oa",
+      "title": "Scope AI Solutions",
+      "href": "https://oaiacademy.credential.net/f0538e64-47ad-4f1b-bf1a-c98e6bd98c3a?key=beea4ce4305ff3e9dc6d2aceed6c35b75ed205c730956f729779d06316412507",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-11-02"
+    },
+    {
+      "id": 79,
+      "academy": "oa",
+      "title": "Enterprise Release Drop: December 2026",
+      "href": "https://academy.openai.com/home/courses/enterprise-release-drop-december-2026-3a5nd",
       "kind": "completed",
-      "label": "Completed"
+      "label": "Completed",
+      "completedOn": "2026-12-29"
+    },
+    {
+      "id": 80,
+      "academy": "oa",
+      "title": "Enterprise Release Drop: November 2026",
+      "href": "https://academy.openai.com/home/courses/enterprise-release-drop-november-2026-31ou4",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-29"
+    },
+    {
+      "id": 81,
+      "academy": "oa",
+      "title": "Enterprise Release Activation: October 2026",
+      "href": "https://academy.openai.com/home/courses/enterprise-release-activation-october-2026-zpprq",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-29"
+    },
+    {
+      "id": 82,
+      "academy": "oa",
+      "title": "Enterprise Release Activation: November 2026",
+      "href": "https://academy.openai.com/home/courses/enterprise-release-activation-november-2026-zg4fj",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-29"
     },
     {
       "id": 70,
@@ -346,48 +463,12 @@ window.COURSE_DATA = {
       "label": "Badge"
     },
     {
-      "id": 29,
-      "academy": "oa",
-      "title": "Evaluate AI Applications",
-      "href": "https://oaiacademy.credential.net/453e314c-77dc-4252-aaf5-5dde7f630845?key=2d010755d75f7d98374322dab4252d63176692ea442de03c74cda43e9e539350",
-      "kind": "badge",
-      "label": "Badge",
-      "completedOn": "2026-11-04"
-    },
-    {
       "id": 30,
       "academy": "cl",
       "title": "Building with the Claude API",
       "href": "https://academy.claude.com/badges/2a421253-657d-4e3d-a8c7-bb5fe9d19f45",
       "kind": "badge",
       "label": "Badge"
-    },
-    {
-      "id": 31,
-      "academy": "oa",
-      "title": "Build with Retrieval-Augmented Generation",
-      "href": "https://oaiacademy.credential.net/6c471ecb-159a-4b84-841e-801a21efd016?key=1fcfde155a8ad01df043fd89dc6da8589094f17f3b47ed207cf7bad4ef1b4a10",
-      "kind": "badge",
-      "label": "Badge",
-      "completedOn": "2026-11-04"
-    },
-    {
-      "id": 32,
-      "academy": "oa",
-      "title": "Design and Build Agentic Systems",
-      "href": "https://oaiacademy.credential.net/d950467d-5e54-4f11-ad29-403162d60e40?key=3fec1e06cb5f38c12fc61b0f92b5d25404a674cf14b4844743823ec4186b0028",
-      "kind": "badge",
-      "label": "Badge",
-      "completedOn": "2026-11-04"
-    },
-    {
-      "id": 33,
-      "academy": "oa",
-      "title": "AI Foundations",
-      "href": "https://oaiacademy.credential.net/edf4f664-f4ae-4229-bbb1-80e1b5716118?key=c56a6a7b5375a2a8b0c9a6e0ac1a4659ec0a651d3f7237876ea1e48ff8eb5603",
-      "kind": "badge",
-      "label": "Badge",
-      "completedOn": "2026-11-04"
     },
     {
       "id": 34,
@@ -457,15 +538,6 @@ window.COURSE_DATA = {
       "href": "https://academy.claude.com/badges/40e809cb-651c-4b90-b401-4f66e47fa48d",
       "kind": "badge",
       "label": "Badge"
-    },
-    {
-      "id": 42,
-      "academy": "oa",
-      "title": "Scope AI Solutions",
-      "href": "https://oaiacademy.credential.net/f0538e64-47ad-4f1b-bf1a-c98e6bd98c3a?key=beea4ce4305ff3e9dc6d2aceed6c35b75ed205c730956f729779d06316412507",
-      "kind": "badge",
-      "label": "Badge",
-      "completedOn": "2026-11-02"
     },
     {
       "id": 43,
