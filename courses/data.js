@@ -1,8 +1,8 @@
 window.COURSE_DATA = {
-  "total": 69,
+  "total": 75,
   "upNext": {
     "academy": "cl",
-    "title": "Claude with Amazon Bedrock"
+    "title": "AI Fluency for nonprofits"
   },
   "academies": [
     {
@@ -135,6 +135,60 @@ window.COURSE_DATA = {
       "href": "https://academy.openai.com/",
       "kind": "completed",
       "label": "Completed"
+    },
+    {
+      "id": 70,
+      "academy": "cl",
+      "title": "Build an MCP server",
+      "href": "https://academy.claude.com/badges/cf34a9ae-9c8c-45a3-a641-aacecced731e",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 71,
+      "academy": "cl",
+      "title": "Claude on Google Cloud",
+      "href": "https://academy.claude.com/badges/1222dffd-73b9-4765-9456-b1016b752cfb",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 72,
+      "academy": "cl",
+      "title": "Claude with Amazon Bedrock",
+      "href": "https://academy.claude.com/badges/80437f86-334e-4185-915a-9eb811e26db6",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 73,
+      "academy": "cl",
+      "title": "AI Fluency for small businesses",
+      "href": "https://academy.claude.com/badges/5024503b-7988-4cf4-bfd5-02eeff770ee3",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 74,
+      "academy": "cl",
+      "title": "AI Fluency for pK–12 educators",
+      "href": "https://academy.claude.com/badges/5299f23a-f203-44aa-872e-dc085e4c29c0",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 75,
+      "academy": "cl",
+      "title": "AI Fluency for creative work",
+      "href": "https://academy.claude.com/badges/deb6e1f2-976f-4621-8b30-9030b5f86e05",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-28"
     },
     {
       "id": 10,
@@ -287,7 +341,7 @@ window.COURSE_DATA = {
       "id": 28,
       "academy": "cl",
       "title": "Introduction to evals",
-      "href": "https://academy.claude.com/courses/introduction-to-evals",
+      "href": "https://academy.claude.com/badges/f5345b94-453a-4d19-9409-cb1c705110ac",
       "kind": "badge",
       "label": "Badge"
     },
@@ -304,7 +358,7 @@ window.COURSE_DATA = {
       "id": 30,
       "academy": "cl",
       "title": "Building with the Claude API",
-      "href": "https://academy.claude.com/courses/building-with-the-claude-api",
+      "href": "https://academy.claude.com/badges/2a421253-657d-4e3d-a8c7-bb5fe9d19f45",
       "kind": "badge",
       "label": "Badge"
     },
@@ -348,7 +402,7 @@ window.COURSE_DATA = {
       "id": 35,
       "academy": "cl",
       "title": "Introduction to Claude Tag",
-      "href": "https://academy.claude.com/courses/introduction-to-claude-tag",
+      "href": "https://academy.claude.com/badges/9a2b28f7-bec7-4725-9bf0-5f451fb55c27",
       "kind": "badge",
       "label": "Badge"
     },
@@ -365,7 +419,7 @@ window.COURSE_DATA = {
       "id": 37,
       "academy": "cl",
       "title": "Introduction to Claude Cowork",
-      "href": "https://academy.claude.com/courses/introduction-to-claude-cowork",
+      "href": "https://academy.claude.com/badges/9ea27de5-53ff-4db4-b001-06593aa9475a",
       "kind": "badge",
       "label": "Badge"
     },
@@ -400,7 +454,7 @@ window.COURSE_DATA = {
       "id": 41,
       "academy": "cl",
       "title": "Model Context Protocol: Advanced topics",
-      "href": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
+      "href": "https://academy.claude.com/badges/40e809cb-651c-4b90-b401-4f66e47fa48d",
       "kind": "badge",
       "label": "Badge"
     },
@@ -417,7 +471,7 @@ window.COURSE_DATA = {
       "id": 43,
       "academy": "cl",
       "title": "Tool use with the Messages API",
-      "href": "https://academy.claude.com/courses/tool-use-with-the-messages-api",
+      "href": "https://academy.claude.com/badges/0edb7c20-d97b-4623-b2d9-223492f93eac",
       "kind": "badge",
       "label": "Badge"
     },
@@ -434,7 +488,7 @@ window.COURSE_DATA = {
       "id": 45,
       "academy": "cl",
       "title": "Claude Code in action",
-      "href": "https://academy.claude.com/courses/claude-code-in-action",
+      "href": "https://academy.claude.com/badges/71314f7c-c9de-47f6-b414-7873bc36aa01",
       "kind": "badge",
       "label": "Badge"
     },
@@ -477,7 +531,7 @@ window.COURSE_DATA = {
       "id": 50,
       "academy": "cl",
       "title": "Introduction to Model Context Protocol",
-      "href": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+      "href": "https://academy.claude.com/badges/bfa0e53f-be40-4fd6-b214-304d03c929dc",
       "kind": "badge",
       "label": "Badge"
     },
@@ -492,8 +546,8 @@ window.COURSE_DATA = {
     {
       "id": 52,
       "academy": "cl",
-      "title": "Building effective human-agent teams",
-      "href": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+      "title": "Building effective human-agent teams (beta)",
+      "href": "https://academy.claude.com/badges/54b17fbd-dd31-4625-8520-13b10951b8ea",
       "kind": "badge",
       "label": "Badge"
     },
@@ -517,8 +571,8 @@ window.COURSE_DATA = {
     {
       "id": 55,
       "academy": "cl",
-      "title": "Deploying Claude Enterprise with confidence",
-      "href": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence",
+      "title": "Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
+      "href": "https://academy.claude.com/badges/6b3ece50-c8dc-4acf-b828-4106b2e8b09a",
       "kind": "badge",
       "label": "Badge"
     },
@@ -571,7 +625,7 @@ window.COURSE_DATA = {
       "id": 61,
       "academy": "cl",
       "title": "Claude Platform 101",
-      "href": "https://academy.claude.com/courses/claude-platform-101",
+      "href": "https://academy.claude.com/badges/53b9a6e2-8626-493b-94dc-ba45be12cb6e",
       "kind": "badge",
       "label": "Badge"
     },
@@ -579,7 +633,7 @@ window.COURSE_DATA = {
       "id": 62,
       "academy": "cl",
       "title": "Claude Code 101",
-      "href": "https://academy.claude.com/courses/claude-code-101",
+      "href": "https://academy.claude.com/badges/232d1a99-e3de-473b-9f7c-ad82fde8bf41",
       "kind": "badge",
       "label": "Badge"
     },
@@ -587,7 +641,7 @@ window.COURSE_DATA = {
       "id": 63,
       "academy": "cl",
       "title": "AI Fluency for builders",
-      "href": "https://academy.claude.com/courses/ai-fluency-for-builders",
+      "href": "https://academy.claude.com/badges/f8b98418-5de8-4f73-af30-1a3a2f6cdd43",
       "kind": "badge",
       "label": "Badge"
     },
@@ -595,7 +649,7 @@ window.COURSE_DATA = {
       "id": 64,
       "academy": "cl",
       "title": "AI Fluency: Framework and foundations",
-      "href": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+      "href": "https://academy.claude.com/badges/5fd84375-7af9-44fd-ac73-7a0ef2180385",
       "kind": "badge",
       "label": "Badge"
     },
@@ -603,7 +657,7 @@ window.COURSE_DATA = {
       "id": 65,
       "academy": "cl",
       "title": "Claude 101",
-      "href": "https://academy.claude.com/courses/claude-101",
+      "href": "https://academy.claude.com/badges/296b7372-f19a-4f46-8870-92a2587c1120",
       "kind": "badge",
       "label": "Badge"
     },
@@ -611,7 +665,7 @@ window.COURSE_DATA = {
       "id": 66,
       "academy": "cl",
       "title": "AI capabilities and limitations",
-      "href": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+      "href": "https://academy.claude.com/badges/5b4ecdde-6757-4835-a0db-925ad022a303",
       "kind": "badge",
       "label": "Badge"
     }
