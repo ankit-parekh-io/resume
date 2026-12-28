@@ -38,9 +38,9 @@ window.CODING_DATA = {
       name: 'GeeksforGeeks',
       short: 'GfG',
       profile: 'https://www.geeksforgeeks.org/profile/ankit77parekh',
-      solved: 778,
+      solved: 1018,
       metrics: [
-        { label: 'Solved', value: '778' }
+        { label: 'Solved', value: '1018' }
       ],
       items: []
     },
@@ -71,9 +71,9 @@ window.CODING_DATA = {
       name: 'HackerEarth',
       short: 'HE',
       profile: 'https://www.hackerearth.com/@ankit77parekh/',
-      solved: 155,
+      solved: 220,
       metrics: [
-        { label: 'Solved', value: '155' }
+        { label: 'Solved', value: '220' }
       ],
       items: []
     },
