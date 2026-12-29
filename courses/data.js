@@ -1,5 +1,5 @@
 window.COURSE_DATA = {
-  "total": 84,
+  "total": 85,
   "upNext": {
     "academy": "cl",
     "title": "AI Fluency for nonprofits"
@@ -426,6 +426,15 @@ window.COURSE_DATA = {
       "kind": "certificate",
       "label": "Certificate",
       "completedOn": "2026-12-28"
+    },
+    {
+      "id": 85,
+      "academy": "hf",
+      "title": "MCP Course — Unit 3: MCP for Production Automation",
+      "href": "https://huggingface.co/datasets/context-course/certificates/resolve/18eb08af03e769cfef427f73ccb745d5a0af2f9b/certificates/AnkitParekh786/2026-11-26.png",
+      "kind": "certificate",
+      "label": "Certificate",
+      "completedOn": "2026-11-26"
     },
     {
       "id": 20,
