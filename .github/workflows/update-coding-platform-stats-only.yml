@@ -2,11 +2,6 @@ name: Update Coding Platform stats only
 
 on:
   workflow_dispatch:
-    inputs:
-      cses_reading:
-        description: 'Optional signed-in CSES reading (534472 epoch solved/total)'
-        required: false
-        type: string
 permissions:
   contents: write
   actions: write
@@ -30,8 +25,6 @@ jobs:
         run: python3 -m pip install playwright==1.65.2
 
       - name: Refresh eight solved counts and Exercism published solutions
-        env:
-          CSES_READING: ${{ inputs.cses_reading }}
         run: |
           xvfb-run -a python3 - <<'PY'
           import re, runpy
@@ -144,17 +137,7 @@ jobs:
               if match and 0 <= int(match[1]) <= int(match[2]) and int(match[2]) > 0:
                   return int(match[1])
 
-          cses_browser = False
           def fetch_cses():
-              global cses_browser
-              import os, time
-              reading = re.fullmatch(r"534472 (\d{10}) (\d+/\d+)", os.getenv("CSES_READING", ""))
-              if reading and 0 <= time.time() - int(reading[1]) <= 600:
-                  count = parse_cses("Solved tasks: " + reading[2])
-                  if count is not None:
-                      cses_browser = True
-                      print("CSES verified separately through signed-in browser")
-                      return count
               # The public account page reports attempts, not distinct accepted tasks.
               return read_profile("https://cses.fi/problemset/user/534472/", parse_cses, headless=False)
 
@@ -278,8 +261,7 @@ jobs:
               fresh.add("ex")
               print("Exercism published", published)
 
-          print(f"Direct automatic lookups: {len(fresh) - int(cses_browser)}/9")
-          print(f"Fresh counts including browser verification: {len(fresh)}/9")
+          print(f"Fresh automatic lookups: {len(fresh)}/9")
 
           html = number(html, "<b>", sum(counts.values()), "</b><span>Problems solved</span>")
           s["INDEX"].write_text(html)
