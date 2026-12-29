@@ -1,5 +1,5 @@
 window.COURSE_DATA = {
-  "total": 82,
+  "total": 84,
   "upNext": {
     "academy": "cl",
     "title": "AI Fluency for nonprofits"
@@ -376,41 +376,62 @@ window.COURSE_DATA = {
     {
       "id": 18,
       "academy": "hf",
-      "title": "Agents Course",
-      "href": "https://huggingface.co/spaces/agents-course/Unit4-Final-Certificate",
+      "title": "Agents Course — Unit 1: Foundations of Agents",
+      "href": "https://huggingface.co/datasets/agents-course/certificates/resolve/810f57455fba05d8f30d09ff7e79e698351a1ecf/certificates/AnkitParekh786/2026-12-28.png",
       "kind": "certificate",
-      "label": "Certificate"
+      "label": "Certificate",
+      "completedOn": "2026-12-28"
     },
     {
       "id": 19,
       "academy": "hf",
-      "title": "MCP Course",
-      "href": "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/AnkitParekh786/2026-11-26.png",
+      "title": "MCP Course — Unit 1: Fundamentals of MCP",
+      "href": "https://huggingface.co/datasets/context-course/certificates/resolve/main/certificates/AnkitParekh786/2026-12-28.png",
       "kind": "certificate",
       "label": "Certificate",
-      "completedOn": "2026-11-26"
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 21,
+      "academy": "hf",
+      "title": "The LLM Course — Unit 1: Fundamentals of LLMs",
+      "href": "https://huggingface.co/datasets/agents-course/certificates/resolve/6183835351d6c22fc14b144762b1808bbff02877/certificates/AnkitParekh786/2026-12-28.png",
+      "kind": "certificate",
+      "label": "Certificate",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 22,
+      "academy": "hf",
+      "title": "LLM Post Training — Unit 1: Supervised Fine-tuning",
+      "href": "https://huggingface.co/datasets/smol-course/certificates/resolve/e6f3b2d6d5953e46229f16a4b6ad4bc29ecdc4c3/certificates/AnkitParekh786/2026-12-28.png",
+      "kind": "certificate",
+      "label": "Certificate",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 83,
+      "academy": "hf",
+      "title": "LLM Post Training — Unit 2: Preference Alignment",
+      "href": "https://huggingface.co/datasets/smol-course/certificates/resolve/4510676c3b96487e28bfc2f4fc7402459c7c4926/certificates/AnkitParekh786/2026-12-28.png",
+      "kind": "certificate",
+      "label": "Certificate",
+      "completedOn": "2026-12-28"
+    },
+    {
+      "id": 84,
+      "academy": "hf",
+      "title": "LLM Post Training — Unit 4: Vision Language Models",
+      "href": "https://huggingface.co/datasets/smol-course/certificates/resolve/4f5932db92c4308be8427b499c1ea3a5529983e1/certificates/AnkitParekh786/2026-12-28.png",
+      "kind": "certificate",
+      "label": "Certificate",
+      "completedOn": "2026-12-28"
     },
     {
       "id": 20,
       "academy": "hf",
       "title": "Context Course",
       "href": "https://huggingface.co/learn/context-course",
-      "kind": "completed",
-      "label": "Completed"
-    },
-    {
-      "id": 21,
-      "academy": "hf",
-      "title": "LLM Course",
-      "href": "https://huggingface.co/learn/llm-course",
-      "kind": "completed",
-      "label": "Completed"
-    },
-    {
-      "id": 22,
-      "academy": "hf",
-      "title": "a smol course",
-      "href": "https://huggingface.co/learn/smol-course",
       "kind": "completed",
       "label": "Completed"
     },
