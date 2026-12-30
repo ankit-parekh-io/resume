@@ -1,5 +1,5 @@
 window.COURSE_DATA = {
-  "total": 130,
+  "total": 132,
   "upNext": {
     "academy": "cl",
     "title": "AI Fluency for nonprofits"
@@ -743,6 +743,24 @@ window.COURSE_DATA = {
       "href": "https://academy.claude.com/badges/5b4ecdde-6757-4835-a0db-925ad022a303",
       "kind": "badge",
       "label": "Badge"
+    },
+    {
+      "id": 131,
+      "academy": "gg",
+      "title": "Engineer AI Agents with Agent Development Kit (ADK)",
+      "href": "https://www.credly.com/badges/d07c6138-9768-4664-81d8-d1e941d8c577",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 132,
+      "academy": "gg",
+      "title": "Prompt Design in Vertex AI Skill Badge",
+      "href": "https://www.credly.com/badges/e7a84b28-ec9e-45b7-b883-e1e8270636b2",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-30"
     },
     {
       "id": 86,
