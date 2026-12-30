@@ -8,11 +8,11 @@ window.CODING_DATA = {
       name: 'LeetCode',
       short: 'LeetCode',
       profile: 'https://leetcode.com/u/ankit77parekh/',
-      solved: 3301,
+      solved: 3337,
       metrics: [
-        { label: 'Solved', value: '3301' }
+        { label: 'Solved', value: '3337' }
       ],
-      difficulty: { easy: 854, medium: 1643, hard: 804 },
+      difficulty: { easy: 854, medium: 1679, hard: 804 },
       items: []
     },
     {
@@ -20,10 +20,10 @@ window.CODING_DATA = {
       name: 'HackerRank',
       short: 'HackerRank',
       profile: 'https://www.hackerrank.com/profile/ankit77parekh',
-      solved: 394,
+      solved: 401,
       metrics: [
         { label: 'Problem Solving', value: '3★' },
-        { label: 'Solved', value: '394' },
+        { label: 'Solved', value: '401' },
         { label: 'Points', value: '14986.29' }
       ],
       stars: [
@@ -38,9 +38,9 @@ window.CODING_DATA = {
       name: 'GeeksforGeeks',
       short: 'GfG',
       profile: 'https://www.geeksforgeeks.org/profile/ankit77parekh',
-      solved: 1738,
+      solved: 1802,
       metrics: [
-        { label: 'Solved', value: '1738' }
+        { label: 'Solved', value: '1802' }
       ],
       items: []
     },
@@ -60,9 +60,9 @@ window.CODING_DATA = {
       name: 'CodeChef',
       short: 'CC',
       profile: 'https://www.codechef.com/users/ankit_parekh',
-      solved: 875,
+      solved: 878,
       metrics: [
-        { label: 'Solved', value: '875' }
+        { label: 'Solved', value: '878' }
       ],
       items: []
     },
