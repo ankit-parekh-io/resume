@@ -1116,11 +1116,11 @@ window.COURSE_DATA = {
     {
       "id": 127,
       "academy": "gg",
-      "title": "Create Your First Gemini Enterprise Application",
-      "href": "https://www.skills.google/course_templates/1586",
-      "kind": "completed",
-      "label": "Completed",
-      "completedOn": "2026-11-26"
+      "title": "Create Your First Gemini Application",
+      "href": "https://www.credly.com/badges/1eb89e21-124d-45ff-ac2a-05dd5f29062d",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-30"
     },
     {
       "id": 128,
