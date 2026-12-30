@@ -1,5 +1,5 @@
 window.COURSE_DATA = {
-  "total": 85,
+  "total": 130,
   "upNext": {
     "academy": "cl",
     "title": "AI Fluency for nonprofits"
@@ -37,33 +37,6 @@ window.COURSE_DATA = {
     }
   ],
   "items": [
-    {
-      "id": 67,
-      "academy": "gg",
-      "title": "Introduction to Large Language Models",
-      "href": "https://www.skills.google/course_templates/539/badge",
-      "kind": "completed",
-      "label": "Completed",
-      "completedOn": "2026-11-27"
-    },
-    {
-      "id": 68,
-      "academy": "gg",
-      "title": "Responsible AI: Applying AI Principles with Google Cloud",
-      "href": "https://www.skills.google/course_templates/388/badge",
-      "kind": "completed",
-      "label": "Completed",
-      "completedOn": "2026-11-27"
-    },
-    {
-      "id": 69,
-      "academy": "gg",
-      "title": "Introduction to Agents and Google’s Agent Ecosystem",
-      "href": "https://www.skills.google/paths/3546",
-      "kind": "completed",
-      "label": "Completed",
-      "completedOn": "2026-11-27"
-    },
     {
       "id": 76,
       "academy": "oa",
@@ -770,6 +743,438 @@ window.COURSE_DATA = {
       "href": "https://academy.claude.com/badges/5b4ecdde-6757-4835-a0db-925ad022a303",
       "kind": "badge",
       "label": "Badge"
+    },
+    {
+      "id": 86,
+      "academy": "gg",
+      "title": "Introduction to Cloud Identity",
+      "href": "https://www.skills.google/course_templates/44",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 87,
+      "academy": "gg",
+      "title": "Google Workspace Data Governance",
+      "href": "https://www.skills.google/course_templates/91",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 88,
+      "academy": "gg",
+      "title": "Managing and Securing the Apigee Hybrid API Platform",
+      "href": "https://www.skills.google/course_templates/168",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 89,
+      "academy": "gg",
+      "title": "Exploring Data Transformation with Google Cloud",
+      "href": "https://www.skills.google/course_templates/267",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 90,
+      "academy": "gg",
+      "title": "Planetary Scale Earth Observation with Google Earth Engine",
+      "href": "https://www.skills.google/course_templates/518",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 91,
+      "academy": "gg",
+      "title": "Modernize Infrastructure and Applications with Google Cloud",
+      "href": "https://www.skills.google/course_templates/265",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 92,
+      "academy": "gg",
+      "title": "Trust and Security with Google Cloud",
+      "href": "https://www.skills.google/course_templates/945",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 93,
+      "academy": "gg",
+      "title": "Upgrading and Monitoring the Apigee Hybrid API Platform",
+      "href": "https://www.skills.google/course_templates/169",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 94,
+      "academy": "gg",
+      "title": "Machine Learning Operations (MLOps): Getting Started",
+      "href": "https://www.skills.google/course_templates/158",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 95,
+      "academy": "gg",
+      "title": "Machine Learning Operations (MLOps) for Generative AI",
+      "href": "https://www.skills.google/course_templates/927",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 96,
+      "academy": "gg",
+      "title": "Innovating with Google Cloud Artificial Intelligence",
+      "href": "https://www.skills.google/course_templates/946",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 97,
+      "academy": "gg",
+      "title": "Scaling with Google Cloud Operations",
+      "href": "https://www.skills.google/course_templates/271",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 98,
+      "academy": "gg",
+      "title": "Digital Transformation with Google Cloud",
+      "href": "https://www.skills.google/course_templates/266",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 99,
+      "academy": "gg",
+      "title": "Responsible AI for Developers: Fairness & Bias",
+      "href": "https://www.skills.google/course_templates/985",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 100,
+      "academy": "gg",
+      "title": "Security Command Center Fundamentals",
+      "href": "https://www.skills.google/course_templates/953",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 101,
+      "academy": "gg",
+      "title": "AppSheet Team Hierarchy",
+      "href": "https://www.skills.google/course_templates/565",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 102,
+      "academy": "gg",
+      "title": "Running SAP Workloads on Google Cloud: Fundamentals",
+      "href": "https://www.skills.google/course_templates/170",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 103,
+      "academy": "gg",
+      "title": "Introduction to Security in the World of AI",
+      "href": "https://www.skills.google/course_templates/1147",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 104,
+      "academy": "gg",
+      "title": "Generative AI for Healthcare",
+      "href": "https://www.skills.google/course_templates/1081",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 105,
+      "academy": "gg",
+      "title": "Build a Certification Study Guide: PCNE Exam Prep",
+      "href": "https://www.skills.google/course_templates/383",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 106,
+      "academy": "gg",
+      "title": "Build a Certification Study Guide: PCSE Exam Prep",
+      "href": "https://www.skills.google/course_templates/397",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 107,
+      "academy": "gg",
+      "title": "Build a Certification Study Guide: PCA Exam Prep",
+      "href": "https://www.skills.google/course_templates/78",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 108,
+      "academy": "gg",
+      "title": "Build a Certification Study Guide: PDE Exam Prep",
+      "href": "https://www.skills.google/course_templates/72",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 109,
+      "academy": "gg",
+      "title": "Build a Certification Study Guide: ACE Exam Prep",
+      "href": "https://www.skills.google/course_templates/77",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 110,
+      "academy": "gg",
+      "title": "Gemini in Google Docs",
+      "href": "https://www.skills.google/course_templates/914",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 111,
+      "academy": "gg",
+      "title": "Gemini in Google Sheets",
+      "href": "https://www.skills.google/course_templates/905",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 112,
+      "academy": "gg",
+      "title": "Gemini in Google Meet",
+      "href": "https://www.skills.google/course_templates/943",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 113,
+      "academy": "gg",
+      "title": "Gemini in Google Slides",
+      "href": "https://www.skills.google/course_templates/931",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 114,
+      "academy": "gg",
+      "title": "Gemini in Gmail",
+      "href": "https://www.skills.google/course_templates/896",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 115,
+      "academy": "gg",
+      "title": "Gemini in Google Drive",
+      "href": "https://www.skills.google/course_templates/1135",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 116,
+      "academy": "gg",
+      "title": "Gemini in Google Workspace: Foundations of Your AI Workflow",
+      "href": "https://www.skills.google/course_templates/888",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 117,
+      "academy": "gg",
+      "title": "Encoder-Decoder Architecture",
+      "href": "https://www.skills.google/course_templates/543",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 118,
+      "academy": "gg",
+      "title": "Create Image Captioning Models",
+      "href": "https://www.skills.google/course_templates/542",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 119,
+      "academy": "gg",
+      "title": "Introduction to Image Generation",
+      "href": "https://www.skills.google/course_templates/541",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 120,
+      "academy": "gg",
+      "title": "Transformer Models and BERT Model",
+      "href": "https://www.skills.google/course_templates/538",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 121,
+      "academy": "gg",
+      "title": "Attention Mechanism",
+      "href": "https://www.skills.google/course_templates/537",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 122,
+      "academy": "gg",
+      "title": "Build Agent Skills with Google",
+      "href": "https://www.skills.google/paths/4459/course_templates/1832",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 123,
+      "academy": "gg",
+      "title": "Build Collaborative Multi-Agent Systems with ADK & MCP",
+      "href": "https://www.skills.google/course_templates/1833",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 124,
+      "academy": "gg",
+      "title": "Manage Agent Memory and State",
+      "href": "https://www.skills.google/course_templates/1584",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 125,
+      "academy": "gg",
+      "title": "Optimize Agent Behavior",
+      "href": "https://www.skills.google/course_templates/1564",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 126,
+      "academy": "gg",
+      "title": "Build Your First Agent with Agent Development Kit (ADK)",
+      "href": "https://www.skills.google/course_templates/1563",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 127,
+      "academy": "gg",
+      "title": "Create Your First Gemini Enterprise Application",
+      "href": "https://www.skills.google/course_templates/1586",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 128,
+      "academy": "gg",
+      "title": "Enterprise Agents and Use Cases",
+      "href": "https://www.skills.google/course_templates/1587",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 129,
+      "academy": "gg",
+      "title": "Agent Fundamentals",
+      "href": "https://www.skills.google/course_templates/1562",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 68,
+      "academy": "gg",
+      "title": "Responsible AI: Applying AI Principles with Google Cloud",
+      "href": "https://www.skills.google/course_templates/388/badge",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 67,
+      "academy": "gg",
+      "title": "Introduction to Large Language Models",
+      "href": "https://www.skills.google/course_templates/539/badge",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 130,
+      "academy": "gg",
+      "title": "Introduction to Generative AI",
+      "href": "https://www.skills.google/course_templates/536",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-26"
+    },
+    {
+      "id": 69,
+      "academy": "gg",
+      "title": "Introduction to Agents and Google’s Agent Ecosystem",
+      "href": "https://www.skills.google/paths/3546",
+      "kind": "completed",
+      "label": "Completed",
+      "completedOn": "2026-11-27"
     }
   ]
 };
