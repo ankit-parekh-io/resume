@@ -1,5 +1,5 @@
 window.COURSE_DATA = {
-  "total": 132,
+  "total": 133,
   "upNext": {
     "academy": "cl",
     "title": "AI Fluency for nonprofits"
@@ -743,6 +743,15 @@ window.COURSE_DATA = {
       "href": "https://academy.claude.com/badges/5b4ecdde-6757-4835-a0db-925ad022a303",
       "kind": "badge",
       "label": "Badge"
+    },
+    {
+      "id": 133,
+      "academy": "gg",
+      "title": "Use APIs to Work with Cloud Storage Skill Badge",
+      "href": "https://www.credly.com/badges/817bdf3c-3c3a-4bdc-bcfb-008adef2c487",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-30"
     },
     {
       "id": 131,
