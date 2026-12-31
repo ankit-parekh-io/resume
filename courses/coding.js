@@ -20,10 +20,10 @@ window.CODING_DATA = {
       name: 'HackerRank',
       short: 'HackerRank',
       profile: 'https://www.hackerrank.com/profile/ankit77parekh',
-      solved: 480,
+      solved: 563,
       metrics: [
         { label: 'Problem Solving', value: '3★' },
-        { label: 'Solved', value: '480' },
+        { label: 'Solved', value: '563' },
         { label: 'Points', value: '14986.29' }
       ],
       stars: [
@@ -38,9 +38,9 @@ window.CODING_DATA = {
       name: 'GeeksforGeeks',
       short: 'GfG',
       profile: 'https://www.geeksforgeeks.org/profile/ankit77parekh',
-      solved: 1998,
+      solved: 2098,
       metrics: [
-        { label: 'Solved', value: '1998' }
+        { label: 'Solved', value: '2098' }
       ],
       items: []
     },
@@ -49,9 +49,9 @@ window.CODING_DATA = {
       name: 'Codeforces',
       short: 'CF',
       profile: 'https://codeforces.com/profile/ankitparekh',
-      solved: 50,
+      solved: 80,
       metrics: [
-        { label: 'Solved', value: '50' }
+        { label: 'Solved', value: '80' }
       ],
       items: []
     },
