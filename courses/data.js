@@ -1,5 +1,5 @@
 window.COURSE_DATA = {
-  "total": 133,
+  "total": 137,
   "upNext": {
     "academy": "cl",
     "title": "AI Fluency for nonprofits"
@@ -743,6 +743,42 @@ window.COURSE_DATA = {
       "href": "https://academy.claude.com/badges/5b4ecdde-6757-4835-a0db-925ad022a303",
       "kind": "badge",
       "label": "Badge"
+    },
+    {
+      "id": 134,
+      "academy": "gg",
+      "title": "Using the Google Cloud Speech API",
+      "href": "https://www.credly.com/badges/6a5dc54e-20c4-4a53-8fb1-4750c7edfc23",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-31"
+    },
+    {
+      "id": 135,
+      "academy": "gg",
+      "title": "Monitor and Manage Google Cloud Resources Skill Badge",
+      "href": "https://www.credly.com/badges/3860bd6b-522e-4de0-8593-1b04d17044f4",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 136,
+      "academy": "gg",
+      "title": "Build Serverless Applications with Cloud Run Functions",
+      "href": "https://www.credly.com/badges/6a007a39-cec9-43ca-84f9-5cc5ce2cf97d",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "id": 137,
+      "academy": "gg",
+      "title": "Set Up an App Dev Environment on Google Cloud Skill Badge",
+      "href": "https://www.credly.com/badges/5b371507-0593-4dfa-9760-9c62244bab44",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-30"
     },
     {
       "id": 133,
