@@ -1,5 +1,5 @@
 window.COURSE_DATA = {
-  "total": 137,
+  "total": 138,
   "upNext": {
     "academy": "cl",
     "title": "AI Fluency for nonprofits"
@@ -743,6 +743,15 @@ window.COURSE_DATA = {
       "href": "https://academy.claude.com/badges/5b4ecdde-6757-4835-a0db-925ad022a303",
       "kind": "badge",
       "label": "Badge"
+    },
+    {
+      "id": 138,
+      "academy": "gg",
+      "title": "Analyze Speech and Language with Google APIs Skill Badge",
+      "href": "https://www.credly.com/badges/c5933438-caf8-49b2-95f2-687d657c5f40",
+      "kind": "badge",
+      "label": "Badge",
+      "completedOn": "2026-12-31"
     },
     {
       "id": 134,
