@@ -1,5 +1,5 @@
 // Dependency-free technical SEO checks, also used by the GitHub Pages deployment workflow.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const base = 'https://ankit-parekh.org/';
@@ -57,9 +57,9 @@ assert.match(home, /location\.replace\('\/open-source-projects\/'/);
 assert.ok(!home.includes('id="open-source-projects" hidden'), 'homepage should not ship hidden gallery HTML');
 assert.match(projects, /id="featured"/);
 assert.ok(!sitemap.includes('/open-source-projects.html'), 'legacy URL must not be in sitemap');
-const legacy = readFileSync('open-source-projects.html', 'utf8');
-assert.ok(legacy.includes("location.replace('/open-source-projects/' + location.search + location.hash)"));
-assert.ok(legacy.includes('<link rel="canonical" href="'+base+'open-source-projects/">'));
+// The legacy URL is a server-side 301, so crawlers never see a script-only stub at /open-source-projects/.
+assert.ok(!existsSync('open-source-projects.html'), 'legacy stub must not shadow /open-source-projects/');
+assert.match(readFileSync('_redirects', 'utf8'), /^\/open-source-projects\.html \/open-source-projects\/ 301$/m);
 for (const html of [home, projects]) {
   assert.ok(html.includes('href="/css/site-header.css"'));
   assert.ok(html.includes('src="/js/site-theme.js"'));

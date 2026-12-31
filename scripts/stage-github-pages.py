@@ -32,7 +32,7 @@ for file in dest.rglob("*.css"):
 
 # Only rewrite known site URL literals in the shared utilities, avoiding
 # arbitrary script content, external API endpoints and published example code.
-url_literal = re.compile(r'''(["'])(/(?:#|(?:blog|open-source-projects|assets|css|js|img|favicons)(?:/|\.html)|AnkitParekh_Resume\.|privacy\.html)[^"'\n]*|/)(?=["'])''')
+url_literal = re.compile(r'''(["'])(/(?:#|(?:blog|open-source-projects|fde|frontend-architect|ai-engineer|assets|css|js|img|favicons)(?:/|\.html)|AnkitParekh_Resume\.|privacy\.html)[^"'\n]*|/)(?=["'])''')
 for name in ("js/avatar-theme.js", "js/header-tools.js", "js/site-theme.js", "js/visitor-analytics.js",
              "blog/assets/theme.js", "blog/assets/ui.js"):
     file = dest / name
@@ -48,6 +48,13 @@ for name in ("js/avatar-theme.js", "js/header-tools.js", "js/site-theme.js", "js
         assert original in transformed
         transformed = transformed.replace(original, replacement)
     file.write_text(transformed, encoding="utf-8")
+
+# GitHub Pages ignores _redirects, so the mirror keeps a small stub for the legacy URL.
+(dest / "open-source-projects.html").write_text(
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Open Source AI Projects | Ankit Parekh</title>'
+    '<link rel="canonical" href="https://ankit-parekh.org/open-source-projects/">'
+    f'<meta http-equiv="refresh" content="0;url={prefix}/open-source-projects/"></head>'
+    f'<body><p><a href="{prefix}/open-source-projects/">Open-source projects</a></p></body></html>\n', encoding="utf-8")
 
 # The workflow serves this as a separate artifact; never modify _site.
 index = (dest / "index.html").read_text(encoding="utf-8")

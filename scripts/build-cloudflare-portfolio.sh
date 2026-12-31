@@ -16,9 +16,10 @@ node scripts/check-blog.mjs
 "$python_bin" scripts/build-fde-resumes.py
 
 mkdir -p _site
-cp index.html open-source-projects.html privacy.html robots.txt sitemap.xml AnkitParekh_Resume.pdf AnkitParekh_Resume.docx _site/
+cp index.html privacy.html robots.txt sitemap.xml AnkitParekh_Resume.pdf AnkitParekh_Resume.docx _site/
 cp -R assets css favicons img js blog open-source-projects _site/
 node scripts/apply-blog-chrome.mjs _site
 node scripts/optimize-blog-seo.mjs _site
 node scripts/check-search-appearance.mjs _site
 node scripts/stage-analytics.mjs _site
+node scripts/stage-profile-views.mjs _site

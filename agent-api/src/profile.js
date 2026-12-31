@@ -59,7 +59,7 @@ Evidence label: employer work (private; ask for a walkthrough). User-reported us
 - Career Ops: Use a desktop setup wizard to connect an AI assistant and manage your job search on macOS or Windows without opening a terminal. Site https://career-ops.ankit-parekh.dev/ Repo https://github.com/ops-universe-hq/career-ops
 - Study Ops: Filter coding problems by topic, difficulty and language, then compare worked solutions. Site https://study-ops.ankit-parekh.dev/ Repo https://github.com/ops-universe-hq/study-ops
 - ContributorOps: contribution workflow for finding worthwhile issues, preparing reviewable pull requests and documenting what was shipped. Includes a Floating UI case study: https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/case-study-floating-ui-3494.md. Repo https://github.com/ops-universe-hq/contributor-ops Site https://contributor-ops.ankit-parekh.dev/
-All eight are listed at https://ankit-parekh.org/open-source-projects.html
+All eight are listed at https://ankit-parekh.org/open-source-projects/
 
 ## Education
 B.E. Computer Science, Atharva College of Engineering, University of Mumbai (2013).

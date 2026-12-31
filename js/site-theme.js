@@ -7,11 +7,21 @@
   const MODE_KEY = 'theme', PALETTE_KEY = 'portfolio.palette', VIEW_KEY = 'portfolio.view';
   // Only the homepage opts in; shared project/blog controls retain their existing behavior.
   const profileEnabled = document.currentScript && document.currentScript.hasAttribute('data-profile-views');
+  // Each view has its own shareable address; scripts/stage-profile-views.mjs builds
+  // a static page per path from index.html with this title and description.
   const views = [
-    {id:'classic',name:'Detailed',note:'The full portfolio story<br>from experience to impact'},
-    {id:'detailed',name:'FDE Engineer',note:'Customer problems<br>to production AI'},
-    {id:'cozy',name:'Frontend Architect',note:'Scalable interfaces<br>for complex workflows'},
-    {id:'minimalist',name:'AI Engineer',note:'Reliable agents<br>with clear guardrails'}
+    {id:'classic',name:'Detailed',path:'/',note:'The full portfolio story<br>from experience to impact',
+      title:'Ankit Parekh | Frontend Architect & Forward Deployed Engineer',
+      description:'Frontend Architect and Principal Forward Deployed Engineer specializing in enterprise AI, Angular, React, TypeScript, RAG and governed AI systems.'},
+    {id:'detailed',name:'FDE Engineer',path:'/fde/',note:'Customer problems<br>to production AI',
+      title:'Ankit Parekh | Principal Forward Deployed Engineer',
+      description:'How Ankit Parekh works as a Forward Deployed Engineer: customer discovery, solution design, governed AI delivery and production rollout for enterprise teams.'},
+    {id:'cozy',name:'Frontend Architect',path:'/frontend-architect/',note:'Scalable interfaces<br>for complex workflows',
+      title:'Ankit Parekh | Frontend Architect for Enterprise Apps',
+      description:'Frontend architecture by Ankit Parekh: scalable Angular, React and TypeScript interfaces, design systems and data-heavy enterprise workflows.'},
+    {id:'minimalist',name:'AI Engineer',path:'/ai-engineer/',note:'Reliable agents<br>with clear guardrails',
+      title:'Ankit Parekh | AI Engineer for Governed Agents and RAG',
+      description:'AI engineering by Ankit Parekh: production RAG, MCP tools and agents with evaluation gates, human approval and audit trails for enterprise use.'}
   ];
   const modes = [
     {id:'light',label:'Light',icon:'sun'},
@@ -34,12 +44,20 @@
   const gradient = p => 'conic-gradient('+p.swatch.concat(p.swatch[0]).join(',')+')';
   let preference = 'system', palette = 'aurora', view = 'classic';
   let syncControls = () => {};
-  function restore() {
+  // The view named by the address (/fde/ and so on); undefined away from the view pages.
+  function pathView() {
+    try { const path=location.pathname.replace(/index\.html$/,''); return views.find(v=>v.path===path); }
+    catch { return undefined; }
+  }
+  function restore(fromAddress) {
+    // A shared view link wins over the saved preference; the home page keeps the saved view.
+    const linked = profileEnabled && fromAddress ? pathView() : undefined;
+    if(linked && linked.id!=='classic') view = linked.id;
     try {
       const mode = localStorage.getItem(MODE_KEY);
       const pal = localStorage.getItem(PALETTE_KEY);
       const savedView = profileEnabled ? localStorage.getItem(VIEW_KEY) : null;
-      view = views.some(v=>v.id===savedView) ? savedView : 'classic';
+      if(!linked || linked.id==='classic') view = views.some(v=>v.id===savedView) ? savedView : 'classic';
       preference = modes.some(m=>m.id===mode) ? mode : 'system';
       palette = palettes.some(p=>p.id===pal) ? pal : 'aurora';
     } catch { /* retain the session preference when storage is unavailable */ }
@@ -47,7 +65,22 @@
   function persist(key,value) {
     try { localStorage.setItem(key,value); } catch {}
   }
-  function apply() {
+  // Keep the address, title and visible view links in step with the active view.
+  function syncAddress(push) {
+    if(!profileEnabled) return;
+    const current=views.find(v=>v.id===view);
+    try {
+      document.title=current.title;
+      document.querySelector('meta[name="description"]')?.setAttribute('content',current.description);
+      document.querySelectorAll('[data-view-link]').forEach(link=>{
+        if(link.dataset.viewLink===view) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      });
+      const at=pathView();
+      if(at && at.id!==view) history[push?'pushState':'replaceState'](history.state,'',current.path+location.search+location.hash);
+    } catch { /* address sync is an enhancement */ }
+  }
+  function apply(push) {
     const resolved = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
     root.dataset.theme = resolved;
     root.dataset.palette = palette;
@@ -57,15 +90,20 @@
       root.dataset.profileView = view;
       document.dispatchEvent(new CustomEvent('portfolio:viewchange',{detail:{view}}));
     }
+    syncAddress(push===true);
     syncControls();
   }
-  restore();
+  restore(true);
   apply(); // before the first paint; retain the existing theme storage key
-  media.addEventListener('change',apply);
+  media.addEventListener('change',()=>apply());
   window.addEventListener('storage',event=>{
     if(event.key===MODE_KEY || event.key===PALETTE_KEY || (profileEnabled && event.key===VIEW_KEY) || event.key===null){restore();apply();}
   });
-  window.addEventListener('pageshow',()=>{restore();apply();});
+  window.addEventListener('pageshow',()=>{restore(true);apply();});
+  if(profileEnabled) window.addEventListener('popstate',()=>{
+    const linked=pathView();
+    if(linked && linked.id!==view){view=linked.id;applyWithTransition();}
+  });
 
 
   // Orbit Glass is decorative enhancement only: existing links, dropdowns,
@@ -129,13 +167,13 @@
     document.head.append(script);
   }
   let transitionTimer;
-  function applyWithTransition() {
+  function applyWithTransition(push) {
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.classList.add('theme-shifting');
       clearTimeout(transitionTimer);
       transitionTimer=setTimeout(()=>root.classList.remove('theme-shifting'),260);
     }
-    apply();
+    apply(push);
   }
   function init() {
     mountRecruiterTools();
@@ -220,8 +258,20 @@
         palette=input.value;persist(PALETTE_KEY,palette);
       }else if(profileEnabled&&input.name==='portfolio-view'&&views.some(v=>v.id===input.value)){
         view=input.value;persist(VIEW_KEY,view);
+        applyWithTransition(true);return;
       }else return;
       applyWithTransition();
+    });
+    // Visible view links work as plain links without scripting; here they switch in place.
+    if(profileEnabled) document.addEventListener('click',event=>{
+      const link=event.target instanceof Element ? event.target.closest('a[data-view-link]') : null;
+      if(!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const next=views.find(v=>v.id===link.dataset.viewLink);
+      if(!next) return;
+      event.preventDefault();
+      if(next.id===view) return;
+      view=next.id;persist(VIEW_KEY,view);
+      applyWithTransition(true);
     });
     document.addEventListener('pointerdown',event=>{
       if(open&&!panel.contains(event.target)&&!button.contains(event.target))close();
