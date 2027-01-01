@@ -49,9 +49,9 @@ window.CODING_DATA = {
       name: 'CodeChef',
       short: 'CC',
       profile: 'https://www.codechef.com/users/ankit_parekh',
-      solved: 958,
+      solved: 1130,
       metrics: [
-        { label: 'Solved', value: '958' }
+        { label: 'Solved', value: '1130' }
       ],
       items: []
     },
@@ -60,9 +60,9 @@ window.CODING_DATA = {
       name: 'HackerEarth',
       short: 'HE',
       profile: 'https://www.hackerearth.com/@ankit77parekh/',
-      solved: 435,
+      solved: 646,
       metrics: [
-        { label: 'Solved', value: '435' }
+        { label: 'Solved', value: '646' }
       ],
       items: []
     },
@@ -71,9 +71,9 @@ window.CODING_DATA = {
       name: 'Codewars',
       short: 'CW',
       profile: 'https://www.codewars.com/users/ankit-parekh-io',
-      solved: 21,
+      solved: 25,
       metrics: [
-        { label: 'Solved', value: '21' }
+        { label: 'Solved', value: '25' }
       ],
       items: []
     },
