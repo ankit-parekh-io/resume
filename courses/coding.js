@@ -38,9 +38,9 @@ window.CODING_DATA = {
       name: 'GeeksforGeeks',
       short: 'GfG',
       profile: 'https://www.geeksforgeeks.org/profile/ankit77parekh',
-      solved: 2098,
+      solved: 2457,
       metrics: [
-        { label: 'Solved', value: '2098' }
+        { label: 'Solved', value: '2457' }
       ],
       items: []
     },
@@ -49,9 +49,9 @@ window.CODING_DATA = {
       name: 'CodeChef',
       short: 'CC',
       profile: 'https://www.codechef.com/users/ankit_parekh',
-      solved: 878,
+      solved: 958,
       metrics: [
-        { label: 'Solved', value: '878' }
+        { label: 'Solved', value: '958' }
       ],
       items: []
     },
@@ -60,9 +60,9 @@ window.CODING_DATA = {
       name: 'HackerEarth',
       short: 'HE',
       profile: 'https://www.hackerearth.com/@ankit77parekh/',
-      solved: 309,
+      solved: 435,
       metrics: [
-        { label: 'Solved', value: '309' }
+        { label: 'Solved', value: '435' }
       ],
       items: []
     },
