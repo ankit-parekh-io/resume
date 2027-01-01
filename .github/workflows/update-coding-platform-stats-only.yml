@@ -24,7 +24,7 @@ jobs:
       - name: Install browser driver for GFG and HackerEarth
         run: python3 -m pip install playwright==1.65.2
 
-      - name: Refresh eight solved counts and Exercism published solutions
+      - name: Refresh seven solved counts
         run: |
           xvfb-run -a python3 - <<'PY'
           import re, runpy
@@ -46,56 +46,6 @@ jobs:
                           return int(values[0].replace(",", ""))
                       page.wait_for_timeout(500)
                   raise ValueError("No consistent public GFG solved total")
-
-          def fetch_cf_api():
-              import time
-              seen = set()
-              for start in range(1, 100001, 1000):
-                  if start > 1:
-                      time.sleep(2.2)
-                  data = s["fetch_json"](
-                      "https://codeforces.com/api/user.status?handle=ankitparekh"
-                      f"&from={start}&count=1000"
-                  )
-                  if data.get("status") != "OK" or not isinstance(data.get("result"), list):
-                      raise ValueError("Incomplete submission history")
-                  rows = data["result"]
-                  for row in rows:
-                      if row.get("verdict") == "OK":
-                          problem = row["problem"]
-                          seen.add((problem["contestId"], problem["index"]))
-                  if len(rows) < 1000:
-                      return len(seen)
-              raise ValueError("Incomplete submission history")
-
-          def fetch_cf():
-              try:
-                  return fetch_cf_api()
-              except Exception:
-                  print("Codeforces API unavailable. Checking public submissions.")
-              with sync_playwright() as p:
-                  browser = p.chromium.launch(executable_path=which("google-chrome"))
-                  page = browser.new_page()
-                  base = "https://codeforces.com/submissions/ankitparekh"
-                  seen = set()
-                  last = 1
-                  for n in range(1, 101):
-                      if n > 1:
-                          page.wait_for_timeout(2200)
-                      page.goto(base if n == 1 else f"{base}/page/{n}", wait_until="domcontentloaded")
-                      page.locator(".status-verdict-cell").first.wait_for(timeout=10000)
-                      links = page.locator("a[href*='/submissions/ankitparekh/page/']").evaluate_all(
-                          "links => links.map(link => link.pathname.split('/').pop())")
-                      last = max([last] + [int(v) for v in links if v.isdigit()])
-                      rows = page.locator("tr:has(.verdict-accepted)")
-                      paths = rows.locator("a[href*='/problem/']").evaluate_all(
-                          "links => links.map(link => link.pathname)")
-                      if len(paths) != rows.count():
-                          raise ValueError("Incomplete accepted problem list")
-                      seen.update(paths)
-                      if n == last:
-                          return len(seen)
-                  raise ValueError("Incomplete submissions pagination")
 
           def read_profile(url, parse, *, headless=True):
               import time
@@ -170,18 +120,18 @@ jobs:
 
           js = s["CODING_DATA"].read_text()
           names = {"leet": "LeetCode", "hr": "HackerRank", "gfg": "GeeksforGeeks",
-                   "cf": "Codeforces", "cc": "CodeChef",
+                   "cc": "CodeChef",
                    "he": "HackerEarth", "cw": "Codewars", "cses": "CSES"}
           fresh = set()
           counts = {}
           lc = None
           for key, fetch in zip(names, (s["fetch_leetcode"], s["fetch_hackerrank"],
-                                        fetch_gfg, fetch_cf, fetch_cc, fetch_he, fetch_cw, fetch_cses), strict=True):
+                                        fetch_gfg, fetch_cc, fetch_he, fetch_cw, fetch_cses), strict=True):
               previous = int(re.search(rf"id: '{key}'.*?solved: (\d+)", js, re.S)[1])
               try:
                   result = fetch()
                   value = result["total"] if key == "leet" else result["solved"] if key == "hr" else result
-                  if type(value) is not int or value < max(0 if key in ("cf", "he", "cw", "cses") else 1, previous):
+                  if type(value) is not int or value < max(0 if key in ("he", "cw", "cses") else 1, previous):
                       raise ValueError("Invalid or reduced count")
                   if key == "leet":
                       lc = result
@@ -231,37 +181,7 @@ jobs:
               js = region(js, f"id: '{key}'", "items:", platform, key)
               print(key, count)
 
-          # Published solutions are separate from solved problems.
-          def parse_exercism(body):
-              if "ankit-parekh-io" in body.lower():
-                  match = re.search(r"\b([\d,]+)\s+solutions?\s+published\b|\bPublished Solutions\s+([\d,]+)", body, re.I)
-                  if match:
-                      return int((match[1] or match[2]).replace(",", ""))
-
-          def fetch_published():
-              return read_profile("https://exercism.org/profiles/ankit-parekh-io", parse_exercism)
-
-          try:
-              published = fetch_published()
-          except Exception as exc:
-              print(f"::warning::Exercism unavailable ({type(exc).__name__}). Keeping previous published count.")
-          else:
-              def published_tile(part):
-                  part = number(part, "Exercism: Published ", published)
-                  return number(part, '<span class="cs-big">', published)
-
-              def published_data(part):
-                  part = number(part, "published: ", published)
-                  return number(part, "label: 'Published', value: '", published)
-
-              html = region(html, 'data-cs-open="src:ex" aria-haspopup', '</button>', published_tile, "Exercism")
-              html = region(html, 'data-cs-src="ex"', '<p class="cs-actions">',
-                            lambda part: number(part, "<div><b>", published, "</b><span>Published"), "Exercism")
-              js = region(js, "id: 'ex'", "items:", published_data, "Exercism")
-              fresh.add("ex")
-              print("Exercism published", published)
-
-          print(f"Fresh automatic lookups: {len(fresh)}/9")
+          print(f"Fresh automatic lookups: {len(fresh)}/7")
 
           html = number(html, "<b>", sum(counts.values()), "</b><span>Problems solved</span>")
           s["INDEX"].write_text(html)

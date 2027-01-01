@@ -45,17 +45,6 @@ window.CODING_DATA = {
       items: []
     },
     {
-      id: 'cf',
-      name: 'Codeforces',
-      short: 'CF',
-      profile: 'https://codeforces.com/profile/ankitparekh',
-      solved: 80,
-      metrics: [
-        { label: 'Solved', value: '80' }
-      ],
-      items: []
-    },
-    {
       id: 'cc',
       name: 'CodeChef',
       short: 'CC',
@@ -96,17 +85,6 @@ window.CODING_DATA = {
       solved: 157,
       metrics: [
         { label: 'Solved', value: '157' }
-      ],
-      items: []
-    },
-    {
-      id: 'ex',
-      name: 'Exercism',
-      short: 'EX',
-      profile: 'https://exercism.org/profiles/ankit-parekh-io',
-      published: 91,
-      metrics: [
-        { label: 'Published', value: '91' }
       ],
       items: []
     }
